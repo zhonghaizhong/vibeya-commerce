@@ -164,6 +164,7 @@
   }
   const translateText = node => {
     if (node.nodeType !== Node.TEXT_NODE) return
+    if (node.parentElement?.closest("[data-locale-ignore]")) return
     if (!originalText.has(node)) { originalText.set(node, node.nodeValue || ""); trackedText.add(node) }
     else if (node.nodeValue !== appliedText.get(node)) originalText.set(node, node.nodeValue || "")
     const source = originalText.get(node) || ""
