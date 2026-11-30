@@ -86,9 +86,29 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const legacyJobs = countryCode === "us"
     ? jobs.filter((job) => !["deleted", "deleted-failed"].includes(job.status) && !job.market_country_code)
     : []
+  const productIds = [...new Set([...visibleJobs, ...legacyJobs].map((job) => job.product_id).filter(Boolean))]
+  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY) as {
+    graph: (input: Record<string, unknown>) => Promise<{ data: Array<{ id: string; title?: string }> }>
+  }
+  const productTitles = new Map<string, string>()
+  if (productIds.length) {
+    try {
+      const { data: products } = await query.graph({
+        entity: "product",
+        fields: ["id", "title"],
+        filters: { id: productIds },
+        pagination: { take: productIds.length },
+      })
+      for (const product of products) {
+        if (product.title?.trim()) productTitles.set(product.id, product.title.trim())
+      }
+    } catch (error) {
+      console.warn("Unable to resolve product titles for VIBEYA designs", error)
+    }
+  }
   const stripPrivateFields = (job: any) => {
     const { references: _references, image: _image, ...publicJob } = job
-    return publicJob
+    return { ...publicJob, product_title: productTitles.get(job.product_id) ?? null }
   }
   return res.json({
     jobs: visibleJobs.slice(0, 30).map(stripPrivateFields),

@@ -1436,6 +1436,8 @@
   
   try{saved=JSON.parse(localStorage.getItem('vibeyaSaved')||'[]');if(!Array.isArray(saved))saved=[];}catch(e){saved=[];}
   const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const designProduct=job=>products.find(p=>p.id===job.product_id)||catalogProducts.find(p=>p.id===job.product_id)||null;
+  const designProductTitle=job=>{const product=designProduct(job);return product?.name||job.product_title|| (activeLocale==='ja-JP'?'カスタム商品':activeLocale==='es-MX'?'Producto personalizado':'Custom product');};
   const designPromptMarkup=prompt=>{const text=String(prompt||'Custom print design').trim();return `<details class="my-design-prompt"><summary><span>${esc(text)}</span></summary><p>${esc(text)}</p></details>`;};
   // Both libraries are driven by data arrays, not hand-written page cards.
   // More items can be added without expanding the homepage or changing navigation.
@@ -1803,7 +1805,7 @@
       grid.dataset.loaded='1';grid.dataset.signature=signature;
       if(!jobs.length&&!legacyJobs.length){const copy=activeLocale==='ja-JP'?['このサイトのデザインはまだありません','このサイトで作成したデザインがここに表示されます','デザインを作成']:activeLocale==='es-MX'?['Todavía no hay diseños para este sitio','Los diseños que crees en este sitio aparecerán aquí','Crear un diseño']:['No designs for this site yet','Designs you create on this site will appear here','Start creating'];grid.innerHTML=`<div class="my-design-empty"><strong>${copy[0]}</strong><p>${copy[1]}</p><a class="btn primary" href="#create">${copy[2]}</a></div>`;return;}
       grid.innerHTML=jobs.map(job=>{
-        const product=products.find(p=>p.id===job.product_id),title=product?.name||job.product_id||'Custom product';
+        const product=designProduct(job),title=designProductTitle(job);
         const variant=designVariant(job);
         const image=job.status==='completed'?`<button type="button" data-job-preview="${esc(job.id)}">Load image</button>`:(job.status==='failed'?'No image returned':'Your image will appear here when it is ready');
         const addDisabled=job.status!=='completed'||!product;
@@ -1820,7 +1822,7 @@
         const legacyTitle=activeLocale==='ja-JP'?'以前のデザイン（サイト情報なし）':activeLocale==='es-MX'?'Diseños anteriores (sitio sin registrar)':'Older designs · site not recorded';
         const legacyNote=activeLocale==='ja-JP'?'サイト別の保存が始まる前のデザインです。ここでは保管用に表示します。':activeLocale==='es-MX'?'Estos diseños se guardaron antes de registrar el sitio. Se muestran aquí como referencia.':'These designs predate site tracking. They are kept here for reference.';
         const legacyCards=legacyJobs.map(job=>{
-          const product=products.find(p=>p.id===job.product_id),title=product?.name||job.product_id||'Custom product',variant=designVariant(job);
+          const product=designProduct(job),title=designProductTitle(job),variant=designVariant(job);
           const image=job.status==='completed'?`<button type="button" data-job-preview="${esc(job.id)}">${activeLocale==='ja-JP'?'画像を表示':activeLocale==='es-MX'?'Ver imagen':'Load image'}</button>`:`<div class="my-design-empty">${activeLocale==='ja-JP'?'以前のデザイン':activeLocale==='es-MX'?'Diseño anterior':'Older design'}</div>`;
           const addDisabled=job.status!=='completed'||!product;
           const colorChoices=product&&job.status==='completed'?designColorPicker(job,product,variant.color,'job-color-choice'):'';
