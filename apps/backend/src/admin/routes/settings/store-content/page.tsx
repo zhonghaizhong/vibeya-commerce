@@ -328,7 +328,7 @@ const StoreContentPage = () => {
             </section>
 
             <section className="flex flex-col gap-3 border-t border-ui-border-base pt-5">
-              <div><Heading level="h3">文章内容</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">正文中空一行即可另起一段。</Text></div>
+              <div><Heading level="h3">文章内容</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">正文中空一行即可另起一段；章节标题单独成行并空一行，前台会自动使用统一的标题层级。也可用 ## 或 ### 明确标记标题。</Text></div>
               <label className={labelClass}>简短介绍<textarea className={inputClass} rows={3} value={item.summary} onChange={(event) => update(index, { summary: event.target.value })} placeholder="用一两句话介绍这个设计" /></label>
               <label className={labelClass}>详细正文<textarea className={inputClass} rows={6} value={item.articleBody} onChange={(event) => update(index, { articleBody: event.target.value })} placeholder="介绍设计灵感、图案特点或适合的商品" /></label>
             </section>
