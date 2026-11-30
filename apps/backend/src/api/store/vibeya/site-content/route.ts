@@ -11,7 +11,7 @@ const MARKET_LOCALES: Record<string, string> = { us: "en-US", ca: "en-CA", jp: "
 
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const countryCode = String(req.query.country_code ?? "us").trim().toLowerCase()
-  if (!Object.hasOwn(MARKET_LOCALES, countryCode)) return res.status(404).json({ error: "This destination is not available." })
+  if (!Object.prototype.hasOwnProperty.call(MARKET_LOCALES, countryCode)) return res.status(404).json({ error: "This destination is not available." })
   const requestedLocale = String(req.query.locale ?? "")
   const locale: VibeyaSiteContentLocale = isVibeyaSiteContentLocale(requestedLocale)
     ? requestedLocale
