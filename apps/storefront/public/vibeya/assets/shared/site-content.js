@@ -19,7 +19,7 @@
     document.querySelectorAll("[data-site-image]").forEach((image) => {
       const source = content[image.dataset.siteImage]
       if (typeof source === "string" && (/^https:\/\//i.test(source) || source.startsWith("/"))) image.src = source
-      const alt = content[image.dataset.siteAlt]
+      const alt = content[image.dataset.siteImageDescription]
       if (typeof alt === "string" && alt.trim()) image.alt = alt
     })
   }
