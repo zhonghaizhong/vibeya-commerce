@@ -135,7 +135,7 @@ export async function GET(_request: Request, context: RouteContext) {
     src: getAssetUrl(image, origin),
     alt: `${title} product scene ${index + 1}`,
   }))
-  const articleBody = copy.articleBody!.split(/\n\s*\n/).map((paragraph) => paragraph.trim()).filter(Boolean)
+  const articleBlocks = copy.articleBody!.split(/\n\s*\n/).map((block) => block.trim()).filter(Boolean)
   const tags = (copy.tags ?? []).map((tag) => `<span class="chip">${escapeHtml(tag)}</span>`).join("")
   const schema = getSchema(entry, title, summary, gallery[0].src, canonical, locale)
   const eligibleCountries = (entry.countryCodes ?? [countryCode]).filter((country) =>
@@ -148,6 +148,11 @@ export async function GET(_request: Request, context: RouteContext) {
     ? `<link rel="alternate" hreflang="x-default" href="${new URL(`/us/inspiration/${encodeURIComponent(entry.id)}`, origin).href}">`
     : ""
   const localeKey = locale.startsWith("ja") ? "ja" : locale.startsWith("es") ? "es" : "en"
+  const articleLabels = localeKey === "ja"
+    ? { prompt: "デザインプロンプト例", copyPrompt: "プロンプトをコピー", copied: "コピーしました", copyLink: "リンクをコピー", share: "ストーリーを共有", shareTitle: "VIBEYA デザインストーリー" }
+    : localeKey === "es"
+      ? { prompt: "Ejemplo de prompt de diseño", copyPrompt: "Copiar prompt", copied: "Copiado", copyLink: "Copiar enlace", share: "Compartir historia", shareTitle: "Historia de diseño de VIBEYA" }
+      : { prompt: "Example design prompt", copyPrompt: "Copy prompt", copied: "Copied", copyLink: "Copy link", share: "Share story", shareTitle: "VIBEYA Design Story" }
   const navCopy = localeKey === "ja"
     ? { home: "ホーム", inspiration: "インスピレーション", journal: "デザインストーリー", back: "← すべてのインスピレーションへ", shop: "ショップへ戻る", footerInspiration: "インスピレーション" }
     : localeKey === "es"
@@ -199,7 +204,28 @@ export async function GET(_request: Request, context: RouteContext) {
   html = html.replace(/<strong>Pattern<\/strong><span id="storyPattern"><\/span>/, `<strong>${labels.pattern}</strong><span id="storyPattern">${escapeHtml(patternName)}</span>`)
   html = html.replace(/<strong>Style<\/strong><span id="storyStyle"><\/span>/, `<strong>${labels.style}</strong><span id="storyStyle">${escapeHtml(styleName)}</span>`)
   html = html.replace(/<p class="price-note" id="storyPriceNote"><\/p>/, `<p class="price-note" id="storyPriceNote">${priceNote}</p>`)
-  html = html.replace(/<section class="story-copy article-prose" id="storyBody"[^>]*><\/section>/, `<section class="story-copy article-prose" id="storyBody" aria-label="Design story">${articleBody.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>`)
+  const inlineMarkup = (text: string) => escapeHtml(text).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+  const articleMarkup = articleBlocks.map((block, index) => {
+    const heading = block.match(/^(#{2,3})\s+(.+)$/)
+    if (heading) return `<h${heading[1].length}>${inlineMarkup(heading[2])}</h${heading[1].length}>`
+    const highlight = block.match(/^\[highlight\]\s*([\s\S]*?)\s*\[\/highlight\]$/)
+    if (highlight) return `<div class="highlight-strip">${inlineMarkup(highlight[1].replace(/\n/g, " "))}</div>`
+    const prompt = block.match(/^\[prompt\]\s*([\s\S]*?)\s*\[\/prompt\]$/)
+    if (prompt) return `<div class="prompt-box"><span class="concept-label">${articleLabels.prompt}</span><p data-prompt-copy-source>${escapeHtml(prompt[1].trim())}</p><div class="prompt-actions"><button class="btn btn-outline" type="button" data-copy-prompt>${articleLabels.copyPrompt}</button><span role="status" aria-live="polite" data-prompt-status></span></div></div>`
+    const lines = block.split("\n")
+    if (lines.every((line) => /^\d+\.\s+/.test(line)) || lines.every((line) => /^[-*]\s+/.test(line))) {
+      const ordered = /^\d+\.\s+/.test(lines[0])
+      const tag = ordered ? "ol" : "ul"
+      return `<${tag}>${lines.map((line) => `<li>${inlineMarkup(line.replace(ordered ? /^\d+\.\s+/ : /^[-*]\s+/, ""))}</li>`).join("")}</${tag}>`
+    }
+    const next = articleBlocks[index + 1] ?? ""
+    const isHeading = index > 0 && block.length <= 88 && next.length >= 55 && next.length >= block.length * 1.6 && !/[.!?。！？:]$/.test(block)
+    if (isHeading) return `<h2>${inlineMarkup(block)}</h2>`
+    if (index === 0 && block.length <= 100 && next.length >= 55 && !/[.!?。！？:]$/.test(block)) return `<p class="article-lead">${inlineMarkup(block)}</p>`
+    return `<p>${inlineMarkup(block.replace(/\n/g, " "))}</p>`
+  }).join("")
+  const storyActions = `<div class="story-actions" aria-label="${escapeHtml(articleLabels.shareTitle)}"><button class="btn btn-outline" type="button" data-copy-story-link>${articleLabels.copyLink}</button><button class="btn btn-outline" type="button" data-share-story>${articleLabels.share}</button><span role="status" aria-live="polite" data-story-share-status></span></div>`
+  html = html.replace(/<section class="story-copy article-prose" id="storyBody"[^>]*><\/section>/, `<section class="story-copy article-prose" id="storyBody" aria-label="Design story">${articleMarkup}${storyActions}</section>`)
   html = html.replace(/<p id="storyGlanceText"><\/p>/, `<p id="storyGlanceText">${escapeHtml(glimpse)}</p>`)
   html = html.replace(/href="\/us\//g, `href="/${countryCode}/`)
   html = html.replace(/href="index\.html"/g, `href="/vibeya/inspiration/index.html?country=${countryCode}&locale=${locale}"`)

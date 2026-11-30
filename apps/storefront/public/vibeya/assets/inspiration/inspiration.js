@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
       const highlight=block.match(/^\[highlight\]\s*([\s\S]*?)\s*\[\/highlight\]$/);
       if(highlight){const element=document.createElement('div');element.className='highlight-strip';renderInline(highlight[1].replace(/\n/g,' '),element);nodes.push(element);continue;}
       const prompt=block.match(/^\[prompt\]\s*([\s\S]*?)\s*\[\/prompt\]$/);
-      if(prompt){const element=document.createElement('div');element.className='prompt-box';const label=document.createElement('span');label.className='concept-label';label.textContent=({ 'ja-JP':'デザインプロンプト例','es-MX':'Ejemplo de prompt de diseño' }[locale]||'Example design prompt');const paragraph=document.createElement('p');paragraph.textContent=prompt[1].trim();element.append(label,paragraph);nodes.push(element);continue;}
+      if(prompt){const element=document.createElement('div');element.className='prompt-box';const label=document.createElement('span');label.className='concept-label';label.textContent=({ 'ja-JP':'デザインプロンプト例','es-MX':'Ejemplo de prompt de diseño' }[locale]||'Example design prompt');const paragraph=document.createElement('p');paragraph.dataset.promptCopySource='';paragraph.textContent=prompt[1].trim();const actions=document.createElement('div');actions.className='prompt-actions';const button=document.createElement('button');button.className='btn btn-outline';button.type='button';button.dataset.copyPrompt='';button.textContent=({ 'ja-JP':'プロンプトをコピー','es-MX':'Copiar prompt' }[locale]||'Copy prompt');const status=document.createElement('span');status.dataset.promptStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');actions.append(button,status);element.append(label,paragraph,actions);nodes.push(element);continue;}
       const lines=block.split('\n');
       const ordered=lines.every(line=>/^\d+\.\s+/.test(line));
       const unordered=lines.every(line=>/^[-*]\s+/.test(line));
@@ -70,6 +70,14 @@ document.addEventListener('DOMContentLoaded',async()=>{
       if(isShortSectionHeading){const element=document.createElement('h2');renderInline(block,element);nodes.push(element);continue;}
       if(index===0&&block.length<=100&&next.length>=55&&!/[.!?。！？:]$/.test(block)){const element=document.createElement('p');element.className='article-lead';renderInline(block,element);nodes.push(element);continue;}
       const paragraph=document.createElement('p');renderInline(block.replace(/\n/g,' '),paragraph);nodes.push(paragraph);
+    }
+    const shareLabels={ 'ja-JP':{copy:'リンクをコピー',share:'ストーリーを共有'},'es-MX':{copy:'Copiar enlace',share:'Compartir historia'} }[locale]||{copy:'Copy link',share:'Share story'};
+    if(document.body.dataset.inspirationRoute==='true'){
+      const actions=document.createElement('div');actions.className='story-actions';actions.setAttribute('aria-label',shareLabels.share);
+      const copy=document.createElement('button');copy.type='button';copy.className='btn btn-outline';copy.dataset.copyStoryLink='';copy.textContent=shareLabels.copy;
+      const share=document.createElement('button');share.type='button';share.className='btn btn-outline';share.dataset.shareStory='';share.textContent=shareLabels.share;
+      const status=document.createElement('span');status.dataset.storyShareStatus='';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+      actions.append(copy,share,status);nodes.push(actions);
     }
     container.replaceChildren(...nodes);
   };
@@ -179,6 +187,16 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const articleId=new URLSearchParams(location.search).get('inspiration')||managedStoryRoute?.dataset.inspirationId||document.body.dataset.inspirationId||'funny-skeleton';
   const hasExplicitStory=!!(new URLSearchParams(location.search).get('inspiration')||managedStoryRoute?.dataset.inspirationId||document.body.dataset.inspirationId);
   const current=catalog.find(x=>x.id===articleId)||(isGenericStory||hasExplicitStory?undefined:catalog[0]);
+  const copyText=async(text,status)=>{try{await navigator.clipboard.writeText(text);if(status)status.textContent=marketLocale==='ja-JP'?'コピーしました':marketLocale==='es-MX'?'Copiado':'Copied';}catch{if(status)status.textContent=marketLocale==='ja-JP'?'コピーできませんでした。テキストを選択してください':marketLocale==='es-MX'?'No se pudo copiar. Selecciona el texto.':'Could not copy. Select the text to copy.';}};
+  document.addEventListener('click',async event=>{
+    const target=event.target instanceof Element?event.target:null;if(!target)return;
+    const promptButton=target.closest('[data-copy-prompt]');
+    if(promptButton){const prompt=promptButton.closest('.prompt-box')?.querySelector('[data-prompt-copy-source]');const status=promptButton.parentElement?.querySelector('[data-prompt-status]');if(prompt)await copyText(prompt.textContent||'',status);return;}
+    const linkButton=target.closest('[data-copy-story-link]');
+    if(linkButton){await copyText(location.href,document.querySelector('[data-story-share-status]'));return;}
+    const shareButton=target.closest('[data-share-story]');
+    if(shareButton){const status=document.querySelector('[data-story-share-status]');if(navigator.share){try{await navigator.share({title:document.title,url:location.href});}catch(error){if(error?.name!=='AbortError'&&status)status.textContent=marketLocale==='ja-JP'?'共有できませんでした':marketLocale==='es-MX'?'No se pudo compartir':'Could not share';}}else await copyText(location.href,status);}
+  });
   if(isGenericStory&&!current&&!managedStoryRoute){location.replace(marketContext('/vibeya/inspiration/index.html'));return;}
   const marketStoryUrl=current?.marketUrls?.[marketCountry];
   if(isGenericStory&&!managedStoryRoute&&marketStoryUrl&&new URL(marketStoryUrl,location.href).pathname!==location.pathname){location.replace(marketStoryUrl);return;}
