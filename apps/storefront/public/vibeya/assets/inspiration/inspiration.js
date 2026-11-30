@@ -65,6 +65,10 @@ document.addEventListener('DOMContentLoaded',async()=>{
       const ordered=lines.every(line=>/^\d+\.\s+/.test(line));
       const unordered=lines.every(line=>/^[-*]\s+/.test(line));
       if(ordered||unordered){const list=document.createElement(ordered?'ol':'ul');lines.forEach(line=>{const item=document.createElement('li');renderInline(line.replace(ordered?/^\d+\.\s+/:/^[-*]\s+/,''),item);list.append(item);});nodes.push(list);continue;}
+      const next=blocks[index+1]||'';
+      const isShortSectionHeading=index>0&&block.length<=88&&next.length>=55&&next.length>=block.length*1.6&&!/[.!?。！？:]$/.test(block);
+      if(isShortSectionHeading){const element=document.createElement('h2');renderInline(block,element);nodes.push(element);continue;}
+      if(index===0&&block.length<=100&&next.length>=55&&!/[.!?。！？:]$/.test(block)){const element=document.createElement('p');element.className='article-lead';renderInline(block,element);nodes.push(element);continue;}
       const paragraph=document.createElement('p');renderInline(block.replace(/\n/g,' '),paragraph);nodes.push(paragraph);
     }
     container.replaceChildren(...nodes);
@@ -137,6 +141,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     const slug=new URL(link.href,location.href).pathname.split('/').pop();
     const entry=findInspirationBySlug(slug);
     if(!marketCatalogLoaded||!entry||excludedIds.has(entry.id)||entry.published===false){section.hidden=true;section.dataset.destinationUnavailable='true';return;}
+    section.dataset.inspirationId=entry.id;
     if(entry.summary){const description=section.querySelector('.featured-text > p');if(description)description.textContent=entry.summary;}
     if(localizedMarket&&entry.title){const heading=section.querySelector('.featured-text h2');if(heading)heading.textContent=entry.title;const chips=section.querySelector('.featured-text .chips');if(chips)chips.replaceChildren(...(entry.tags||[]).map(tag=>{const chip=document.createElement('span');chip.className='chip';chip.textContent=tag;return chip;}));const rows=section.querySelectorAll('.featured-text .detail-row');for(const [index,key] of ['product','pattern','style'].entries()){const row=rows[index];if(!row)continue;const strong=row.querySelector('strong');const value=row.querySelector('span');if(strong)strong.textContent=marketPhrase(key[0].toUpperCase()+key.slice(1));if(value)value.textContent=facetLabel(key,entry[key])||entry[key]||'';}const spotlight=section.querySelector('.featured-text .pill-label');if(spotlight)spotlight.textContent=marketPhrase('DESIGN SPOTLIGHT');const action=section.querySelector('.featured-text .actions a');if(action){action.textContent=marketPhrase('Read the Design Story →');action.href=entry.slug?.startsWith('story.html?inspiration=')?`/${marketCountry}/inspiration/${encodeURIComponent(entry.id)}`:marketContext(`/vibeya/inspiration/story.html?inspiration=${encodeURIComponent(entry.id)}`);}}
     if(link&&entry.marketUrls?.[marketCountry])link.href=entry.marketUrls[marketCountry];
