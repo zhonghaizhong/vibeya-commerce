@@ -1,6 +1,7 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
 import { useCallback, useEffect, useState } from "react"
+import { InspirationArticleEditor, InspirationImagePreview, InspirationSeoPreview } from "../../../components/inspiration-article-editor"
 
 type LocalizedInspiration = { title: string; summary: string; articleBody: string; tags: string[]; image: string; cardImage: string }
 type Facet = "product" | "pattern" | "style"
@@ -126,7 +127,7 @@ const StoreContentPage = () => {
       const form = new FormData()
       form.append("files", file)
       const response = await fetch("/admin/uploads", { method: "POST", credentials: "same-origin", body: form })
-      const data = await response.json() as { inspirations: Inspiration[]; taxonomy: Taxonomy; error?: string }
+      const data = await response.json() as { files?: Array<{ url?: string }>; message?: string; error?: string }
       const url = data.files?.[0]?.url
       if (!response.ok || typeof url !== "string") throw new Error(data.message || data.error || "图片上传失败。")
       update(index, { [field]: url })
@@ -296,10 +297,10 @@ const StoreContentPage = () => {
             </section>
 
             <section className="flex flex-col gap-3 border-t border-ui-border-base pt-5">
-              <div><Heading level="h3">图片</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">卡片图用于首页和灵感列表，建议统一为 4:5 竖版比例；前端会完整显示图片，不裁切标题。专题主图用于文章页。</Text></div>
+              <div><Heading level="h3">图片</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">图片直接上传到管理后台媒体库并关联到文章。卡片图建议使用 4:5 竖图（例如 1080 × 1350）；前台使用完整图片适配卡片，避免裁掉标题或产品。专题主图用于文章页。</Text></div>
               <div className="grid gap-5 md:grid-cols-2">
-                <div><label className={labelClass}>卡片图片<input className={inputClass} value={item.cardImage} onChange={(event) => update(index, { cardImage: event.target.value })} placeholder="上传图片或粘贴图片地址" /></label><input className="mt-2 block w-full text-sm text-ui-fg-subtle" type="file" accept="image/*" aria-label="上传灵感卡片图片" disabled={saving || uploading === `${index}-cardImage`} onChange={(event) => { void uploadImage(index, "cardImage", event.target.files?.[0]); event.currentTarget.value = "" }} />{uploading === `${index}-cardImage` && <Text size="small">正在上传…</Text>}{item.cardImage && <img className="mt-3 max-h-48 max-w-full rounded-lg border border-ui-border-base object-contain" src={item.cardImage} alt={`${item.title || "灵感"}卡片预览`} />}{item.image && item.cardImage !== item.image && <button type="button" disabled={saving} onClick={() => update(index, { cardImage: item.image })} className="mt-2 rounded-md border border-ui-border-base px-2.5 py-1.5 text-xs text-ui-fg-base disabled:opacity-50">使用专题主图</button>}</div>
-                <div><label className={labelClass}>文章专题主图<input className={inputClass} value={item.image} onChange={(event) => update(index, { image: event.target.value })} placeholder="上传图片或粘贴图片地址" /></label><input className="mt-2 block w-full text-sm text-ui-fg-subtle" type="file" accept="image/*" aria-label="上传专题主图" disabled={saving || uploading === `${index}-image`} onChange={(event) => { void uploadImage(index, "image", event.target.files?.[0]); event.currentTarget.value = "" }} />{uploading === `${index}-image` && <Text size="small">正在上传…</Text>}{item.image && <img className="mt-3 max-h-48 max-w-full rounded-lg border border-ui-border-base object-contain" src={item.image} alt={`${item.title || "灵感"}专题主图预览`} />}</div>
+                <div><label className={labelClass}>卡片图片<input className={inputClass} value={item.cardImage} onChange={(event) => update(index, { cardImage: event.target.value })} placeholder="上传图片或粘贴图片地址" /></label><input className="mt-2 block w-full text-sm text-ui-fg-subtle" type="file" accept="image/*" aria-label="上传灵感卡片图片" disabled={saving || uploading === `${index}-cardImage`} onChange={(event) => { void uploadImage(index, "cardImage", event.target.files?.[0]); event.currentTarget.value = "" }} />{uploading === `${index}-cardImage` && <Text size="small">正在上传…</Text>}<InspirationImagePreview src={item.cardImage} alt={`${item.title || "灵感"}卡片预览`} card />{item.image && item.cardImage !== item.image && <button type="button" disabled={saving} onClick={() => update(index, { cardImage: item.image })} className="mt-2 rounded-md border border-ui-border-base px-2.5 py-1.5 text-xs text-ui-fg-base disabled:opacity-50">使用专题主图</button>}</div>
+                <div><label className={labelClass}>文章专题主图<input className={inputClass} value={item.image} onChange={(event) => update(index, { image: event.target.value })} placeholder="上传图片或粘贴图片地址" /></label><input className="mt-2 block w-full text-sm text-ui-fg-subtle" type="file" accept="image/*" aria-label="上传专题主图" disabled={saving || uploading === `${index}-image`} onChange={(event) => { void uploadImage(index, "image", event.target.files?.[0]); event.currentTarget.value = "" }} />{uploading === `${index}-image` && <Text size="small">正在上传…</Text>}<InspirationImagePreview src={item.image} alt={`${item.title || "灵感"}专题主图预览`} /></div>
               </div>
               <div className="grid gap-5 border-t border-ui-border-base pt-5 md:grid-cols-2">
                 <div>
@@ -328,9 +329,10 @@ const StoreContentPage = () => {
             </section>
 
             <section className="flex flex-col gap-3 border-t border-ui-border-base pt-5">
-              <div><Heading level="h3">文章内容</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">正文中空一行即可另起一段；章节标题单独成行并空一行，前台会自动使用统一的标题层级。也可用 ## 或 ### 明确标记标题。</Text></div>
+              <div><Heading level="h3">文章内容</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">使用内容模块填写文章；保存后前台自动套用统一排版，无需编辑前端代码。可调整模块顺序，并添加章节、重点信息、步骤、可复制提示词和 FAQ。</Text></div>
               <label className={labelClass}>简短介绍<textarea className={inputClass} rows={3} value={item.summary} onChange={(event) => update(index, { summary: event.target.value })} placeholder="用一两句话介绍这个设计" /></label>
-              <label className={labelClass}>详细正文<textarea className={inputClass} rows={6} value={item.articleBody} onChange={(event) => update(index, { articleBody: event.target.value })} placeholder="介绍设计灵感、图案特点或适合的商品" /></label>
+              <InspirationArticleEditor value={item.articleBody} onChange={(articleBody) => update(index, { articleBody })} disabled={saving} />
+              <InspirationSeoPreview title={item.title} summary={item.summary} articleBody={item.articleBody} tags={item.tags} />
             </section>
 
             <section className="flex flex-col gap-4 border-t border-ui-border-base pt-5">
@@ -342,14 +344,15 @@ const StoreContentPage = () => {
                   <legend className="px-1 text-sm font-semibold text-ui-fg-base">{label}{assigned && item.published ? <span className="ml-2 text-ui-fg-warning">{translationComplete(copy) ? "已完成" : "发布前必填"}</span> : null}</legend>
                   <label className={labelClass}>标题<input className={inputClass} value={copy.title} onChange={(event) => updateTranslation(index, locale, { title: event.target.value })} /></label>
                   <label className={labelClass}>简短介绍<textarea className={inputClass} rows={2} value={copy.summary} onChange={(event) => updateTranslation(index, locale, { summary: event.target.value })} /></label>
-                  <label className={labelClass}>详细正文<textarea className={inputClass} rows={4} value={copy.articleBody} onChange={(event) => updateTranslation(index, locale, { articleBody: event.target.value })} /></label>
+                  <div className="flex flex-col gap-2"><Text size="small" className="font-medium text-ui-fg-base">分语言文章模块</Text><InspirationArticleEditor value={copy.articleBody} onChange={(articleBody) => updateTranslation(index, locale, { articleBody })} disabled={saving} locale={locale} /></div>
+                  <InspirationSeoPreview title={copy.title} summary={copy.summary} articleBody={copy.articleBody} tags={copy.tags} />
                   <label className={labelClass}>标签（逗号分隔）<input className={inputClass} value={copy.tags.join(", ")} onChange={(event) => updateTranslation(index, locale, { tags: event.target.value.split(",").map((tag) => tag.trim()).filter(Boolean) })} /></label>
                   <div className="grid gap-4 md:grid-cols-2">
                     {([ ["cardImage", "当地卡片图片"], ["image", "当地文章主图"] ] as const).map(([field, fieldLabel]) => <div key={field}>
                       <label className={labelClass}>{fieldLabel}<input className={inputClass} value={copy[field]} onChange={(event) => updateTranslation(index, locale, { [field]: event.target.value })} placeholder="上传当地语言图片或粘贴图片地址" /></label>
                       <input className="mt-2 block w-full text-sm text-ui-fg-subtle" type="file" accept="image/*" aria-label={`上传${label}${fieldLabel}`} disabled={saving || uploading === `${index}-${locale}-${field}`} onChange={(event) => { void uploadLocalizedImage(index, locale, field, event.target.files?.[0]); event.currentTarget.value = "" }} />
                       {uploading === `${index}-${locale}-${field}` && <Text size="small">正在上传…</Text>}
-                      {copy[field] && <img className="mt-3 max-h-40 max-w-full rounded-lg border border-ui-border-base object-contain" src={copy[field]} alt={`${label}${fieldLabel}预览`} />}
+                      <InspirationImagePreview src={copy[field]} alt={`${label}${fieldLabel}预览`} card={field === "cardImage"} />
                     </div>)}
                   </div>
                 </fieldset>
