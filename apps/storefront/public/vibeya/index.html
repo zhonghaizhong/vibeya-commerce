@@ -2921,7 +2921,7 @@ const blanket=chosen.id==='sds-97226';
   document.addEventListener('keydown',e=>{if($('#howItWorksOverlay').classList.contains('open')){if(e.key==='Escape'){e.preventDefault();hideHowItWorks();}else if(e.key==='Tab'){const focusable=Array.from($('#howItWorksOverlay').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])')).filter(element=>element.offsetParent!==null);if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}return;}if(e.key==='Escape'){if($('#imageZoomOverlay').classList.contains('open'))closeImageZoom();else{hideStudio();hideSearch();hideCart();$('#nav').classList.remove('open');}}});
 })();
 </script>
-<script src="assets/shared/market-locale.js?v=site-locale-copy-30" defer></script>
+<script src="assets/shared/market-locale.js?v=site-locale-copy-31" defer></script>
 <script src="assets/shared/site-content.js?v=site-content-2" defer></script>
 </body>
 </html>
