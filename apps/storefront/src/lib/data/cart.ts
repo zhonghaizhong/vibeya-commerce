@@ -416,9 +416,9 @@ export async function placeOrder(cartId?: string) {
 }
 
 /**
- * Updates the countrycode param and revalidates the regions cache
- * @param regionId
- * @param countryCode
+ * Updates the selected market and revalidates market-sensitive caches.
+ * Navigation is left to the caller so the browser can go straight to the
+ * selected market homepage without an intermediate redirect.
  */
 export async function updateRegion(countryCode: string) {
   const normalizedCountryCode = countryCode.toLowerCase()
@@ -451,7 +451,7 @@ export async function updateRegion(countryCode: string) {
     path: "/",
   })
 
-  redirect(`/${normalizedCountryCode}/`)
+  return normalizedCountryCode
 }
 
 export async function listCartOptions(countryCode?: string) {

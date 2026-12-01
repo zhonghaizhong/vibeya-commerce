@@ -11,7 +11,7 @@ import { Fragment, useEffect, useMemo, useState } from "react"
 import ReactCountryFlag from "react-country-flag"
 
 import { StateType } from "@lib/hooks/use-toggle-state"
-import { useParams } from "next/navigation"
+import { useParams, useRouter } from "next/navigation"
 import { updateRegion } from "@lib/data/cart"
 import { HttpTypes } from "@medusajs/types"
 import { SUPPORTED_MARKET_COUNTRIES } from "@lib/vibeya/markets"
@@ -31,6 +31,7 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
   const [current, setCurrent] = useState<CountryOption | undefined>(undefined)
 
   const { countryCode } = useParams()
+  const router = useRouter()
 
   const { state, close } = toggleState
 
@@ -59,6 +60,8 @@ const CountrySelect = ({ toggleState, regions }: CountrySelectProps) => {
   const handleChange = (option: CountryOption) => {
     close()
     void updateRegion(option.country)
+      .then((destination) => router.push(`/${destination}/`))
+      .catch(() => undefined)
   }
 
   return (

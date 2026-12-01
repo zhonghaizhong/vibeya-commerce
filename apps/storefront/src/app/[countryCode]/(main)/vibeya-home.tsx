@@ -217,7 +217,9 @@ export default function VibeyaHome({ countryCode, locale, isAuthenticated, stand
       if (event.data?.type === "vibeya:change-destination" && typeof event.data.countryCode === "string") {
         const nextCountry = event.data.countryCode.toLowerCase()
         if (!["us", "ca", "jp", "mx"].includes(nextCountry) || nextCountry === countryCode.toLowerCase()) return
-        void updateRegion(nextCountry).catch(() => undefined)
+        void updateRegion(nextCountry)
+          .then((destination) => router.push(`/${destination}/`))
+          .catch(() => undefined)
         return
       }
       if (event.data?.type === "vibeya:change-language" && typeof event.data.locale === "string") {

@@ -61,7 +61,12 @@ export default function Nav({ countryCode, currentLocale }: NavProps) {
   const changeDestination = (nextCountry: string) => {
     if (nextCountry === normalizedCountry) return
     startTransition(async () => {
-      await updateRegion(nextCountry)
+      try {
+        const destination = await updateRegion(nextCountry)
+        router.push(`/${destination}/`)
+      } catch {
+        // Keep the current page if the market preference could not be saved.
+      }
     })
   }
   const changeLanguage = (locale: string) => {
