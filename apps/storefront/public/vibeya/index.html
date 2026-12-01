@@ -1004,7 +1004,7 @@
   <div class="overlay" id="searchOverlay" role="presentation"><div class="dialog search-dialog" role="dialog" aria-modal="true" aria-labelledby="searchTitle"><div class="dialog-head"><div><h2 id="searchTitle">What would you like to make?</h2><p>Search products and design inspiration in one place.</p></div><button class="close-btn" id="closeSearch" aria-label="Close">×</button></div><div class="inner"><input class="search-input" id="siteSearch" type="search" placeholder="Try 'hoodie', 'retro', 'cute cat'..." aria-label="Search products"/><div class="search-results" id="searchResults"></div></div></div></div>
   <div class="drawer-overlay" id="drawerOverlay"></div><aside class="drawer" id="cartDrawer" aria-labelledby="drawerTitle"><div class="drawer-head"><h2 id="drawerTitle">Your Bag <span id="drawerCount">(0)</span></h2><button class="close-btn" id="closeCart" aria-label="Close">×</button></div><div id="cartContent"></div><div class="drawer-note">Demo only. Items are stored in this browser; delivery, payment and order submission have not been connected.</div></aside>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="assets/shared/market-translations.generated.js?v=market-copy-5"></script>
+<script src="assets/shared/market-translations.generated.js?v=market-copy-6"></script>
 <script>
 (function(){
   // ===============================================================
@@ -2921,7 +2921,7 @@ const blanket=chosen.id==='sds-97226';
   document.addEventListener('keydown',e=>{if($('#howItWorksOverlay').classList.contains('open')){if(e.key==='Escape'){e.preventDefault();hideHowItWorks();}else if(e.key==='Tab'){const focusable=Array.from($('#howItWorksOverlay').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled])')).filter(element=>element.offsetParent!==null);if(focusable.length){const first=focusable[0],last=focusable[focusable.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}}return;}if(e.key==='Escape'){if($('#imageZoomOverlay').classList.contains('open'))closeImageZoom();else{hideStudio();hideSearch();hideCart();$('#nav').classList.remove('open');}}});
 })();
 </script>
-<script src="assets/shared/market-locale.js?v=site-locale-copy-31" defer></script>
+<script src="assets/shared/market-locale.js?v=site-locale-copy-32" defer></script>
 <script src="assets/shared/site-content.js?v=site-content-2" defer></script>
 </body>
 </html>

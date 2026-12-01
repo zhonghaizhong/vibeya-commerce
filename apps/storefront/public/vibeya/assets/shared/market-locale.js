@@ -89,29 +89,51 @@
       }, part)
     }
     const details = normalized.match(/^View details for (.+) in (.+)$/i)
+    const viewDetails = normalized.match(/^View details for (.+)$/i)
     const view = normalized.match(/^View (.+) in (.+)$/i)
     const viewItem = normalized.match(/^View (.+)$/i)
+    const openCard = normalized.match(/^Open (.+?) inspiration card$/i)
+    const openItem = normalized.match(/^Open (.+)$/i)
     const preview = normalized.match(/^Preview (.+) colors$/i)
     const previewColor = normalized.match(/^Preview (.+)$/i)
     const colorAvailability = normalized.match(/^(.+?) · (\d+) colors available$/i)
     const catalogSummary = normalized.match(/^(.+?) · (\d+) colors? · (\d+) options?$/i)
+    const availableColors = normalized.match(/^(.*?)\s*(?:available colors|colores disponibles|選べるカラー):\s*(.+)$/i)
+    const designIdeaAlt = normalized.match(/^(.+?) design idea$/i)
     const productImageAlt = normalized.match(/^(.+) — product gallery image (\d+)$/i)
     const galleryImageLabel = normalized.match(/^View (.+?) image (\d+): (.+)$/i)
+    const translateColor = color => {
+      const name = normalize(color)
+      if (name.toLowerCase() === "clear") return ({ "ja-JP": "クリア", "es-MX": "Transparente", "fr-CA": "Transparent" }[locale] || "Clear")
+      return translatePart(name)
+    }
     if (locale === "ja-JP" && productImageAlt) return `${translatePart(productImageAlt[1])}・商品画像${productImageAlt[2]}`
     if (locale === "es-MX" && productImageAlt) return `${translatePart(productImageAlt[1])} — imagen del producto ${productImageAlt[2]}`
     if (locale === "fr-CA" && productImageAlt) return `${translatePart(productImageAlt[1])} — image du produit ${productImageAlt[2]}`
     if (galleryImageLabel && locale === "ja-JP") return `${translatePart(galleryImageLabel[1])}・画像${galleryImageLabel[2]}：${translatePart(galleryImageLabel[3])}`
     if (galleryImageLabel && locale === "es-MX") return `Ver imagen ${galleryImageLabel[2]} de ${translatePart(galleryImageLabel[1])}: ${translatePart(galleryImageLabel[3])}`
     if (galleryImageLabel && locale === "fr-CA") return `Voir l’image ${galleryImageLabel[2]} de ${translatePart(galleryImageLabel[1])} : ${translatePart(galleryImageLabel[3])}`
+    if (locale === "ja-JP" && designIdeaAlt) return `${translatePart(designIdeaAlt[1])}のデザインアイデア`
+    if (locale === "es-MX" && designIdeaAlt) return `Idea de diseño: ${translatePart(designIdeaAlt[1])}`
+    if (locale === "fr-CA" && designIdeaAlt) return `Idée de design : ${translatePart(designIdeaAlt[1])}`
+    if (locale === "ja-JP" && openCard) return `${translatePart(openCard[1])}のアイデアを開く`
+    if (locale === "es-MX" && openCard) return `Abrir inspiración: ${translatePart(openCard[1])}`
+    if (locale === "fr-CA" && openCard) return `Ouvrir l’inspiration : ${translatePart(openCard[1])}`
+    if (locale === "ja-JP" && openItem) return `${translatePart(openItem[1])}を開く`
+    if (locale === "es-MX" && openItem) return `Abrir ${translatePart(openItem[1])}`
+    if (locale === "fr-CA" && openItem) return `Ouvrir ${translatePart(openItem[1])}`
     if (locale === "ja-JP" && details) return `${translatePart(details[1])}（${translatePart(details[2])}）の詳細を見る`
+    if (locale === "ja-JP" && viewDetails) return `${translatePart(viewDetails[1])}の詳細を見る`
     if (locale === "ja-JP" && view) return `${translatePart(view[1])}（${translatePart(view[2])}）を見る`
     if (locale === "ja-JP" && viewItem) return `${translatePart(viewItem[1])}を見る`
     if (locale === "ja-JP" && preview) return `${translatePart(preview[1])}のカラーを確認`
     if (locale === "es-MX" && details) return `Ver detalles de ${translatePart(details[1])} en ${translatePart(details[2])}`
+    if (locale === "es-MX" && viewDetails) return `Ver detalles de ${translatePart(viewDetails[1])}`
     if (locale === "es-MX" && view) return `Ver ${translatePart(view[1])} en ${translatePart(view[2])}`
     if (locale === "es-MX" && viewItem) return `Ver ${translatePart(viewItem[1])}`
     if (locale === "es-MX" && preview) return `Ver colores de ${translatePart(preview[1])}`
     if (locale === "fr-CA" && details) return `Voir les détails de ${translatePart(details[1])} en ${translatePart(details[2])}`
+    if (locale === "fr-CA" && viewDetails) return `Voir les détails de ${translatePart(viewDetails[1])}`
     if (locale === "fr-CA" && view) return `Voir ${translatePart(view[1])} en ${translatePart(view[2])}`
     if (locale === "fr-CA" && viewItem) return `Voir ${translatePart(viewItem[1])}`
     if (locale === "fr-CA" && preview) return `Voir les couleurs de ${translatePart(preview[1])}`
@@ -120,17 +142,24 @@
     if (locale === "fr-CA" && previewColor) return `Aperçu des couleurs : ${translatePart(previewColor[1])}`
     if (colorAvailability) {
       const [, color, count] = colorAvailability
-      const localizedColor = translatePart(color)
+      const localizedColor = translateColor(color)
       if (locale === "ja-JP") return `${localizedColor} · ${count}色`
       if (locale === "es-MX") return `${localizedColor} · ${count} ${Number(count) === 1 ? "color disponible" : "colores disponibles"}`
       if (locale === "fr-CA") return `${localizedColor} · ${count} ${Number(count) === 1 ? "couleur offerte" : "couleurs offertes"}`
     }
     if (catalogSummary) {
       const [, color, colorCount, optionCount] = catalogSummary
-      const localizedColor = translatePart(color)
+      const localizedColor = translateColor(color)
       if (locale === "ja-JP") return `${localizedColor} · ${colorCount}色 · ${optionCount}種類`
       if (locale === "es-MX") return `${localizedColor} · ${colorCount} ${Number(colorCount) === 1 ? "color" : "colores"} · ${optionCount} ${Number(optionCount) === 1 ? "opción" : "opciones"}`
       if (locale === "fr-CA") return `${localizedColor} · ${colorCount} ${Number(colorCount) === 1 ? "couleur" : "couleurs"} · ${optionCount} ${Number(optionCount) === 1 ? "option" : "options"}`
+    }
+    if (availableColors) {
+      const prefix = availableColors[1] ? `${translatePart(availableColors[1])} · ` : ""
+      const localizedColors = availableColors[2].split(/,\s*/).map(translateColor).join(locale === "ja-JP" ? "、" : ", ")
+      if (locale === "ja-JP") return `${prefix}選べるカラー：${localizedColors}`
+      if (locale === "es-MX") return `${prefix}Colores disponibles: ${localizedColors}`
+      if (locale === "fr-CA") return `${prefix}Couleurs offertes : ${localizedColors}`
     }
     const galleryHint = normalized.match(/^Choose any of the (\d+) main images\. Color, size and print placement stay linked to your product\.$/i)
     const uploadedCount = normalized.match(/^(\d+) \/ 6 uploaded$/i)
