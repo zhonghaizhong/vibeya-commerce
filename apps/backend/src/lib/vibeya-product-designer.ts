@@ -12,10 +12,33 @@ export type VibeyaProductDesignerConfig = {
   enabled: boolean
   legacyProfile?: string
   generationPromptTemplate: string
+  examplePrompt: string
   mode: "front-back" | "full-surface"
   placements: Array<"front" | "back" | "both" | "wrap">
   galleryUrls: string[]
   references: VibeyaProductDesignerReference[]
+}
+
+export function getDefaultVibeyaProductExample(handle: string, title = "") {
+  const key = `${handle} ${title}`.toLowerCase()
+  if (key.includes("organizer-pouch") || key.includes("pouch set")) return "Small pouch (LEFT): Show a tiny frightened mouse looking toward the large pouch. Large pouch (RIGHT): Show a cheerful cat enjoying an orange. Make the two characters interact through their gaze, but keep each character and its action on its assigned pouch only. Use a coordinated playful palette; print directly on the clear PVC with no white background."
+  if (key.includes("backpack")) return "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware."
+  if (key.includes("drawstring gym bag") || key.includes("gym bag")) return "Create a dynamic gym-bag design with a bold basketball, lightning-shaped motion lines, and a short sporty phrase. Apply it across the printable fabric areas while keeping straps, mesh pockets, zippers, and shoe compartment details clear."
+  if (key.includes("tumbler")) return "Create a cohesive full-wrap design of tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold. Continue the pattern smoothly around the whole tumbler; keep the lid and rim clean."
+  if (key.includes("bath mat")) return "Create a cheerful full-surface bath mat illustration of a sleepy duck floating among soft blue bubbles and small daisies. Fill the printable face edge to edge and keep the complete design inside the mat shape."
+  if (key.includes("flannel throw") || key.includes("blanket")) return "Create a cozy full-front blanket illustration of a small fox curled beneath a starry night sky, using warm rust, cream, and muted blue. Let the artwork fill the visible blanket face naturally."
+  if (key.includes("basketball uniform")) return "Jersey front: Add a bold basketball emblem and the number 24. Jersey back: Add a coordinated player name and number 24. Shorts: Add matching side graphics. Keep each instruction on its assigned uniform panel."
+  if (key.includes("beanie")) return "Create a compact mountain-and-pine emblem with a small sunrise in warm orange and cream. Keep the full design inside the front cuff print area; leave the crown and back plain."
+  if (key.includes("metal bottle cap") || key.includes("wall sign")) return "Create a playful set of distinct animal portraits in a retro tattoo-flash style. For multiple signs, assign one portrait to each piece in the selected layout and keep every design inside its round face."
+  if (key.includes("wallet")) return "Create a refined vintage botanical illustration with a small golden moth and fine cream linework. Keep the artwork on the requested wallet panel only and preserve the black leather texture, border, and stitching."
+  if (key.includes("apron")) return "Create a fun kitchen illustration of a confident little tomato chef with herbs and the phrase “SAUCE BOSS”. Print only in the marked bib area, with no added white background; leave straps, pockets, and the rest of the apron unchanged."
+  if (key.includes("shower curtain")) return "Create a calm full-surface coastal scene with blue waves, small seashells, and soft sunrise colors. Extend the pattern across the printable curtain panel while keeping the hem and hanging hardware clear."
+  if (key.includes("baseball cap") || key.includes("denim cap")) return "Create a compact embroidered-look mountain badge with a crescent moon and pine trees in cream and muted gold. Keep the artwork within the marked front crown panel and leave the brim and seams unchanged."
+  if (key.includes("tankini")) return "Create a coordinated tropical leaf print in deep teal, coral, and sand. Adapt the same motif to the top and shorts while preserving their trim, seams, and separate garment shapes."
+  if (key.includes("yoga set")) return "Create a coordinated matte-fabric yoga set print with an abstract blue sunburst and fine navy botanical marks. Adapt the motif across the top and shorts, preserving black binding, seams, and the real garment proportions."
+  if (key.includes("hoodie")) return "Create a bold but clean celestial design with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”. Keep all artwork inside the selected print area and preserve the washed fabric, seams, hood, and pocket."
+  if (key.includes("long sleeve tee") || key.includes("tee")) return "Create a cheerful retro camping illustration with a tiny fox, a crescent moon, and the phrase “TAKE THE SCENIC ROUTE”. Keep the artwork inside the selected print area and preserve the shirt fabric and seams."
+  return `Create an original, product-appropriate custom design for ${title || handle}. Follow the selected print placement and keep all artwork inside its printable area; preserve the product's material, color, construction, and unprinted parts.`
 }
 
 const allowedPlacements = new Set(["front", "back", "both", "wrap"])
@@ -92,6 +115,7 @@ export function normalizeVibeyaProductDesigner(value: unknown): VibeyaProductDes
     enabled: input.enabled === true,
     ...(typeof input.legacyProfile === "string" && input.legacyProfile ? { legacyProfile: input.legacyProfile.slice(0, 100) } : {}),
     generationPromptTemplate: typeof input.generationPromptTemplate === "string" ? input.generationPromptTemplate.trim().slice(0, 8000) : "",
+    examplePrompt: typeof input.examplePrompt === "string" ? input.examplePrompt.trim().slice(0, 1800) : "",
     mode: typeof input.mode === "string" && allowedModes.has(input.mode) ? input.mode as VibeyaProductDesignerConfig["mode"] : "front-back",
     placements,
     galleryUrls: Array.isArray(input.galleryUrls) ? input.galleryUrls.map(safeImageUrl).filter(Boolean).slice(0, 12) : [],
@@ -104,6 +128,7 @@ export function getPublicVibeyaProductDesigner(value: unknown): Omit<VibeyaProdu
   return {
     enabled: config.enabled,
     ...(config.legacyProfile ? { legacyProfile: config.legacyProfile } : {}),
+    examplePrompt: config.examplePrompt,
     mode: config.mode,
     placements: config.placements,
     galleryUrls: config.galleryUrls,

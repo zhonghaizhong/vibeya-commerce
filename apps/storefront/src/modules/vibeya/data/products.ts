@@ -13,6 +13,7 @@ export type VibeyaProduct = {
   designerConfig?: {
     enabled: boolean
     legacyProfile?: string
+    examplePrompt?: string
     mode: "front-back" | "full-surface"
     placements: Array<"front" | "back" | "both" | "wrap">
     galleryUrls: string[]

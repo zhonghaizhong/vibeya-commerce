@@ -1,7 +1,7 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
-import { getLegacyVibeyaProductDesigner, normalizeVibeyaProductDesigner, VIBEYA_PRODUCT_DESIGNER_METADATA_KEY } from "../../../../lib/vibeya-product-designer"
+import { getDefaultVibeyaProductExample, getLegacyVibeyaProductDesigner, normalizeVibeyaProductDesigner, VIBEYA_PRODUCT_DESIGNER_METADATA_KEY } from "../../../../lib/vibeya-product-designer"
 import { getVibeyaProductContent, VIBEYA_PRODUCT_CONTENT_METADATA_KEY } from "../../../../lib/vibeya-product-content"
 
 type ProductRow = { id: string; title: string; handle: string; status: string; metadata?: Record<string, unknown> | null; variants?: Array<{ options?: Array<{ value?: string; option?: { title?: string } }> }> }
@@ -41,6 +41,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
       const products = await loadProducts(req)
       let designerImported = 0
       let promptTemplatesImported = 0
+      let examplePromptsImported = 0
       let contentImported = 0
       const updates = products.flatMap((product) => {
         const metadata = { ...(product.metadata ?? {}) }
@@ -61,6 +62,15 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           promptTemplatesImported += 1
           changed = true
         }
+        const designer = normalizeVibeyaProductDesigner(metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
+        if (designer.enabled && !designer.examplePrompt) {
+          metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY] = {
+            ...designer,
+            examplePrompt: getDefaultVibeyaProductExample(product.handle, product.title),
+          }
+          examplePromptsImported += 1
+          changed = true
+        }
         if (product.handle?.startsWith("vibeya-")) {
           const currentContent = metadata[VIBEYA_PRODUCT_CONTENT_METADATA_KEY]
           const content = getVibeyaProductContent(product.handle, currentContent)
@@ -73,7 +83,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
         return changed ? [{ id: product.id, metadata }] : []
       })
       if (updates.length) await updateProductsWorkflow(req.scope).run({ input: { products: updates } })
-      return res.json({ imported: designerImported, promptTemplatesImported, contentImported, updated: updates.length })
+      return res.json({ imported: designerImported, promptTemplatesImported, examplePromptsImported, contentImported, updated: updates.length })
     } catch (error) {
       console.error("Unable to import current frontend product designer settings", error)
       return res.status(500).json({ error: "导入现有商品设计配置失败，请稍后重试。" })
