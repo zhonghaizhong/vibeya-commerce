@@ -22,7 +22,8 @@ const uploadFiles = async (files: FileList | null) => {
 const referencesToText = (references: Reference[]) => references.map((item) => [item.color, item.size, item.side, item.baseImageUrl, item.printAreaImageUrl].join(" | ")).join("\n")
 const parseReferences = (value: string): Reference[] => value.split("\n").map((line) => {
   const [color = "", size = "", side = "front", baseImageUrl = "", printAreaImageUrl = ""] = line.split("|").map((part) => part.trim())
-  return { color, size, side: side === "back" || side === "surface" ? side : "front", baseImageUrl, printAreaImageUrl }
+  const normalizedSide: Reference["side"] = side === "back" || side === "surface" ? side : "front"
+  return { color, size, side: normalizedSide, baseImageUrl, printAreaImageUrl }
 }).filter((item) => item.baseImageUrl)
 const textClass = "mt-1 w-full rounded-md border border-ui-border-base bg-ui-bg-field px-3 py-2 text-sm text-ui-fg-base outline-none focus:border-ui-border-interactive"
 
