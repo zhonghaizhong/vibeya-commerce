@@ -20,6 +20,7 @@ type Inspiration = {
   articleBody: string
   useManagedImage: boolean
   product: string
+  productHandle?: string
   pattern: string
   style: string
   tags: string[]
@@ -35,7 +36,7 @@ const emptyEntry = (items: Inspiration[]): Inspiration => {
   let suffix = 1
   let id = "new-inspiration"
   while (items.some((item) => item.id === id)) id = `new-inspiration-${++suffix}`
-  return { id, title: "", slug: `story.html?inspiration=${id}`, image: "", cardImage: "", summary: "", articleBody: "", useManagedImage: true, product: "", pattern: "", style: "", tags: [], published: false, homeFeatured: false, countryCodes: ["us"] }
+  return { id, title: "", slug: `story.html?inspiration=${id}`, image: "", cardImage: "", summary: "", articleBody: "", useManagedImage: true, product: "", productHandle: "", pattern: "", style: "", tags: [], published: false, homeFeatured: false, countryCodes: ["us"] }
 }
 
 const StoreContentPage = () => {
@@ -293,6 +294,7 @@ const StoreContentPage = () => {
                 <label className={labelClass}>标题<input className={inputClass} value={item.title} onChange={(event) => update(index, { title: event.target.value })} placeholder="例如：Cozy Funny Blanket" /></label>
                 <label className={labelClass}>内部编号<input className={inputClass} value={item.id} onChange={(event) => { const id = event.target.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-"); update(index, { id, ...(item.slug.startsWith("story.html?inspiration=") ? { slug: `story.html?inspiration=${id}` } : {}) }) }} placeholder="英文小写和连字符" /></label>
                 <label className={`${labelClass} md:col-span-2`}>文章地址<input className={inputClass} value={item.slug} onChange={(event) => update(index, { slug: event.target.value.trim().toLowerCase() })} /><Text size="small" className="mt-1 text-ui-fg-subtle">新文章使用统一模板；已有文章继续使用原页面。</Text></label>
+                <label className={`${labelClass} md:col-span-2`}>关联的具体商品<input className={inputClass} value={item.productHandle ?? ""} onChange={(event) => update(index, { productHandle: event.target.value.trim() })} placeholder="例如 vibeya-custom-clear-pvc-backpack" /><Text size="small" className="mt-1 text-ui-fg-subtle">填写商品目录中的 handle。详情页会按当前站点自动读取对应价格，并让定制按钮打开这件商品。</Text></label>
               </div>
             </section>
 
