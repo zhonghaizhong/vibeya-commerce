@@ -1,11 +1,49 @@
 export const VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY = "vibeya_inspiration_taxonomy"
 
 export type VibeyaInspirationFacet = "product" | "pattern" | "style"
+export type VibeyaInspirationFilterGroup = { value: string; labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>> }
 export type VibeyaInspirationFacetOption = {
   value: string
   labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>>
+  group: string
 }
 export type VibeyaInspirationTaxonomy = Record<VibeyaInspirationFacet, VibeyaInspirationFacetOption[]>
+
+export const VIBEYA_INSPIRATION_FILTER_GROUPS: Record<VibeyaInspirationFacet, VibeyaInspirationFilterGroup[]> = {
+  product: [
+    { value: "apparel-activewear", labels: { "en-US": "Apparel & Activewear", "en-CA": "Apparel & Activewear", "es-MX": "Ropa y ropa deportiva", "ja-JP": "アパレル・アクティブウェア" } },
+    { value: "bags-backpacks", labels: { "en-US": "Bags & Backpacks", "en-CA": "Bags & Backpacks", "es-MX": "Bolsas y mochilas", "ja-JP": "バッグ・バックパック" } },
+    { value: "drinkware", labels: { "en-US": "Drinkware", "en-CA": "Drinkware", "es-MX": "Bebidas y termos", "ja-JP": "ドリンクウェア" } },
+    { value: "home-kitchen", labels: { "en-US": "Home & Kitchen", "en-CA": "Home & Kitchen", "es-MX": "Hogar y cocina", "ja-JP": "ホーム・キッチン" } },
+    { value: "accessories", labels: { "en-US": "Accessories", "en-CA": "Accessories", "es-MX": "Accesorios", "ja-JP": "アクセサリー" } },
+    { value: "other", labels: { "en-US": "Other Products", "en-CA": "Other Products", "es-MX": "Otros productos", "ja-JP": "その他の商品" } },
+  ],
+  pattern: [
+    { value: "animals-nature", labels: { "en-US": "Animals & Nature", "en-CA": "Animals & Nature", "es-MX": "Animales y naturaleza", "ja-JP": "動物・自然" } },
+    { value: "sports-games", labels: { "en-US": "Sports & Games", "en-CA": "Sports & Games", "es-MX": "Deportes y juegos", "ja-JP": "スポーツ・ゲーム" } },
+    { value: "botanical-celestial", labels: { "en-US": "Botanical & Celestial", "en-CA": "Botanical & Celestial", "es-MX": "Botánica y celestial", "ja-JP": "植物・天体" } },
+    { value: "food-drink", labels: { "en-US": "Food & Drink", "en-CA": "Food & Drink", "es-MX": "Comida y bebida", "ja-JP": "食べ物・飲み物" } },
+    { value: "typography-humor", labels: { "en-US": "Typography & Humor", "en-CA": "Typography & Humor", "es-MX": "Tipografía y humor", "ja-JP": "文字・ユーモア" } },
+    { value: "americana-flags", labels: { "en-US": "Americana & Flags", "en-CA": "Americana & Flags", "es-MX": "Estilo americano y banderas", "ja-JP": "アメリカン・フラッグ" } },
+    { value: "music-pop-culture", labels: { "en-US": "Music & Pop Culture", "en-CA": "Music & Pop Culture", "es-MX": "Música y cultura pop", "ja-JP": "音楽・ポップカルチャー" } },
+    { value: "other", labels: { "en-US": "Other Patterns", "en-CA": "Other Patterns", "es-MX": "Otros patrones", "ja-JP": "その他の柄" } },
+  ],
+  style: [
+    { value: "playful-whimsical", labels: { "en-US": "Playful & Whimsical", "en-CA": "Playful & Whimsical", "es-MX": "Divertido y caprichoso", "ja-JP": "遊び心・ファンタジー" } },
+    { value: "streetwear-graphic", labels: { "en-US": "Streetwear & Graphic", "en-CA": "Streetwear & Graphic", "es-MX": "Urbano y gráfico", "ja-JP": "ストリート・グラフィック" } },
+    { value: "cozy-home", labels: { "en-US": "Cozy & Home", "en-CA": "Cozy & Home", "es-MX": "Hogar acogedor", "ja-JP": "くつろぎ・ホーム" } },
+    { value: "retro-vintage", labels: { "en-US": "Retro & Vintage", "en-CA": "Retro & Vintage", "es-MX": "Retro y vintage", "ja-JP": "レトロ・ヴィンテージ" } },
+    { value: "sporty-active", labels: { "en-US": "Sporty & Active", "en-CA": "Sporty & Active", "es-MX": "Deportivo y activo", "ja-JP": "スポーツ・アクティブ" } },
+    { value: "nature-inspired", labels: { "en-US": "Nature-Inspired", "en-CA": "Nature-Inspired", "es-MX": "Inspirado en la naturaleza", "ja-JP": "自然モチーフ" } },
+    { value: "other", labels: { "en-US": "Other Styles", "en-CA": "Other Styles", "es-MX": "Otros estilos", "ja-JP": "その他のスタイル" } },
+  ],
+}
+
+const DEFAULT_GROUP_BY_VALUE: Record<VibeyaInspirationFacet, Record<string, string>> = {
+  product: { "long-sleeve": "apparel-activewear", hoodie: "apparel-activewear", tumbler: "drinkware", "bath-mat": "home-kitchen", blanket: "home-kitchen", beanie: "accessories", "shower-curtain": "home-kitchen", tankini: "apparel-activewear", "basketball-uniform": "apparel-activewear", apron: "home-kitchen", "metal-sign": "home-kitchen", "baseball-cap": "accessories", "yoga-set": "apparel-activewear", "clear-pvc-backpack": "bags-backpacks", "custom-clear-pvc-backpack": "bags-backpacks", "drawstring-gym-bag": "bags-backpacks", "custom-gym-bags": "bags-backpacks", wallet: "accessories", "custom-wallet": "accessories" },
+  pattern: { skeleton: "typography-humor", "botanical-celestial": "botanical-celestial", "mushroom-night-garden": "botanical-celestial", animal: "animals-nature", penguin: "animals-nature", cat: "animals-nature", "rubber-duck": "animals-nature", "sleepy-sheep": "animals-nature", "sports-typography": "sports-games", "basketball-court": "sports-games", "tomato-chef": "food-drink", raccoon: "animals-nature", flag: "americana-flags", typography: "typography-humor" },
+  style: { "street-graffiti": "streetwear-graphic", "nature-streetwear": "nature-inspired", "retro-whimsical": "retro-vintage", "playful-whimsy": "playful-whimsical", "cozy-humor": "cozy-home", streetwear: "streetwear-graphic", "cozy-cute": "cozy-home", funny: "playful-whimsical", "youth-sports": "sporty-active", "retro-bar": "retro-vintage", "retro-americana": "retro-vintage", "playful-activewear": "sporty-active" },
+}
 
 const localizedLabels: Record<VibeyaInspirationFacet, { "ja-JP": Record<string, string>; "es-MX": Record<string, string> }> = {
   product: {
@@ -25,6 +63,7 @@ const localizedLabels: Record<VibeyaInspirationFacet, { "ja-JP": Record<string, 
 const options = (facet: VibeyaInspirationFacet, entries: Array<[string, string]>): VibeyaInspirationFacetOption[] => entries.map(([value, label]) => ({
   value,
   labels: { "en-US": label, "en-CA": label, "ja-JP": localizedLabels[facet]["ja-JP"][value], "es-MX": localizedLabels[facet]["es-MX"][value] },
+  group: DEFAULT_GROUP_BY_VALUE[facet][value] || "other",
 }))
 
 export const DEFAULT_VIBEYA_INSPIRATION_TAXONOMY: VibeyaInspirationTaxonomy = {
@@ -88,7 +127,10 @@ export function normalizeVibeyaInspirationTaxonomy(value: unknown): VibeyaInspir
         }
         if (!labels["en-US"] && labels["en-CA"]) labels["en-US"] = labels["en-CA"]
         if (!labels["en-CA"] && labels["en-US"]) labels["en-CA"] = labels["en-US"]
-        return { value: typeof option.value === "string" ? option.value.trim().toLowerCase() : "", labels }
+        const optionValue = typeof option.value === "string" ? option.value.trim().toLowerCase() : ""
+        const requestedGroup = typeof option.group === "string" ? option.group.trim().toLowerCase() : ""
+        const validGroup = VIBEYA_INSPIRATION_FILTER_GROUPS[facet].some((group) => group.value === requestedGroup)
+        return { value: optionValue, labels, group: validGroup ? requestedGroup : DEFAULT_GROUP_BY_VALUE[facet][optionValue] || "other" }
       })
       .filter((option) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) && Boolean(option.labels["en-US"]))
       .slice(0, 100)
@@ -104,7 +146,7 @@ export function isValidVibeyaInspirationTaxonomy(value: unknown): boolean {
     const options = taxonomy[facet] as VibeyaInspirationFacetOption[]
     const values = options.map((option) => option?.value)
     if (new Set(values).size !== values.length) return false
-    if (options.some((option) => !option || typeof option.value !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) || !option.labels || typeof option.labels["en-US"] !== "string" || !option.labels["en-US"].trim())) return false
+    if (options.some((option) => !option || typeof option.value !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) || !option.labels || typeof option.labels["en-US"] !== "string" || !option.labels["en-US"].trim() || !VIBEYA_INSPIRATION_FILTER_GROUPS[facet].some((group) => group.value === option.group))) return false
   }
   return true
 }

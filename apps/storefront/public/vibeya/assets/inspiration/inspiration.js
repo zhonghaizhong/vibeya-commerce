@@ -83,10 +83,8 @@ document.addEventListener('DOMContentLoaded',async()=>{
   };
   const translations=window.VIBEYA_MARKET_TRANSLATIONS;
   const bundledCatalog=Array.isArray(window.VIBEYA_INSPIRATION_CATALOG)?window.VIBEYA_INSPIRATION_CATALOG:[];
-  // Keep the U.S. inspiration facets on a stable three-part taxonomy:
-  // product = the actual product type, pattern = the main artwork subject,
-  // and style = the broader visual/audience direction. New catalog values
-  // remain supported through the readable fallback below.
+  // Detailed taxonomy values stay in admin; customer filters use their fixed
+  // broad groups, also supplied by the backend taxonomy configuration.
   const fallbackFacetLabels={
     product:{'long-sleeve':'VIBEYA Custom Cotton Long Sleeve Tee',hoodie:'VIBEYA Washed Vintage Hooded Sweatshirt',tumbler:'VIBEYA Custom 20 oz Stainless Steel Tumbler','bath-mat':'VIBEYA Custom 3D Optical Illusion Bath Mat',blanket:'VIBEYA Custom Flannel Throw Blanket',beanie:'VIBEYA Custom Knitted Beanie','shower-curtain':'VIBEYA Custom Shower Curtain',tankini:"VIBEYA Custom Women's Tankini Swimsuit Set",'basketball-uniform':"VIBEYA Custom Kids' Basketball Uniform",apron:'VIBEYA Custom Prompt-Designed Apron','metal-sign':'VIBEYA Custom Metal Bottle Cap Wall Sign','baseball-cap':'VIBEYA Custom Washed Denim Baseball Cap','yoga-set':"VIBEYA Custom Women's Yoga Set",wallet:'VIBEYA Custom PU Wallet'},
     pattern:{skeleton:'Skeleton','botanical-celestial':'Botanical & Celestial',animal:'Animal Print',penguin:'Penguin',cat:'Cats','rubber-duck':'Rubber Duck','sleepy-sheep':'Sleep & Dream','sports-typography':'Basketball Typography','tomato-chef':'Tomato Chef',raccoon:'Raccoon',flag:'American Flag',typography:'Typography','mushroom-night-garden':'Mushroom Night Garden'},
@@ -120,25 +118,19 @@ document.addEventListener('DOMContentLoaded',async()=>{
   document.querySelector('header a[aria-label="Search"]')?.setAttribute('aria-label',navLabels.search);
   document.querySelector('header a[aria-label="Open shopping bag"]')?.setAttribute('aria-label',navLabels.openBag);
   const marketContext=href=>{const url=new URL(href,location.href);url.searchParams.set('country',marketCountry);url.searchParams.set('locale',marketLocale);return url.href;};
-  let catalog=[];let excludedIds=new Set();let marketCatalogLoaded=false;let managedTaxonomy={};
+   let catalog=[];let excludedIds=new Set();let marketCatalogLoaded=false;let managedTaxonomy={};let filterGroups={};
   const normalizeInspirationSlug=value=>String(value||'').split('/').pop().replace(/\.html?$/i,'').toLowerCase();
   const findInspirationBySlug=slug=>catalog.find(item=>normalizeInspirationSlug(item.slug)===normalizeInspirationSlug(slug)||item.id===normalizeInspirationSlug(slug));
   const facetLabel=(key,value)=>managedTaxonomy[key]?.find(option=>option.value===value)?.labels?.[marketLocale]||storyLabels[key]?.[value]||fallbackFacetLabels[key]?.[value]||value;
-  try{const response=await fetch(`/api/vibeya/inspirations?country_code=${encodeURIComponent(marketCountry)}`,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Destination inspiration catalog unavailable');const data=await response.json();if(Array.isArray(data.inspirations)){const managed=data.inspirations;managedTaxonomy=data.taxonomy&&typeof data.taxonomy==='object'?data.taxonomy:{};excludedIds=new Set(Array.isArray(data.excluded_ids)?data.excluded_ids:[]);catalog=managed.map(entry=>({...(bundledCatalog.find(item=>item.id===entry.id)||{}),...entry}));if(marketLocale==='ja-JP'||marketLocale==='es-MX')catalog=catalog.filter(entry=>{const localized=entry.translations?.[marketLocale];return localized?.title&&localized?.summary&&localized?.articleBody&&localized?.tags?.length&&localized?.image&&localized?.cardImage;}).map(entry=>({...entry,...entry.translations[marketLocale]}));marketCatalogLoaded=true;}}catch(error){console.warn('Could not load destination inspirations',error);}
+   const facetGroup=(key,value)=>managedTaxonomy[key]?.find(option=>option.value===value)?.group||'other';
+   try{const response=await fetch(`/api/vibeya/inspirations?country_code=${encodeURIComponent(marketCountry)}`,{credentials:'same-origin',cache:'no-store'});if(!response.ok)throw new Error('Destination inspiration catalog unavailable');const data=await response.json();if(Array.isArray(data.inspirations)){const managed=data.inspirations;managedTaxonomy=data.taxonomy&&typeof data.taxonomy==='object'?data.taxonomy:{};filterGroups=data.filter_groups&&typeof data.filter_groups==='object'?data.filter_groups:{};excludedIds=new Set(Array.isArray(data.excluded_ids)?data.excluded_ids:[]);catalog=managed.map(entry=>({...(bundledCatalog.find(item=>item.id===entry.id)||{}),...entry}));if(marketLocale==='ja-JP'||marketLocale==='es-MX')catalog=catalog.filter(entry=>{const localized=entry.translations?.[marketLocale];return localized?.title&&localized?.summary&&localized?.articleBody&&localized?.tags?.length&&localized?.image&&localized?.cardImage;}).map(entry=>({...entry,...entry.translations[marketLocale]}));marketCatalogLoaded=true;}}catch(error){console.warn('Could not load destination inspirations',error);}
   const restrictMarketFilter=(fieldId,key)=>{
     const select=document.getElementById(fieldId);if(!select)return;
-    const originalOptions=new Map(Array.from(select.options).map(option=>[option.value,option.cloneNode(true)]));
-    const allOption=originalOptions.get('all');
+     const allOption=Array.from(select.options).find(option=>option.value==='all')?.cloneNode(true);
     if(allOption)allOption.textContent=marketPhrase(({product:'All Products',pattern:'All Patterns',style:'All Styles'})[key]);
-    const available=new Set(catalog.map(entry=>entry[key]).filter(value=>typeof value==='string'&&value));
+     const available=new Set(catalog.map(entry=>facetGroup(key,entry[key])).filter(Boolean));
     select.replaceChildren();if(allOption)select.append(allOption);
-    const ordered=[...Array.from(originalOptions.keys()).filter(value=>available.has(value)),...Array.from(available).filter(value=>!originalOptions.has(value)).sort()];
-    ordered.forEach(value=>{
-      const label=facetLabel(key,value)||value.replace(/-/g,' ').replace(/\b\w/g,letter=>letter.toUpperCase());
-      const option=originalOptions.get(value)||new Option(label,value);
-      option.textContent=label;
-      select.append(option);
-    });
+     (filterGroups[key]||[]).filter(group=>available.has(group.value)).forEach(group=>select.append(new Option(group.labels?.[marketLocale]||group.labels?.['en-US']||group.value,group.value)));
   };
   restrictMarketFilter('productFilter','product');
   restrictMarketFilter('patternFilter','pattern');
@@ -437,7 +429,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const form=document.getElementById('inspirationFilters');
   if(form){
     const fieldIds=['productFilter','patternFilter','styleFilter'];
-    const matches=(item,p,pat,s)=>!!item&&(p==='all'||item.product===p)&&(pat==='all'||item.pattern===pat)&&(s==='all'||item.style===s);
+     const matches=(item,p,pat,s)=>!!item&&(p==='all'||facetGroup('product',item.product)===p)&&(pat==='all'||facetGroup('pattern',item.pattern)===pat)&&(s==='all'||facetGroup('style',item.style)===s);
     const filter=()=>{
       const [p,pat,s]=fieldIds.map(id=>document.getElementById(id).value);
       const featuredCards=[...document.querySelectorAll('[data-inspiration-feature]')];

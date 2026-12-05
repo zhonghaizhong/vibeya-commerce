@@ -2,10 +2,11 @@ import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
 import { useCallback, useEffect, useState } from "react"
 import { InspirationArticleEditor, InspirationImagePreview, InspirationSeoPreview } from "../../../components/inspiration-article-editor"
+import { VIBEYA_INSPIRATION_FILTER_GROUPS } from "../../../../lib/vibeya-inspiration-taxonomy"
 
 type LocalizedInspiration = { title: string; summary: string; articleBody: string; tags: string[]; image: string; cardImage: string }
 type Facet = "product" | "pattern" | "style"
-type TaxonomyOption = { value: string; labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>> }
+type TaxonomyOption = { value: string; labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>>; group: string }
 type Taxonomy = Record<Facet, TaxonomyOption[]>
 
 type Inspiration = {
@@ -95,7 +96,7 @@ const StoreContentPage = () => {
     let suffix = taxonomy[facet].length + 1
     let value = `new-${facet}-${suffix}`
     while (taxonomy[facet].some((option) => option.value === value)) value = `new-${facet}-${++suffix}`
-    setTaxonomy((current) => ({ ...current, [facet]: [...current[facet], { value, labels: { "en-US": "" } }] }))
+    setTaxonomy((current) => ({ ...current, [facet]: [...current[facet], { value, labels: { "en-US": "" }, group: "" }] }))
   }
   const updateTranslation = (index: number, locale: "ja-JP" | "es-MX", patch: Partial<LocalizedInspiration>) => {
     const item = items[index]
@@ -247,7 +248,7 @@ const StoreContentPage = () => {
 
       {!loading && hasLoaded && <Container className="flex flex-col gap-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div><Heading level="h2">灵感分类选项</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">这里统一维护筛选器和灵感条目使用的商品、图案、风格分类。删除已被灵感使用的分类时，保存会提示先调整关联内容。</Text></div>
+          <div><Heading level="h2">灵感分类选项</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">具体商品、图案、风格选项和所属大类都在后台维护。前台筛选只显示下方固定大类；新增细分类时，将它归入一个已有大类即可，不会增加前台筛选项。</Text></div>
         </div>
         <div className="grid gap-5 xl:grid-cols-3">
           {([
@@ -260,6 +261,7 @@ const StoreContentPage = () => {
                 {taxonomy[facet].map((option, index) => <div key={`${facet}-${index}`} className="rounded-md bg-ui-bg-subtle p-3">
                   <label className={labelClass}>内部值（英文小写和连字符）<input className={inputClass} value={option.value} onChange={(event) => updateTaxonomyOption(facet, index, { value: event.target.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-") })} /></label>
                   <label className={`${labelClass} mt-2 block`}>英语显示名称<input className={inputClass} value={option.labels["en-US"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "en-US": event.target.value, "en-CA": event.target.value } })} /></label>
+                  <label className={`${labelClass} mt-2 block`}>前台筛选大类<select className={inputClass} value={option.group} onChange={(event) => updateTaxonomyOption(facet, index, { group: event.target.value })}><option value="">选择固定大类</option>{VIBEYA_INSPIRATION_FILTER_GROUPS[facet].map((group) => <option key={group.value} value={group.value}>{group.labels["en-US"]}</option>)}</select></label>
                   <label className={`${labelClass} mt-2 block`}>日语显示名称（可选）<input className={inputClass} value={option.labels["ja-JP"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "ja-JP": event.target.value } })} /></label>
                   <label className={`${labelClass} mt-2 block`}>墨西哥西班牙语显示名称（可选）<input className={inputClass} value={option.labels["es-MX"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "es-MX": event.target.value } })} /></label>
                   <button type="button" disabled={saving} onClick={() => setTaxonomy((current) => ({ ...current, [facet]: current[facet].filter((_, optionIndex) => optionIndex !== index) }))} className="mt-2 rounded-md border border-ui-border-base px-2 py-1 text-xs text-ui-fg-error disabled:opacity-50">删除分类</button>
