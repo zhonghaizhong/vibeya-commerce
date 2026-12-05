@@ -140,7 +140,11 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const designerConfig = normalizeVibeyaProductDesigner(matchingProducts[0]?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile && !DESIGN_GENERATION_PRODUCT_IDS.has(productId)
   const isOpenWallet = isConfiguredProduct && matchingProducts[0]?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontBackpack = isConfiguredProduct && matchingProducts[0]?.handle === "vibeya-custom-clear-pvc-backpack"
+  const isSingleFrontProduct = isConfiguredProduct && [
+    "vibeya-custom-clear-pvc-backpack",
+    "vibeya-custom-clear-pvc-organizer-pouch-set",
+  ].includes(matchingProducts[0]?.handle ?? "")
+  if (isSingleFrontProduct) productPrintAreaReference = ""
   if (!DESIGN_GENERATION_PRODUCT_IDS.has(productId) && !isConfiguredProduct) {
     return res.status(400).json({ error: "AI design generation is not available for this product yet. Please choose another product." })
   }
@@ -204,10 +208,10 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
     return res.status(400).json({ error: "Choose at least one valid basketball uniform print area." })
   }
   const placement = isConfiguredProduct && designerConfig.mode === "full-surface" ? "wrap" : isYogaSet ? "both" : isBlanket || isBathMat || isBeanie || isDenimCap || isShowerCurtain || isTankini || isBasketballUniform || isApron ? "front" : body?.printPlacement
-  const placementGuideCount = isConfiguredProduct ? designerConfig.mode === "full-surface" || isOpenWallet || isSingleFrontBackpack ? 0 : placement === "both" ? 2 : 1 : isBlanket || isBathMat || isBeanie || isDenimCap || isShowerCurtain || isTankini || isYogaSet || isBasketballUniform || isApron ? 0 : placement === "both" ? 2 : ["front", "back", "wrap"].includes(String(placement)) ? 1 : 0
+  const placementGuideCount = isConfiguredProduct ? designerConfig.mode === "full-surface" || isOpenWallet || isSingleFrontProduct ? 0 : placement === "both" ? 2 : 1 : isBlanket || isBathMat || isBeanie || isDenimCap || isShowerCurtain || isTankini || isYogaSet || isBasketballUniform || isApron ? 0 : placement === "both" ? 2 : ["front", "back", "wrap"].includes(String(placement)) ? 1 : 0
   const maximumReferences = isConfiguredProduct && designerConfig.mode === "full-surface" || isTumbler || isBlanket || isBathMat || isBeanie || isDenimCap || isShowerCurtain || isTankini || isYogaSet || isBasketballUniform || isApron ? 6 : 2 + placementGuideCount + 6
   if (isConfiguredProduct && designerConfig.mode === "full-surface" && !productReference) return res.status(400).json({ error: "The configured blank product reference is missing." })
-  if (isConfiguredProduct && designerConfig.mode === "front-back" && references.length < (isSingleFrontBackpack ? 2 : 2 + placementGuideCount)) return res.status(400).json({ error: "The configured product image or print-area guide is missing." })
+  if (isConfiguredProduct && designerConfig.mode === "front-back" && references.length < (isSingleFrontProduct ? 2 : 2 + placementGuideCount)) return res.status(400).json({ error: "The configured product image or print-area guide is missing." })
   if (references.length > maximumReferences || references.some((item) => typeof item !== "string") || JSON.stringify(references).length > 300_000 || preserveBaseComposite.length > 150_000 || (preserveBaseComposite && !/^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/]+={0,2}$/.test(preserveBaseComposite))) {
     return res.status(400).json({ error: "The reference image is too large. Please compress it and try again." })
   }

@@ -312,7 +312,10 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const designerConfig = normalizeVibeyaProductDesigner(configuredProduct?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile
   const isOpenWallet = isConfiguredProduct && configuredProduct?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontBackpack = isConfiguredProduct && configuredProduct?.handle === "vibeya-custom-clear-pvc-backpack"
+  const isSingleFrontProduct = isConfiguredProduct && [
+    "vibeya-custom-clear-pvc-backpack",
+    "vibeya-custom-clear-pvc-organizer-pouch-set",
+  ].includes(configuredProduct?.handle ?? "")
   const isBlanket = productId === "sds-97226"
   const isBathMat = productId === "sds-138708"
   const isBeanie = productId === "sds-172647"
@@ -428,6 +431,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const references = rawReferences
   let productReference = typeof body?.productReference === "string" ? body.productReference : ""
   let productPrintAreaReference = typeof body?.productPrintAreaReference === "string" ? body.productPrintAreaReference : ""
+  if (isSingleFrontProduct) productPrintAreaReference = ""
   if (isTankini || isYogaSet || isBasketballUniform || isApron || isDenimCap || isMetalWallSign || ((isBlanket || isBathMat || isBeanie || isShowerCurtain) && !productReference)) {
     try {
       productReference = await getVibeyaProductReference(productId, colorKey, typeof body?.size === "string" ? body.size : undefined)
@@ -448,20 +452,20 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const preserveOriginalDesign = body?.preserveOriginalDesign === true
   const isWashedHoodie = productId === "vibeya-washed-hoodie"
   const isLongSleeveTee = productId === "sds-167256"
-  const placementGuideCount = isFullSurfaceProduct || isBeanie || isDenimCap || isApron || isOpenWallet || isSingleFrontBackpack || printPlacement === "none" ? 0 : printPlacement === "both" ? 2 : 1
-  const artworkReferenceStart = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? 0 : isSingleFrontBackpack ? 2 : 2 + placementGuideCount
+  const placementGuideCount = isFullSurfaceProduct || isBeanie || isDenimCap || isApron || isOpenWallet || isSingleFrontProduct || printPlacement === "none" ? 0 : printPlacement === "both" ? 2 : 1
+  const artworkReferenceStart = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? 0 : isSingleFrontProduct ? 2 : 2 + placementGuideCount
   const artworkReferenceNumbers = references.slice(artworkReferenceStart).map((_, index) => artworkReferenceStart + index + 1)
   const artworkReferenceLabel = artworkReferenceNumbers.length
     ? `Customer artwork reference${artworkReferenceNumbers.length > 1 ? "s" : ""}: image${artworkReferenceNumbers.length > 1 ? "s" : ""} ${artworkReferenceNumbers.join(", ")}.`
     : "No uploaded artwork reference was provided."
   const compositeReferenceNumber = preserveBaseComposite ? references.length + 1 : 0
-  const hasUploadedArtwork = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? references.length > 0 : references.length > (isSingleFrontBackpack ? 2 : 2 + placementGuideCount)
-  const uploadedArtworkReferences = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? references : references.slice(isSingleFrontBackpack ? 2 : 2 + placementGuideCount)
+  const hasUploadedArtwork = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? references.length > 0 : references.length > (isSingleFrontProduct ? 2 : 2 + placementGuideCount)
+  const uploadedArtworkReferences = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? references : references.slice(isSingleFrontProduct ? 2 : 2 + placementGuideCount)
   const preserveArtworkAfterGeneration = preserveOriginalDesign && hasUploadedArtwork && !isFullSurfaceProduct && !isBeanie && !isDenimCap && !isApron
   if (preserveArtworkAfterGeneration && !isTumbler && !preserveBaseComposite) {
     return res.status(400).json({ error: "无法校准这款衣服的印刷区域，请重新选择商品颜色后再提交。" })
   }
-  const minimumReferences = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? 0 : isSingleFrontBackpack ? 2 : mode === "designed-product" ? 2 + placementGuideCount : 2
+  const minimumReferences = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? 0 : isSingleFrontProduct ? 2 : mode === "designed-product" ? 2 + placementGuideCount : 2
   const maximumReferences = isTumbler || isFullSurfaceProduct || isBeanie || isDenimCap || isApron ? 6 : minimumReferences + 6
   if (!isProviderResume && (references.length < minimumReferences || references.length > maximumReferences ||
     references.reduce((total, reference) => total + (typeof reference === "string" ? reference.length : 0), 0) > 300000 ||
@@ -556,13 +560,21 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           `CUSTOMER DESIGN BRIEF: ${prompt}`,
           "The print must look integrated into matte PU leather and follow natural grain, folds, and lighting; never look like a sticker or glossy layer. Do not create a second wallet, duplicate product views, add a closed-wallet view, or add labels, text, watermarks, or presentation graphics unless the customer explicitly asks for printed artwork containing text. Output one image.",
         ].join("\n")
-      : isSingleFrontBackpack
+      : isSingleFrontProduct && configuredProduct?.handle === "vibeya-custom-clear-pvc-backpack"
       ? [
           `Create one photorealistic custom product preview of ${productConfig.name}. Image 1 is the exact unprinted FRONT of the transparent PVC backpack. Preserve its real proportions, clear translucent body, black trim, zipper, shoulder straps, top handle, side mesh pockets, seams, and white studio background. The BACK remains transparent and unprinted; do not invent or show a separate back view.`,
           "Image 2 is only a print-area guide for the same front panel. The colored guide marking defines the full printable front panel; it is not part of the product and must not appear in the result. Apply the design only inside that marked front panel; preserve all surrounding transparent PVC, black trim, zipper, straps, handle, and mesh pockets without printing.",
           artworkHandlingInstruction,
           `CUSTOMER DESIGN BRIEF: ${prompt}`,
           "Make the artwork look printed directly onto the transparent PVC panel, following its natural reflections and perspective. Do not add a white rectangle or background unless explicitly requested. Keep the whole backpack visible on white and output one image only.",
+        ].join("\n")
+      : isSingleFrontProduct && configuredProduct?.handle === "vibeya-custom-clear-pvc-organizer-pouch-set"
+      ? [
+          `Create one photorealistic custom product preview of ${productConfig.name}. Image 1 is the exact clean, unprinted product base. Preserve every pouch in the set, each pouch's original silhouette, relative size, transparent PVC, black piping, zipper, seams, and white studio background. Do not add, remove, duplicate, or rearrange any pouch.`,
+          "Image 2 is only a print-area guide for the same product. Its marked area identifies the printable front surface; the guide marks are not part of the product or final artwork. Apply the requested artwork only to the marked front surface, preserving the clear PVC, all black trim, zipper teeth, seams, and unmarked areas. Do not turn the marked surface into a white fabric panel or opaque patch.",
+          artworkHandlingInstruction,
+          `CUSTOMER DESIGN BRIEF: ${prompt}`,
+          "Render the artwork as print integrated into the transparent PVC, following its subtle texture, reflections, folds, and perspective. Keep the product set complete and fully visible against white. Do not add a white print background unless the customer explicitly requests one. Output one image only.",
         ].join("\n")
       : designerConfig.mode === "full-surface"
       ? [
