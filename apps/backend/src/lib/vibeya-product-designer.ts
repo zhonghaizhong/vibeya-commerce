@@ -13,6 +13,7 @@ export type VibeyaProductDesignerConfig = {
   legacyProfile?: string
   generationPromptTemplate: string
   examplePrompt: string
+  examplePrompts: Record<"en-US" | "es-MX" | "ja-JP", string>
   mode: "front-back" | "full-surface"
   placements: Array<"front" | "back" | "both" | "wrap">
   galleryUrls: string[]
@@ -39,6 +40,102 @@ export function getDefaultVibeyaProductExample(handle: string, title = "") {
   if (key.includes("hoodie")) return "Create a bold but clean celestial design with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”. Keep all artwork inside the selected print area and preserve the washed fabric, seams, hood, and pocket."
   if (key.includes("long sleeve tee") || key.includes("tee")) return "Create a cheerful retro camping illustration with a tiny fox, a crescent moon, and the phrase “TAKE THE SCENIC ROUTE”. Keep the artwork inside the selected print area and preserve the shirt fabric and seams."
   return `Create an original, product-appropriate custom design for ${title || handle}. Follow the selected print placement and keep all artwork inside its printable area; preserve the product's material, color, construction, and unprinted parts.`
+}
+
+export function getDefaultVibeyaProductExamples(handle: string, title = "") {
+  const key = `${handle} ${title}`.toLowerCase()
+  const examples: Record<string, [string, string, string]> = {
+    "organizer-pouch": [
+      "Small pouch (LEFT): Show a tiny frightened mouse looking toward the large pouch. Large pouch (RIGHT): Show a cheerful cat enjoying an orange. Make the two characters interact through their gaze, but keep each character and its action on its assigned pouch only. Use a coordinated playful palette; print directly on the clear PVC with no white background.",
+      "Bolsa pequeña (IZQUIERDA): muestra un ratoncito asustado mirando hacia la bolsa grande. Bolsa grande (DERECHA): muestra un gato alegre disfrutando una naranja. Haz que interactúen con la mirada, pero deja cada personaje y acción únicamente en la bolsa asignada. Usa una paleta divertida y coordinada; imprime directamente sobre el PVC transparente, sin fondo blanco.",
+      "小さいポーチ（左）：大きいポーチを見つめる、少しおどおどした小さなネズミを描く。大きいポーチ（右）：オレンジを楽しむ陽気な猫を描く。視線でやり取りさせつつ、それぞれのキャラクターと動作は指定されたポーチだけに配置。色調を統一し、白い背景を加えず透明PVCに直接印刷する。",
+    ],
+    backpack: [
+      "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware.",
+      "Crea un diseño divertido para una mochila con un simpático animal aventurero, algunos iconos de viaje llamativos y una frase breve y alegre. Mantén el diseño solo en el panel imprimible; conserva transparentes los paneles y sin cambios las correas, cremalleras, malla y herrajes.",
+      "親しみやすい動物の冒険家、目を引く旅行アイコン、短く前向きな言葉を組み合わせた楽しいバックパックのデザイン。印刷可能なパネルだけに配置し、透明パネル、ストラップ、ファスナー、メッシュ、金具はそのまま保つ。",
+    ],
+    "gym bag": [
+      "Create a dynamic gym-bag design with a bold basketball, lightning-shaped motion lines, and a short sporty phrase. Apply it across the printable fabric areas while keeping straps, mesh pockets, zippers, and shoe compartment details clear.",
+      "Crea un diseño deportivo y dinámico con un balón de básquetbol llamativo, líneas de movimiento en forma de rayo y una frase corta. Aplícalo en las áreas de tela imprimibles y conserva despejados las correas, bolsillos de malla, cierres y el compartimento para zapatos.",
+      "存在感のあるバスケットボール、稲妻のようなスピード線、短いスポーツの言葉を組み合わせた躍動感のあるデザイン。印刷可能な生地に配置し、ストラップ、メッシュポケット、ファスナー、シューズ収納部は覆わない。",
+    ],
+    tumbler: [
+      "Create a cohesive full-wrap design of tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold. Continue the pattern smoothly around the whole tumbler; keep the lid and rim clean.",
+      "Crea un diseño envolvente y armonioso con pequeñas flores de jardín nocturno, luciérnagas y una luna creciente en azul marino, turquesa y dorado cálido. Continúa el patrón alrededor de todo el vaso y deja limpia la tapa y el borde.",
+      "深いネイビー、ティール、温かみのあるゴールドで、小さな夜の庭の花、蛍、三日月を描いた一続きの全面デザイン。柄をタンブラー全体に自然につなげ、ふたと縁は無地のままにする。",
+    ],
+    "bath mat": [
+      "Create a cheerful full-surface bath mat illustration of a sleepy duck floating among soft blue bubbles and small daisies. Fill the printable face edge to edge and keep the complete design inside the mat shape.",
+      "Crea una ilustración alegre para toda la superficie del tapete: un patito soñoliento entre burbujas azules suaves y pequeñas margaritas. Cubre de borde a borde la zona imprimible y mantén todo el diseño dentro de la forma del tapete.",
+      "やわらかな青い泡と小さなデイジーに囲まれて浮かぶ、眠そうなアヒルの全面プリント。印刷面を端まで満たし、柄全体をマットの形の内側に収める。",
+    ],
+    blanket: [
+      "Create a cozy full-front blanket illustration of a small fox curled beneath a starry night sky, using warm rust, cream, and muted blue. Let the artwork fill the visible blanket face naturally.",
+      "Crea una ilustración acogedora para el frente de la manta: un zorrito acurrucado bajo un cielo estrellado, con tonos óxido cálido, crema y azul suave. Distribuye el diseño de forma natural por toda la cara visible de la manta.",
+      "暖かなラストカラー、クリーム、落ち着いたブルーで、星空の下で丸くなる小さなキツネを描いたブランケット前面のデザイン。見えている面を自然に覆う。",
+    ],
+    "basketball uniform": [
+      "Jersey front: Add a bold basketball emblem and the number 24. Jersey back: Add a coordinated player name and number 24. Shorts: Add matching side graphics. Keep each instruction on its assigned uniform panel.",
+      "Frente de la camiseta: añade un emblema de básquetbol y el número 24. Espalda: agrega un nombre de jugador y el número 24 a juego. Shorts: incorpora gráficos laterales coordinados. Mantén cada diseño en el panel indicado.",
+      "ジャージ前面：目立つバスケットボールのエンブレムと背番号24。背面：統一感のある選手名と背番号24。ショーツ：側面におそろいのグラフィック。それぞれ指定されたパネルにだけ配置する。",
+    ],
+    beanie: [
+      "Create a compact mountain-and-pine emblem with a small sunrise in warm orange and cream. Keep the full design inside the front cuff print area; leave the crown and back plain.",
+      "Crea un emblema compacto de montañas y pinos con un pequeño amanecer en naranja cálido y crema. Mantén todo el diseño dentro del área imprimible del doblez frontal; deja lisa la corona y la parte trasera.",
+      "温かなオレンジとクリーム色で、小さな朝日と山、松の木をまとめたコンパクトなエンブレム。前面の折り返し部分の印刷範囲内に収め、頭頂部と背面は無地にする。",
+    ],
+    "wall sign": [
+      "Create a playful set of distinct animal portraits in a retro tattoo-flash style. For multiple signs, assign one portrait to each piece in the selected layout and keep every design inside its round face.",
+      "Crea una colección divertida de retratos distintos de animales con estilo de tatuaje retro. Si se eligen varias placas, asigna un retrato a cada una según la distribución seleccionada y mantén cada diseño dentro de su cara circular.",
+      "レトロなタトゥーフラッシュ風の、個性の異なる動物ポートレートを作成。複数枚の場合は選択した配置に合わせて各プレートに一つずつ割り当て、丸い印刷面の内側に収める。",
+    ],
+    wallet: [
+      "Create a refined vintage botanical illustration with a small golden moth and fine cream linework. Keep the artwork on the requested wallet panel only and preserve the black leather texture, border, and stitching.",
+      "Crea una ilustración botánica vintage y elegante con una pequeña polilla dorada y finos trazos color crema. Coloca el diseño solo en el panel solicitado de la cartera y conserva la textura negra, el borde y las costuras.",
+      "小さな金色の蛾と繊細なクリーム色の線画を添えた、上品なヴィンテージ植物画。指定された財布のパネルだけに配置し、黒いPUの質感、縁取り、ステッチを保つ。",
+    ],
+    apron: [
+      "Create a fun kitchen illustration of a confident little tomato chef with herbs and the phrase “SAUCE BOSS”. Print only in the marked bib area, with no added white background; leave straps, pockets, and the rest of the apron unchanged.",
+      "Crea una ilustración divertida de cocina con un pequeño tomate chef lleno de confianza, hierbas y la frase “SAUCE BOSS”. Imprime solo dentro del área marcada del peto, sin añadir fondo blanco; deja intactos las correas, los bolsillos y el resto del delantal.",
+      "自信たっぷりの小さなトマトシェフ、ハーブ、「SAUCE BOSS」の文字を使った楽しいキッチンイラスト。白い背景を追加せず、指定された胸当て部分だけに印刷。ストラップ、ポケット、その他のエプロン部分はそのままにする。",
+    ],
+    "shower curtain": [
+      "Create a calm full-surface coastal scene with blue waves, small seashells, and soft sunrise colors. Extend the pattern across the printable curtain panel while keeping the hem and hanging hardware clear.",
+      "Crea una escena costera tranquila para toda la superficie, con olas azules, pequeñas conchas y tonos suaves de amanecer. Extiende el diseño por todo el panel imprimible y deja libres el dobladillo y los herrajes.",
+      "青い波、小さな貝殻、柔らかな朝焼け色を使った穏やかな海辺の全面デザイン。印刷可能なカーテンパネル全体に柄を広げ、裾と吊り下げ金具はそのまま保つ。",
+    ],
+    "baseball cap": [
+      "Create a compact embroidered-look mountain badge with a crescent moon and pine trees in cream and muted gold. Keep the artwork within the marked front crown panel and leave the brim and seams unchanged.",
+      "Crea un pequeño emblema de montaña con apariencia bordada, una luna creciente y pinos en crema y dorado suave. Mantén el diseño dentro del panel frontal marcado y conserva intactos la visera y las costuras.",
+      "クリーム色と落ち着いたゴールドで、三日月と松を添えた刺しゅう風の小さな山のバッジ。前面の指定パネル内に収め、つばと縫い目はそのままにする。",
+    ],
+    tankini: [
+      "Create a coordinated tropical leaf print in deep teal, coral, and sand. Adapt the same motif to the top and shorts while preserving their trim, seams, and separate garment shapes.",
+      "Crea un estampado tropical coordinado de hojas en turquesa profundo, coral y arena. Adapta el mismo motivo al top y al short, conservando sus ribetes, costuras y formas independientes.",
+      "深いティール、コーラル、サンドカラーの葉を使った統一感のあるトロピカル柄。同じモチーフをトップスとショーツに展開し、縁取り、縫い目、それぞれの形を保つ。",
+    ],
+    "yoga set": [
+      "Create a coordinated matte-fabric yoga set print with an abstract blue sunburst and fine navy botanical marks. Adapt the motif across the top and shorts, preserving black binding, seams, and the real garment proportions.",
+      "Crea un estampado coordinado para el conjunto de yoga mate, con un sol abstracto azul y finos detalles botánicos azul marino. Adapta el motivo al top y al short, conservando el ribete negro, las costuras y las proporciones reales.",
+      "青い抽象的なサンバーストと細かなネイビーの植物模様を組み合わせた、マットなヨガセット用の統一デザイン。トップスとショーツに柄を展開し、黒いパイピング、縫い目、実際の比率を保つ。",
+    ],
+    hoodie: [
+      "Create a bold but clean celestial design with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”. Keep all artwork inside the selected print area and preserve the washed fabric, seams, hood, and pocket.",
+      "Crea un diseño celestial llamativo y limpio con una pequeña luna creciente, estrellas dispersas y la frase “OWN YOUR ENERGY”. Mantén todo dentro del área de impresión seleccionada y conserva la tela lavada, las costuras, la capucha y el bolsillo.",
+      "小さな三日月、散りばめた星、「OWN YOUR ENERGY」の言葉を使った、印象的ですっきりした天体デザイン。選択した印刷範囲に収め、ウォッシュ加工の生地、縫い目、フード、ポケットを保つ。",
+    ],
+    tee: [
+      "Create a cheerful retro camping illustration with a tiny fox, a crescent moon, and the phrase “TAKE THE SCENIC ROUTE”. Keep the artwork inside the selected print area and preserve the shirt fabric and seams.",
+      "Crea una alegre ilustración retro de campamento con un zorrito, una luna creciente y la frase “TAKE THE SCENIC ROUTE”. Mantén el diseño dentro del área de impresión seleccionada y conserva la tela y las costuras de la camiseta.",
+      "小さなキツネ、三日月、「TAKE THE SCENIC ROUTE」の言葉を添えた、明るいレトロなキャンプイラスト。選択した印刷範囲内に収め、Tシャツの生地と縫い目を保つ。",
+    ],
+  }
+  const category = key.includes("hoodie") || key.includes("sweatshirt")
+    ? "hoodie"
+    : Object.keys(examples).find((candidate) => key.includes(candidate))
+  const values = examples[category ?? "tee"]
+  return { "en-US": values[0], "es-MX": values[1], "ja-JP": values[2] }
 }
 
 const allowedPlacements = new Set(["front", "back", "both", "wrap"])
@@ -116,6 +213,11 @@ export function normalizeVibeyaProductDesigner(value: unknown): VibeyaProductDes
     ...(typeof input.legacyProfile === "string" && input.legacyProfile ? { legacyProfile: input.legacyProfile.slice(0, 100) } : {}),
     generationPromptTemplate: typeof input.generationPromptTemplate === "string" ? input.generationPromptTemplate.trim().slice(0, 8000) : "",
     examplePrompt: typeof input.examplePrompt === "string" ? input.examplePrompt.trim().slice(0, 1800) : "",
+    examplePrompts: {
+      "en-US": (typeof (input.examplePrompts as Record<string, unknown> | undefined)?.["en-US"] === "string" ? (input.examplePrompts as Record<string, string>)["en-US"] : typeof input.examplePrompt === "string" ? input.examplePrompt : "").trim().slice(0, 1800),
+      "es-MX": (typeof (input.examplePrompts as Record<string, unknown> | undefined)?.["es-MX"] === "string" ? (input.examplePrompts as Record<string, string>)["es-MX"] : "").trim().slice(0, 1800),
+      "ja-JP": (typeof (input.examplePrompts as Record<string, unknown> | undefined)?.["ja-JP"] === "string" ? (input.examplePrompts as Record<string, string>)["ja-JP"] : "").trim().slice(0, 1800),
+    },
     mode: typeof input.mode === "string" && allowedModes.has(input.mode) ? input.mode as VibeyaProductDesignerConfig["mode"] : "front-back",
     placements,
     galleryUrls: Array.isArray(input.galleryUrls) ? input.galleryUrls.map(safeImageUrl).filter(Boolean).slice(0, 12) : [],
@@ -129,6 +231,7 @@ export function getPublicVibeyaProductDesigner(value: unknown): Omit<VibeyaProdu
     enabled: config.enabled,
     ...(config.legacyProfile ? { legacyProfile: config.legacyProfile } : {}),
     examplePrompt: config.examplePrompt,
+    examplePrompts: config.examplePrompts,
     mode: config.mode,
     placements: config.placements,
     galleryUrls: config.galleryUrls,

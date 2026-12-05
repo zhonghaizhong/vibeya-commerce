@@ -1,7 +1,7 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateProductsWorkflow } from "@medusajs/medusa/core-flows"
-import { getDefaultVibeyaProductExample, getLegacyVibeyaProductDesigner, normalizeVibeyaProductDesigner, VIBEYA_PRODUCT_DESIGNER_METADATA_KEY } from "../../../../lib/vibeya-product-designer"
+import { getDefaultVibeyaProductExamples, getLegacyVibeyaProductDesigner, normalizeVibeyaProductDesigner, VIBEYA_PRODUCT_DESIGNER_METADATA_KEY } from "../../../../lib/vibeya-product-designer"
 import { getVibeyaProductContent, VIBEYA_PRODUCT_CONTENT_METADATA_KEY } from "../../../../lib/vibeya-product-content"
 
 type ProductRow = { id: string; title: string; handle: string; status: string; metadata?: Record<string, unknown> | null; variants?: Array<{ options?: Array<{ value?: string; option?: { title?: string } }> }> }
@@ -63,10 +63,17 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           changed = true
         }
         const designer = normalizeVibeyaProductDesigner(metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
-        if (designer.enabled && !designer.examplePrompt) {
+        if (designer.enabled && Object.values(designer.examplePrompts).some((prompt) => !prompt.trim())) {
+          const defaults = getDefaultVibeyaProductExamples(product.handle, product.title)
+          const examplePrompts = {
+            "en-US": designer.examplePrompts["en-US"] || designer.examplePrompt || defaults["en-US"],
+            "es-MX": designer.examplePrompts["es-MX"] || defaults["es-MX"],
+            "ja-JP": designer.examplePrompts["ja-JP"] || defaults["ja-JP"],
+          }
           metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY] = {
             ...designer,
-            examplePrompt: getDefaultVibeyaProductExample(product.handle, product.title),
+            examplePrompt: examplePrompts["en-US"],
+            examplePrompts,
           }
           examplePromptsImported += 1
           changed = true

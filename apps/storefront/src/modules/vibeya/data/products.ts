@@ -14,12 +14,14 @@ export type VibeyaProduct = {
     enabled: boolean
     legacyProfile?: string
     examplePrompt?: string
+    examplePrompts?: { "en-US"?: string; "es-MX"?: string; "ja-JP"?: string }
     mode: "front-back" | "full-surface"
     placements: Array<"front" | "back" | "both" | "wrap">
     galleryUrls: string[]
     references: Array<{ color: string; size: string; baseImageUrl: string; printAreaImageUrl: string }>
   }
   designerExamplePrompt?: string
+  designerExamplePrompts?: { "en-US"?: string; "es-MX"?: string; "ja-JP"?: string }
   marketGallery?: string[]
   category?: string
   priceUnavailable?: boolean
