@@ -1392,7 +1392,7 @@
     $('#studioPromptExample').textContent=v.guide;
     $('#studioPrompt').placeholder=v.placeholder;
     const exampleButton=$('[data-insert-example]');
-    if(exampleButton)exampleButton.hidden=!chosen.designerConfig?.examplePrompt;
+    if(exampleButton)exampleButton.hidden=!(chosen.designerExamplePrompt||chosen.designerConfig?.examplePrompt);
     syncMetalSignDesignSlots();
     $('#studioOutputNote').textContent=chosen.id==='sds-128646'?'Your three-view white tumbler product image will appear in My Designs.':chosen.id==='sds-138708'?'Your full-surface bath mat product image will appear in My Designs.':chosen.id==='sds-97226'?'Your full-front printed blanket, hanging from two hooks, will appear in My Designs.':chosen.id==='vibeya-shower-curtain'?'Your full-surface printed shower curtain, hanging against a white background, will appear in My Designs.':chosen.id==='sds-172647'?'Your beanie preview will appear in My Designs with front and back views; print stays inside the front cuff area only.':chosen.id==='sds-63823'?'Your coordinated yoga-set preview will show the same custom design across the crop top and shorts.':chosen.id==='sds-233939'?`Your basketball set will be customized on: ${selectedUniformZoneLabel()}.`:'Your generated design will appear in My Designs.';
   }
@@ -2152,7 +2152,7 @@
           const currency=(remote.currency_code||'USD').toUpperCase();
           const price=typeof remote.price==='number'&&Number.isFinite(remote.price)?new Intl.NumberFormat('en-US',{style:'currency',currency}).format(remote.price)+' '+currency:'Price unavailable';
           const product=existing||{id:remote.id,handle:remote.handle,catalogOnly:true,name:remote.title||remote.handle,short:remote.subtitle||remote.title||remote.handle,price,category:remote.category||'New arrivals',image:remote.image||'',colors:[],sizes:[]};
-          Object.assign(product,{isCatalogManaged:true,description:remote.description||'',name:remote.title||product.name,short:remote.subtitle||remote.title||product.short,price,category:remote.category||'New arrivals',image:remote.image||'',sizePrices:remote.size_prices||{},marketPrice:remote.price,marketCurrency:currency,marketGallery:remote.market_images?.length?remote.market_images:product.marketGallery,colors:remote.colors?.length?remote.colors:product.colors||[],sizes:remote.sizes?.length?remote.sizes:product.sizes||[],designerConfig:remote.designer_config?.enabled&&!remote.designer_config.legacyProfile?remote.designer_config:undefined});applyStorefrontContent(product,remote.storefront_content);
+          Object.assign(product,{isCatalogManaged:true,description:remote.description||'',name:remote.title||product.name,short:remote.subtitle||remote.title||product.short,price,category:remote.category||'New arrivals',image:remote.image||'',sizePrices:remote.size_prices||{},marketPrice:remote.price,marketCurrency:currency,marketGallery:remote.market_images?.length?remote.market_images:product.marketGallery,colors:remote.colors?.length?remote.colors:product.colors||[],sizes:remote.sizes?.length?remote.sizes:product.sizes||[],designerConfig:remote.designer_config?.enabled&&!remote.designer_config.legacyProfile?remote.designer_config:undefined,designerExamplePrompt:remote.designer_config?.examplePrompt||''});applyStorefrontContent(product,remote.storefront_content);
           if(!existing)catalogProducts.push(product);
           const isRequestedStandalone=standaloneId===product.id;
           if((product.designerConfig?.enabled||isRequestedStandalone)&&!products.some(item=>item.id===product.id)){
@@ -2166,6 +2166,7 @@
         if(local.catalogOnly&&remote.image)local.image=remote.image;
         applyStorefrontContent(local,remote.storefront_content);
         if(remote.designer_config?.enabled&&!remote.designer_config.legacyProfile)local.designerConfig=remote.designer_config;
+        if(remote.designer_config?.examplePrompt)local.designerExamplePrompt=remote.designer_config.examplePrompt;
         if(typeof remote.price==='number'&&Number.isFinite(remote.price)){const currency=(remote.currency_code||'usd').toUpperCase();local.price=new Intl.NumberFormat('en-US',{style:'currency',currency}).format(remote.price)+' '+currency;if(local.id==='sds-63823'){local.marketPrice=remote.price;local.marketCurrency=currency;}}
         if(remote.market_images?.length)local.marketGallery=remote.market_images;
         if(remote.size_prices)local.sizePrices=remote.size_prices;
@@ -2857,7 +2858,7 @@ const blanket=chosen.id==='sds-97226';
     b=e.target.closest('[data-inspo]');if(b){chosenArt=+b.dataset.inspo;hasPreview=true;requestStudio(chosen,inspirations[chosenArt].prompt);return;}
     b=e.target.closest('[data-studio-product]');if(b){chosen=products.find(p=>p.id===b.dataset.studioProduct);selectedColor=chosen.colors?.[0]||'Black';selectedColorConfirmed=chosen.colors?.length===1;selectedSize=chosen.sizes?.length===1||chosen.id==='vibeya-shower-curtain'?chosen.sizes[0]:'';selectedPrint=productPrintPlacement(chosen.id);studioViewMode='product';studioProductCategory='All Products';$('#studioProductSearch').value='';setStudioProductPanel(false);drawProductChoices();drawStudioVariantChoices();syncStudioPromptFields();hasPreview=false;drawPreview();return;}
     b=e.target.closest('[data-example]');if(b){studioActiveInput().value=b.dataset.example;hasPreview=false;drawPreview();return;}
-  b=e.target.closest('[data-insert-example]');if(b){const target=$('#studioPrompt');if(!chosen.designerConfig?.examplePrompt)return;target.value=chosen.designerConfig.examplePrompt;hasPreview=false;drawPreview();target.focus();return;}
+  b=e.target.closest('[data-insert-example]');if(b){const target=$('#studioPrompt'),example=chosen.designerExamplePrompt||chosen.designerConfig?.examplePrompt||'';if(!example)return;target.value=example;hasPreview=false;drawPreview();target.focus();return;}
     b=e.target.closest('[data-add-ref]');if(b){$('#studioFileInput').click();return;}
     b=e.target.closest('[data-remove-ref]');if(b){const i=Number(b.dataset.removeRef);const ref=uploadedReferences.splice(i,1)[0];if(ref)URL.revokeObjectURL(ref.url);renderStudioReferences();hasPreview=false;drawPreview();return;}
     b=e.target.closest('[data-studio-view]');if(b){studioViewMode=b.dataset.studioView;drawPreview();return;}

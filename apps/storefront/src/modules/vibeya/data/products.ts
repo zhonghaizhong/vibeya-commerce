@@ -19,6 +19,7 @@ export type VibeyaProduct = {
     galleryUrls: string[]
     references: Array<{ color: string; size: string; baseImageUrl: string; printAreaImageUrl: string }>
   }
+  designerExamplePrompt?: string
   marketGallery?: string[]
   category?: string
   priceUnavailable?: boolean
