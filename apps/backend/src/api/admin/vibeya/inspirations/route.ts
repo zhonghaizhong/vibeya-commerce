@@ -34,7 +34,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   if (!store) return res.status(404).json({ error: "没有找到店铺配置。" })
   const taxonomySource = body.taxonomy ?? store.metadata?.[VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY] ?? DEFAULT_VIBEYA_INSPIRATION_TAXONOMY
   if (!isValidVibeyaInspirationTaxonomy(taxonomySource)) {
-    return res.status(400).json({ error: "灵感分类格式无效，请检查分类编号和英文显示名称是否重复或为空。" })
+    return res.status(400).json({ error: "灵感分类格式无效，请检查分类编号、英文名称和固定大类是否填写且不重复。" })
   }
   const taxonomy = normalizeVibeyaInspirationTaxonomy(taxonomySource)
   const missingCategory = inspirations.find((entry) => (["product", "pattern", "style"] as const).some((facet) => entry[facet] && !taxonomy[facet].some((option) => option.value === entry[facet])))

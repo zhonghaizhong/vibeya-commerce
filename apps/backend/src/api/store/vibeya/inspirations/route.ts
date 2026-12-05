@@ -1,7 +1,7 @@
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { DEFAULT_VIBEYA_INSPIRATIONS, includeReleasedDefaultInspirations, normalizeVibeyaInspirations, VIBEYA_INSPIRATIONS_METADATA_KEY } from "../../../../lib/vibeya-inspirations"
-import { DEFAULT_VIBEYA_INSPIRATION_TAXONOMY, normalizeVibeyaInspirationTaxonomy, VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY } from "../../../../lib/vibeya-inspiration-taxonomy"
+import { DEFAULT_VIBEYA_INSPIRATION_TAXONOMY, normalizeVibeyaInspirationTaxonomy, VIBEYA_INSPIRATION_FILTER_GROUPS, VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY } from "../../../../lib/vibeya-inspiration-taxonomy"
 
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
@@ -26,5 +26,6 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     inspirations: canonicalInspirations.filter((entry) => entry.published && matchesCountry(entry)),
     excluded_ids: canonicalInspirations.filter((entry) => !entry.published || !matchesCountry(entry)).map((entry) => entry.id),
     taxonomy,
+    filter_groups: VIBEYA_INSPIRATION_FILTER_GROUPS,
   })
 }
