@@ -22,7 +22,7 @@ export type VibeyaProductDesignerConfig = {
 
 export function getDefaultVibeyaProductExample(handle: string, title = "") {
   const key = `${handle} ${title}`.toLowerCase()
-  if (key.includes("organizer-pouch") || key.includes("pouch set")) return "Small pouch (LEFT): Show a tiny frightened mouse looking toward the large pouch. Large pouch (RIGHT): Show a cheerful cat enjoying an orange. Make the two characters interact through their gaze, but keep each character and its action on its assigned pouch only. Use a coordinated playful palette; print directly on the clear PVC with no white background."
+  if (key.includes("organizer-pouch") || key.includes("pouch set")) return "Small pouch (LEFT): Create a small cluster of delicate crescent moons and stars in muted champagne gold. Large pouch (RIGHT): Create a refined moonlit botanical garden with fine leaves and tiny blossoms in coordinated navy and champagne gold. Keep each distinct composition only on its assigned pouch; print directly on the clear PVC with no white background."
   if (key.includes("backpack")) return "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware."
   if (key.includes("drawstring gym bag") || key.includes("gym bag")) return "Create a dynamic gym-bag design with a bold basketball, lightning-shaped motion lines, and a short sporty phrase. Apply it across the printable fabric areas while keeping straps, mesh pockets, zippers, and shoe compartment details clear."
   if (key.includes("tumbler")) return "Create a cohesive full-wrap design of tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold. Continue the pattern smoothly around the whole tumbler; keep the lid and rim clean."
@@ -46,9 +46,9 @@ export function getDefaultVibeyaProductExamples(handle: string, title = "") {
   const key = `${handle} ${title}`.toLowerCase()
   const examples: Record<string, [string, string, string]> = {
     "organizer-pouch": [
-      "Small pouch (LEFT): Show a tiny frightened mouse looking toward the large pouch. Large pouch (RIGHT): Show a cheerful cat enjoying an orange. Make the two characters interact through their gaze, but keep each character and its action on its assigned pouch only. Use a coordinated playful palette; print directly on the clear PVC with no white background.",
-      "Bolsa pequeña (IZQUIERDA): muestra un ratoncito asustado mirando hacia la bolsa grande. Bolsa grande (DERECHA): muestra un gato alegre disfrutando una naranja. Haz que interactúen con la mirada, pero deja cada personaje y acción únicamente en la bolsa asignada. Usa una paleta divertida y coordinada; imprime directamente sobre el PVC transparente, sin fondo blanco.",
-      "小さいポーチ（左）：大きいポーチを見つめる、少しおどおどした小さなネズミを描く。大きいポーチ（右）：オレンジを楽しむ陽気な猫を描く。視線でやり取りさせつつ、それぞれのキャラクターと動作は指定されたポーチだけに配置。色調を統一し、白い背景を加えず透明PVCに直接印刷する。",
+      "Small pouch (LEFT): Create a small cluster of delicate crescent moons and stars in muted champagne gold. Large pouch (RIGHT): Create a refined moonlit botanical garden with fine leaves and tiny blossoms in coordinated navy and champagne gold. Keep each distinct composition only on its assigned pouch; print directly on the clear PVC with no white background.",
+      "Bolsa pequeña (IZQUIERDA): crea un pequeño conjunto de lunas crecientes y estrellas delicadas en dorado champán suave. Bolsa grande (DERECHA): crea un jardín botánico bajo la luz de la luna, con hojas finas y flores pequeñas en azul marino y dorado champán. Mantén cada composición únicamente en la bolsa indicada e imprime directamente sobre el PVC transparente, sin fondo blanco.",
+      "小さいポーチ（左）：シャンパンゴールドの繊細な三日月と星を、小さくまとまった構図で描く。大きいポーチ（右）：ネイビーとシャンパンゴールドで、細い葉と小花のある上品な月夜の植物園を描く。それぞれの構図は指定されたポーチだけに配置し、白い背景を加えず透明PVCに直接印刷する。",
     ],
     backpack: [
       "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware.",
@@ -157,6 +157,7 @@ const productIdAliases: Record<string, string> = {
 }
 
 const legacyGenerationPromptTemplates: Record<string, string> = {
+  "sds-153884": "Create one photorealistic white-background studio preview showing EXACTLY TWO transparent PVC pouches together, front side only, each fully visible at the correct relative sizes. Put the SMALL flat zip pouch on the LEFT and the LARGE handled pouch on the RIGHT, matching the established product layout. Preserve both distinct silhouettes, relative dimensions, clear PVC material, black piping, zippers, seams, hardware, and proportions exactly. The customer's written design brief is the sole authority for all artwork subjects, objects, wording, colors, and theme. Follow each small-pouch and large-pouch assignment exactly; keep each design only on its assigned pouch, never swap, duplicate, merge, or invent motifs. Do not reuse or infer artwork from gallery photos, sample prompts, or previous generations. Never add an unrequested animal, fruit, character, prop, slogan, or decorative element. Print only the requested artwork directly on each clear PVC front panel. Keep unprinted PVC transparent; do not add white fill, a white patch, rectangle, or solid background. Preserve all black trim, zippers, zipper pulls, seams, and hardware without printing on them. Show no extra products, logos, model, or alternate views unless explicitly requested.",
   "sds-167256": "Long-sleeve tee: use the selected front/back print guide as a hard manufacturing boundary. Keep all ink, words, effects, and decorations inside the marked rectangle; preserve the shirt, fabric, color, seams, and unselected sides.",
   "vibeya-washed-hoodie": "Washed hoodie: preserve the selected wash color, garment construction, pocket, hood, seams, and fabric texture. Keep the complete print within the selected marked print region with visible fabric margin; do not print on sleeves, hood, pocket, cuffs, hem, or unselected side.",
   "sds-172647": "Knitted beanie: print only on the marked front folded cuff. Keep the crown, sides, back, knit texture, and selected color unchanged; leave the back view blank.",
@@ -173,7 +174,7 @@ const legacyGenerationPromptTemplates: Record<string, string> = {
 }
 
 export function getLegacyVibeyaGenerationPromptTemplate(productId: string) {
-  const legacyId = (productIdAliases[productId] ?? productId)
+  const legacyId = productId === "vibeya-custom-clear-pvc-organizer-pouch-set" ? "sds-153884" : (productIdAliases[productId] ?? productId)
   return legacyGenerationPromptTemplates[legacyId] ?? ""
 }
 
@@ -245,6 +246,28 @@ const asset = (path: string) => `/vibeya/assets/${path}`
 export function getLegacyVibeyaProductDesigner(productId: string): VibeyaProductDesignerConfig | null {
   const legacyId = productIdAliases[productId] ?? productId
   const generationPromptTemplate = getLegacyVibeyaGenerationPromptTemplate(legacyId)
+  if (legacyId === "vibeya-custom-clear-pvc-organizer-pouch-set") return normalizeVibeyaProductDesigner({
+    enabled: true,
+    legacyProfile: legacyId,
+    generationPromptTemplate,
+    mode: "front-back",
+    placements: ["front"],
+    references: [{
+      color: "Clear",
+      size: "One Size",
+      side: "front",
+      baseImageUrl: asset("products/transparent-storage-pouch-set-153884/en/blank-front-set.jpg"),
+      printAreaImageUrl: asset("products/transparent-storage-pouch-set-153884/en/print-area-guide-front-set.jpg"),
+    }],
+    galleryUrls: [
+      "01-hero-custom-cat-mouse.jpg",
+      "02-two-piece-dimensions.jpg",
+      "03-material-and-hardware.jpg",
+      "04-travel-lifestyle.jpg",
+      "05-customization-steps.jpg",
+      "06-model-lifestyle.jpg",
+    ].map((file) => asset(`products/transparent-storage-pouch-set-153884/en/${file}`)),
+  })
   const surfacePaths: Record<string, string> = {
     "sds-128646": "products/sds-128646/print-area-reference.png",
     "sds-63823": "products/sds-63823/blank-set-reference-v3.png",
