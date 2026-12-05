@@ -2212,8 +2212,21 @@
       cards.push({id:entry.id,title:entry.title||'VIBEYA inspiration',alt:`${entry.title||'VIBEYA inspiration'} inspiration card`,image:entry.cardImage,href:withMarketContext(storyUrl.href)});
       featuredIds.add(entry.id);
     }
+    const latestFeaturedEntry=[...catalog].reverse().find(entry=>entry.published!==false&&entry.homeFeatured===true&&entry.cardImage);
+    let latestFeaturedCard=null;
+    if(latestFeaturedEntry){
+      const existingIndex=cards.findIndex(card=>card.id===latestFeaturedEntry.id);
+      if(existingIndex>=0)cards.splice(existingIndex,1);
+      const storyUrl=latestFeaturedEntry.marketUrls?.[country]
+        ?new URL(latestFeaturedEntry.marketUrls[country],location.origin)
+        :new URL('/vibeya/inspiration/story.html',location.origin);
+      if(!latestFeaturedEntry.marketUrls?.[country])storyUrl.searchParams.set('inspiration',latestFeaturedEntry.id);
+      latestFeaturedCard={id:latestFeaturedEntry.id,title:latestFeaturedEntry.title||'VIBEYA inspiration',alt:`${latestFeaturedEntry.title||'VIBEYA inspiration'} inspiration card`,image:latestFeaturedEntry.cardImage,href:withMarketContext(storyUrl.href)};
+    }
     for(let i=cards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[cards[i],cards[j]]=[cards[j],cards[i]];}
-    const selectedCards=cards.slice(0,6);
+    const selectedCards=cards.slice(0,latestFeaturedCard?5:6);
+    if(latestFeaturedCard)selectedCards.push(latestFeaturedCard);
+    for(let i=selectedCards.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[selectedCards[i],selectedCards[j]]=[selectedCards[j],selectedCards[i]];}
     $('#inspoCards').innerHTML=selectedCards.map(card=>{
       const alt=card.alt||`${card.title} inspiration card`;
       return `<a class="home-featured-inspo" data-inspiration="${esc(card.id)}" style="--artwork-extension:url('${esc(card.image)}')" href="${esc(card.href)}" target="_top" aria-label="Open ${esc(alt)}"><img src="${esc(card.image)}" alt="${esc(alt)}" loading="lazy"></a>`;
