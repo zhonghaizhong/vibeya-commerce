@@ -204,9 +204,25 @@
     .studio-body{display:grid;grid-template-columns:1fr 1.02fr;min-height:570px;}
     .studio-controls{padding:25px 30px 30px;}
     .studio-controls label{display:block;font-weight:900;font-size:13px;margin:0 0 10px;}
-    .studio-products{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 26px;}
-    .studio-product{background:#f5f1ec;border:2px solid transparent;border-radius:12px;min-height:45px;padding:7px 6px;font-size:12px;font-weight:800;}
+    .studio-product-picker{position:relative;margin:0 0 20px;}
+    .studio-product-current{width:100%;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 13px;border:1px solid #e2d9e8;border-radius:13px;background:#fff;color:var(--ink);text-align:left;}
+    .studio-product-current:hover,.studio-product-current[aria-expanded="true"]{border-color:#9563db;background:#fcf8ff;}
+    .studio-product-current-copy{min-width:0;display:grid;gap:3px;}
+    .studio-product-current-copy strong{font-size:13px;font-weight:850;line-height:1.3;}
+    .studio-product-current-copy small{color:#786d82;font-size:11px;line-height:1.2;}
+    .studio-product-chevron{flex:none;color:#7553a3;font-size:19px;transition:transform .18s ease;}
+    .studio-product-current[aria-expanded="true"] .studio-product-chevron{transform:rotate(180deg);}
+    .studio-product-panel{margin-top:8px;padding:11px;border:1px solid #e9def3;border-radius:14px;background:#fff;box-shadow:0 10px 28px #2a12350d;}
+    .studio-product-search{width:100%;height:40px;margin:0 0 9px;padding:0 12px;border:1px solid #e4dce9;border-radius:10px;background:#fff;color:var(--ink);font-size:13px;outline:0;}
+    .studio-product-search:focus{border-color:#9463d6;box-shadow:0 0 0 3px #9463d61c;}
+    .studio-product-categories{display:flex;gap:6px;overflow-x:auto;overscroll-behavior-inline:contain;margin:0 0 9px;padding:1px 1px 5px;scrollbar-width:thin;}
+    .studio-product-category{flex:0 0 auto;padding:6px 10px;border:1px solid #e6ddec;border-radius:99px;background:#faf7fc;color:#5d5067;font-size:11px;font-weight:750;white-space:nowrap;}
+    .studio-product-category[aria-pressed="true"]{border-color:#8758d6;background:#f1e5ff;color:#32164f;}
+    .studio-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;max-height:min(178px,24vh);overflow-y:auto;overscroll-behavior:contain;align-content:start;padding:1px 4px 1px 1px;scrollbar-gutter:stable;}
+    .studio-product{min-width:0;min-height:44px;padding:7px 6px;border:1.5px solid transparent;border-radius:10px;background:#f5f1ec;color:var(--ink);font-size:12px;font-weight:780;line-height:1.3;}
+    .studio-product:hover{border-color:#cfb9e8;background:#faf6ff;}
     .studio-product.active{border-color:var(--ink);background:#edf8bd;}
+    .studio-product-empty{margin:5px 2px 1px;color:#786d82;font-size:12px;}
     textarea{border:1.5px solid #dad5da;width:100%;min-height:112px;padding:15px;border-radius:16px;resize:vertical;font-size:13px;line-height:1.6;background:white;color:var(--ink);outline:0;}
     textarea:focus{border-color:var(--purple);}
     .suggestions{display:flex;gap:7px;flex-wrap:wrap;margin:13px 0 24px;}
@@ -336,7 +352,8 @@
     .remix-bubble{background:var(--lime);border-radius:24px;padding:9px 11px;font-size:11px;white-space:nowrap;font-weight:900;}
     .catalog-empty{text-align:center;grid-column:1/-1;background:#faf6fb;padding:54px 20px;border-radius:24px;color:var(--muted);}
     .catalog-empty strong{display:block;font-size:20px;color:var(--ink);margin-bottom:8px;}
-    .catalog-bottom{display:flex;align-items:center;justify-content:center;margin-top:32px;}
+    .catalog-bottom{display:flex;align-items:center;justify-content:center;margin-top:32px;flex-wrap:wrap;}
+    #productsMoreSentinel{width:100%;height:1px;flex:0 0 100%;pointer-events:none;}
     .catalog-callout{margin-top:45px;border-radius:27px;background:#f1fcd4;padding:26px 32px;display:flex;align-items:center;justify-content:space-between;gap:18px;}
     .catalog-callout strong{font:900 24px/1.1 var(--display);letter-spacing:-.04em;}
     .catalog-callout p{margin:7px 0 0;font-size:13px;color:#625a5e;}
@@ -488,8 +505,8 @@
     .color-choice:focus-visible{outline:3px solid #7859bb;outline-offset:4px;}
     .color-choice .color-black{width:30px;height:30px;border-radius:100%;display:block;background:#171717;box-shadow:inset 0 0 0 1px #484848;}
     .color-only-note{font-size:12px;color:#827789;line-height:1.4;}
-    .size-label{margin-top:25px;}.size-options,.studio-sizes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;}
-    .variant-size,.studio-size{min-height:44px;background:#fff;border:1.5px solid #dcd4e3;border-radius:10px;color:#352b3b;font-weight:850;font-size:12px;}
+    .size-label{margin-top:25px;}.size-options,.studio-sizes{display:flex;flex-wrap:nowrap;gap:7px;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain;padding:2px 2px 5px;scrollbar-width:thin;}
+    .variant-size,.studio-size{flex:0 0 auto;min-width:64px;min-height:44px;padding:0 10px;white-space:nowrap;background:#fff;border:1.5px solid #dcd4e3;border-radius:10px;color:#352b3b;font-weight:850;font-size:12px;}
     .variant-size[aria-pressed="true"],.studio-size[aria-pressed="true"]{border:2px solid #21192b;background:#dcfc60;color:#21192b;}
     .size-guide{margin-top:12px;}.size-guide summary{cursor:pointer;text-decoration:underline;text-underline-offset:3px;color:#7859bb;font-size:12px;font-weight:800;}
     .size-table-wrap{overflow-x:auto;margin-top:13px;border-radius:9px;border:1px solid #ded6e4;}
@@ -518,7 +535,7 @@
     .studio-sizes{margin-bottom:14px;}.studio-size{min-height:34px;border-radius:8px;font-size:11px;}.studio-print{min-height:38px;border-radius:8px;font-size:10px;}
     @media (max-width:1080px){.detail-layout{grid-template-columns:minmax(0,1fr) minmax(350px,.86fr);gap:30px;}.detail-service-grid{grid-template-columns:repeat(2,minmax(0,1fr));}.detail-purchase h1{font-size:36px;}}
     @media (max-width:790px){.detail-layout{grid-template-columns:1fr;}.detail-gallery{position:static;max-width:590px;margin:auto;width:100%;}.detail-purchase{max-width:680px;width:100%;margin:auto;}.detail-main-image{max-height:none;}.detail-service-grid{grid-template-columns:repeat(3,minmax(0,1fr));}}
-    @media (max-width:520px){.detail-container{padding-top:16px;}.detail-breadcrumb{font-size:10px;gap:6px;}.detail-main-image{border-radius:18px;}.detail-thumbnails{gap:5px;}.detail-thumb{border-radius:7px;}.detail-purchase h1{font-size:36px!important;}.detail-service-grid{grid-template-columns:1fr;}.detail-price{font-size:19px;}.detail-layout{gap:22px;}.size-options,.studio-sizes{grid-template-columns:repeat(4,minmax(0,1fr));}.print-options,.studio-prints{gap:6px;}.variant-side,.studio-print{font-size:10px;}.detail-purchase{padding-top:0;}}
+    @media (max-width:520px){.detail-container{padding-top:16px;}.detail-breadcrumb{font-size:10px;gap:6px;}.detail-main-image{border-radius:18px;}.detail-thumbnails{gap:5px;}.detail-thumb{border-radius:7px;}.detail-purchase h1{font-size:36px!important;}.detail-service-grid{grid-template-columns:1fr;}.detail-price{font-size:19px;}.detail-layout{gap:22px;}.studio-products{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(160px,23vh);}.studio-product-panel{padding:9px;}.studio-product-current-copy strong{font-size:12px;}.variant-size,.studio-size{min-width:60px;padding:0 8px;}.print-options,.studio-prints{gap:6px;}.variant-side,.studio-print{font-size:10px;}.detail-purchase{padding-top:0;}}
 
   
     /* Seven-color selection: identical round swatches in both product + studio */
@@ -858,7 +875,7 @@
       <div class="catalog-chips" id="productFilters" aria-label="Product categories"></div>
       <div class="catalog-status"><span id="productCount" role="status"></span><span>Choose a product to start customizing ✳</span></div>
       <div class="catalog-grid products-catalog" id="allProducts"></div>
-      <div class="catalog-bottom"><button class="btn secondary" id="moreProducts" hidden>LOAD MORE PRODUCTS</button></div>
+      <div class="catalog-bottom"><button class="btn secondary" id="moreProducts" hidden>LOAD MORE PRODUCTS</button><div id="productsMoreSentinel" aria-hidden="true"></div></div>
       <div class="catalog-callout"><div><strong>Have an idea, but no product yet?</strong><p>Start with your imagination. You can pick a product later.</p></div><button class="btn dark" data-open-studio>✦ START DESIGNING</button></div>
     </div>
   </main>
@@ -952,7 +969,7 @@
     <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="studioTitle">
       <div class="dialog-head"><div><h2 id="studioTitle">Let's make something yours ✳</h2><p>Choose a product and describe its print.</p></div><button class="close-btn" type="button" data-close-studio aria-label="Close">×</button></div>
       <div class="studio-body">
-        <div class="studio-controls"><label>01 / Pick your product</label><div class="studio-products" id="studioProducts"></div>
+        <div class="studio-controls"><label id="studioProductHeading">01 / Pick your product</label><div class="studio-product-picker" id="studioProductPicker"><button class="studio-product-current" type="button" id="studioProductToggle" aria-expanded="false" aria-controls="studioProductPanel"><span class="studio-product-current-copy"><strong id="studioCurrentProductName"></strong><small id="studioCurrentProductCategory"></small></span><span class="studio-product-chevron" aria-hidden="true">⌄</span></button><div class="studio-product-panel" id="studioProductPanel" hidden><input class="studio-product-search" id="studioProductSearch" type="search" placeholder="Search products..." aria-label="Search products..."><div class="studio-product-categories" id="studioProductCategories" role="group" aria-label="Product categories"></div><div class="studio-products" id="studioProducts" role="group" aria-labelledby="studioProductHeading"></div><p class="studio-product-empty" id="studioProductEmpty" hidden>No products found.</p></div></div>
     <div class="studio-variant-panel">
       <div class="studio-variant-row"><strong>Color <span aria-hidden="true">*</span></strong><span id="studioColorLabel">Black</span></div>
       <div class="studio-color-options" id="studioColorOptions" role="group" aria-label="Choose color in studio"></div>
@@ -1478,7 +1495,7 @@
   const pageListingHandles=queryParams.get('handles')?.split(',').filter(Boolean);
   let productTags=['All Products',...marketCategoryGroups.map(group=>group.label)];
   const ideaTags=['All Inspiration','Animals','Cute','Funny','Nature','Retro','Art','Space'];
-  let productTag=pageListing?.label||'All Products',ideaTag='All Inspiration',productVisible=20,ideaVisible=9;
+  let productTag=pageListing?.label||'All Products',ideaTag='All Inspiration',productVisible=20,ideaVisible=9,productHasMore=false,productMoreObserver=null,studioProductCategory='All Products';
   if(pageListing){const crumb=document.querySelector('.catalog-crumb');const title=document.querySelector('.catalog-hero h1');const description=document.querySelector('.catalog-hero p');if(crumb)crumb.innerHTML=`<a href="/${marketCountryCode()}" target="_top">HOME</a> / ${pageListing.label.toUpperCase()}`;if(title)title.textContent=pageListing.label.toUpperCase();if(description)description.textContent=pageListing.description;}
   const itemPrice=p=>{const v=(p.price.match(/[\d.]+/)||[])[0];return v===undefined?null:Number(v);};
    const sizeLabel=(product,size)=>product?.sizeLabels?.[size]||((product?.handle==='vibeya-custom-pu-wallet'||product?.handle==='vibeya-custom-clear-pvc-backpack')&&size==='One Size'?({ 'ja-JP':'ワンサイズ','es-MX':'Talla única'}[activeLocale]||'One Size'):'')||size||'Select a size';
@@ -1731,7 +1748,10 @@
     if(order==='high')matches.sort((a,b)=>{const x=itemPrice(a),y=itemPrice(b);return (y===null?-Infinity:y)-(x===null?-Infinity:x);});
     $('#allProducts').innerHTML=matches.length?matches.slice(0,productVisible).map(productHTML).join(''):'<div class="catalog-empty"><strong>No products found.</strong>Try a different search or category.</div>';
     $('#productCount').textContent=`Showing ${Math.min(productVisible,matches.length)} of ${matches.length} products`;
-    $('#moreProducts').hidden=matches.length<=productVisible;
+    productHasMore=matches.length>productVisible;
+    $('#moreProducts').hidden=!productHasMore||('IntersectionObserver' in window);
+    const sentinel=$('#productsMoreSentinel');
+    if(sentinel){sentinel.dataset.hasMore=String(productHasMore);if(productMoreObserver&&productHasMore){productMoreObserver.unobserve(sentinel);requestAnimationFrame(()=>productMoreObserver?.observe(sentinel));}}
   }
   function paintIdeas(){
     paintChips('#ideaFilters',ideaTags,ideaTag,'data-idea-tag');
@@ -2234,7 +2254,29 @@
     if(inspirationSection)inspirationSection.hidden=selectedCards.length===0;
   }
   window.addEventListener('pageshow',event=>{if(event.persisted)renderInspo();});
-  function drawProductChoices(){$('#studioProducts').innerHTML=products.map(p=>`<button class="studio-product ${chosen.id===p.id?'active':''}" data-studio-product="${p.id}" aria-pressed="${chosen.id===p.id}">${p.name}</button>`).join('');}
+  function drawProductChoices(){
+    const query=($('#studioProductSearch')?.value||'').trim().toLowerCase();
+    const categories=['All Products',...new Set(products.map(p=>p.category||'New arrivals'))];
+    if(!categories.includes(studioProductCategory))studioProductCategory='All Products';
+    $('#studioCurrentProductName').textContent=chosen.name;
+    $('#studioCurrentProductCategory').textContent=chosen.category||'New arrivals';
+    $('#studioProductCategories').innerHTML=categories.map(category=>`<button type="button" class="studio-product-category" data-studio-category="${esc(category)}" aria-pressed="${studioProductCategory===category}">${esc(category)}</button>`).join('');
+    const matches=products.filter(product=>{
+      const category=product.category||'New arrivals';
+      const matchesCategory=studioProductCategory==='All Products'||category===studioProductCategory;
+      const matchesQuery=!query||`${product.name} ${product.short||''} ${category}`.toLowerCase().includes(query);
+      return matchesCategory&&matchesQuery;
+    });
+    $('#studioProducts').innerHTML=matches.map(product=>`<button type="button" class="studio-product ${chosen.id===product.id?'active':''}" data-studio-product="${esc(product.id)}" aria-pressed="${chosen.id===product.id}">${esc(product.name)}</button>`).join('');
+    $('#studioProductEmpty').hidden=matches.length>0;
+  }
+  const studioProductToggle=$('#studioProductToggle'),studioProductPanel=$('#studioProductPanel');
+  const setStudioProductPanel=open=>{studioProductPanel.hidden=!open;studioProductToggle.setAttribute('aria-expanded',String(open));if(open){drawProductChoices();$('#studioProductSearch').focus();}};
+  studioProductToggle.addEventListener('click',()=>setStudioProductPanel(studioProductPanel.hidden));
+  $('#studioProductSearch').addEventListener('input',drawProductChoices);
+  $('#studioProductCategories').addEventListener('click',event=>{const button=event.target.closest('[data-studio-category]');if(!button)return;studioProductCategory=button.dataset.studioCategory;drawProductChoices();});
+  document.addEventListener('click',event=>{if(!studioProductPanel.hidden&&!event.target.closest('#studioProductPicker'))setStudioProductPanel(false);});
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!studioProductPanel.hidden){event.preventDefault();event.stopImmediatePropagation();setStudioProductPanel(false);studioProductToggle.focus();}},true);
   function detectArtwork(prompt){let txt=prompt.toLowerCase();if(/dog|puppy|retriever/.test(txt))return 1;if(/cherry|flower|fuji|mountain|japan|sakura/.test(txt))return 2;if(/sunset|retro|palm|neon|car/.test(txt))return 3;if(/dino|dragon/.test(txt))return 4;if(/starry|vangogh|van gogh/.test(txt))return 5;return 0;}
   function printImage(x,y,w,h){return `<image href="${asset(chosenArt)}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid slice"/>`;}
   function shapeSVG(){if(chosen.id==='vibeya-washed-hoodie'){return '<div class="supplier-reference"><img src="'+gallerySrc(0)+'" alt="'+colorLabel(selectedColor)+' hoodie product example; AI-generated artwork is not shown"/><span>Product example · no live AI preview</span></div>';}if(chosen.id==='sds-167256'){return `<div class="supplier-reference"><img src="${gallerySrc(0)}" alt="${colorLabel(selectedColor)} shirt example artwork, not a live personalized AI preview" /><span>${selectedColor} sample · Not a live AI preview</span></div>`;} const start=`<svg viewBox="0 0 360 360" aria-label="${esc(chosen.short)} personalized design preview" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#e9e5e4"/></linearGradient><linearGradient id="cup" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#dad4e1"/></linearGradient><clipPath id="mugClip"><rect x="87" y="116" width="166" height="175" rx="15"/></clipPath><clipPath id="phoneClip"><rect x="125" y="42" width="116" height="273" rx="21"/></clipPath></defs>`; let svg='';
@@ -2751,6 +2793,7 @@ const blanket=chosen.id==='sds-97226';
   $('#productSort').addEventListener('change',paintProducts);
   $('#ideaSort').addEventListener('change',paintIdeas);
   $('#moreProducts').addEventListener('click',()=>{productVisible+=8;paintProducts();});
+  if('IntersectionObserver' in window){productMoreObserver=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)&&productHasMore){productVisible+=8;paintProducts();}},{rootMargin:'360px 0px'});productMoreObserver.observe($('#productsMoreSentinel'));}
   $('#moreIdeas').addEventListener('click',()=>{ideaVisible+=9;paintIdeas();});
   const preloadedColorImages=new Set();
   document.addEventListener('pointerover',e=>{
@@ -2810,7 +2853,7 @@ const blanket=chosen.id==='sds-97226';
     }
     b=e.target.closest('[data-product]');if(b){openProductById(b.dataset.product,b.dataset.productColor);return;}
     b=e.target.closest('[data-inspo]');if(b){chosenArt=+b.dataset.inspo;hasPreview=true;requestStudio(chosen,inspirations[chosenArt].prompt);return;}
-    b=e.target.closest('[data-studio-product]');if(b){chosen=products.find(p=>p.id===b.dataset.studioProduct);selectedColor=chosen.colors?.[0]||'Black';selectedColorConfirmed=chosen.colors?.length===1;selectedSize=chosen.sizes?.length===1||chosen.id==='vibeya-shower-curtain'?chosen.sizes[0]:'';selectedPrint=productPrintPlacement(chosen.id);studioViewMode='product';drawProductChoices();drawStudioVariantChoices();syncStudioPromptFields();hasPreview=false;drawPreview();return;}
+    b=e.target.closest('[data-studio-product]');if(b){chosen=products.find(p=>p.id===b.dataset.studioProduct);selectedColor=chosen.colors?.[0]||'Black';selectedColorConfirmed=chosen.colors?.length===1;selectedSize=chosen.sizes?.length===1||chosen.id==='vibeya-shower-curtain'?chosen.sizes[0]:'';selectedPrint=productPrintPlacement(chosen.id);studioViewMode='product';studioProductCategory='All Products';$('#studioProductSearch').value='';setStudioProductPanel(false);drawProductChoices();drawStudioVariantChoices();syncStudioPromptFields();hasPreview=false;drawPreview();return;}
     b=e.target.closest('[data-example]');if(b){studioActiveInput().value=b.dataset.example;hasPreview=false;drawPreview();return;}
   b=e.target.closest('[data-insert-example]');if(b){const target=$('#studioPrompt');if(chosen.id==='sds-233939'){const examples={'jersey-front':'Jersey Front: Add a bold basketball graphic, court lines, and number 24.','jersey-back':'Jersey Back: Add a coordinated player name and number 24 in the same palette.','shorts':'Shorts: Add matching side-panel artwork and a small basketball detail.'};target.value=selectedUniformZones.map(id=>examples[id]).join('\n\n');}else target.value=guidedExamples[selectedPrint]||guidedExamples.both;hasPreview=false;drawPreview();target.focus();return;}
     b=e.target.closest('[data-add-ref]');if(b){$('#studioFileInput').click();return;}
