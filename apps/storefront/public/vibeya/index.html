@@ -1243,6 +1243,29 @@
   const currentLocale=new URLSearchParams(location.search).get('locale');
   const marketDefaultLocale=defaultLocales[marketCode]||'en-US';
   const activeLocale=supportedLanguages.includes(currentLocale)?currentLocale:marketDefaultLocale;
+  const localizeDimensionsLabel=value=>{
+    const label=String(value||'Product dimensions').trim();
+    if(activeLocale==='en-US'||activeLocale==='en-CA')return label;
+    const suffix=label.match(/\s*\([^)]*\)\s*$/)?.[0]||'';
+    const base=label.slice(0,label.length-suffix.length).trim();
+    if(activeLocale==='es-MX'){
+      if(/^view size guide$/i.test(base))return `Ver guía de tallas${suffix}`;
+      if(/^view apron details$/i.test(base))return `Ver detalles del delantal${suffix}`;
+      if(/^view cap details$/i.test(base))return `Ver detalles de la gorra${suffix}`;
+      if(/^view sign details$/i.test(base))return `Ver detalles del letrero${suffix}`;
+      if(/^view product details$/i.test(base))return `Ver detalles del producto${suffix}`;
+      if(/^product dimensions$/i.test(base)||/^view dimensions$/i.test(base))return `Dimensiones del producto${suffix}`;
+    }
+    if(activeLocale==='ja-JP'){
+      if(/^view size guide$/i.test(base))return `サイズガイドを見る${suffix}`;
+      if(/^view apron details$/i.test(base))return `エプロンの詳細を見る${suffix}`;
+      if(/^view cap details$/i.test(base))return `キャップの詳細を見る${suffix}`;
+      if(/^view sign details$/i.test(base))return `サインの詳細を見る${suffix}`;
+      if(/^view product details$/i.test(base))return `商品詳細を見る${suffix}`;
+      if(/^product dimensions$/i.test(base)||/^view dimensions$/i.test(base))return `商品寸法${suffix}`;
+    }
+    return label;
+  };
   const productRouteLoadingText=$('#productRouteLoadingText');
   if(productRouteLoadingText)productRouteLoadingText.textContent=activeLocale==='ja-JP'?'商品を読み込み中…':activeLocale==='es-MX'?'Cargando producto…':activeLocale==='fr-CA'?'Chargement du produit…':'Loading product…';
   if(navLanguage)navLanguage.replaceChildren(...supportedLanguages.map(locale=>new Option(localeNames[locale],locale)));
@@ -2587,7 +2610,7 @@
       return '<button class="color-choice" type="button" data-select-color="'+key+'" aria-pressed="'+(key===selectedColor)+'" aria-label="'+esc(label)+'" title="'+esc(label)+'"><span style="width:30px;height:30px;border-radius:50%;display:block;background:'+hex+';box-shadow:inset 0 0 0 1px rgba(37,27,39,.17)"></span></button>';
     }).join('')+'<span class="variant-color-note" id="detailColorHint"></span>';
     $('#detailSizes').innerHTML=chosen.sizes.map(size=>'<button type="button" class="variant-size" data-select-size="'+size+'" aria-pressed="'+(size===selectedSize)+'">'+esc(sizeLabel(chosen,size))+'</button>').join('');
-    $('#detailSizeGuideLabel').textContent=config.guide;
+    $('#detailSizeGuideLabel').textContent=localizeDimensionsLabel(config.guide);
     if(config.measurementRows){
       $('#sizeGuide thead').innerHTML='<tr><th>Measurement</th><th>Specification</th></tr>';
       $('#detailSizeGuideRows').innerHTML=config.measurementRows.map(row=>'<tr><th scope="row">'+esc(row[0])+'</th><td>'+esc(row[1])+'</td></tr>').join('');
