@@ -21,6 +21,8 @@ export type VibeyaInspiration = {
   articleBody: string
   useManagedImage: boolean
   product: string
+  /** Exact catalog product handle used for price and customization routing. */
+  productHandle?: string
   pattern: string
   style: string
   tags: string[]
@@ -121,6 +123,7 @@ export function normalizeVibeyaInspirations(value: unknown): VibeyaInspiration[]
     }
     return {
       ...entry,
+      productHandle: typeof entry.productHandle === "string" ? entry.productHandle.trim().toLowerCase().slice(0, 200) : "",
       printImage: typeof entry.printImage === "string" ? entry.printImage.trim().slice(0, 2000) : "",
       galleryImages: Array.isArray(entry.galleryImages)
         ? entry.galleryImages.filter((image): image is string => typeof image === "string").map((image) => image.trim().slice(0, 2000)).filter(Boolean).slice(0, 12)

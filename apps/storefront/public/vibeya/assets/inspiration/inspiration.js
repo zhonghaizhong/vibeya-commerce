@@ -246,7 +246,30 @@ document.addEventListener('DOMContentLoaded',async()=>{
   const navStudioUrl=document.querySelector('header .nav-ai[href]');
   const navStudioParams=navStudioUrl?new URL(navStudioUrl.href,location.href).searchParams:null;
   const defaults=defaultStudioOptions[current?.id];
-  if(!window.VIBEYA_CUSTOMIZE_URL&&navStudioParams){
+  const storyProductHandle=current?.productHandle||({'rock-rhythm-custom-clear-backpack':'vibeya-custom-clear-pvc-backpack'}[current?.id]||'');
+  if(storyProductHandle){
+    try{
+      const response=await fetch(`/api/vibeya/catalog?country_code=${encodeURIComponent(marketCountry)}&locale=${encodeURIComponent(marketLocale)}`,{credentials:'same-origin',cache:'no-store'});
+      if(response.ok){
+        const data=await response.json();
+        const linkedProduct=data.products?.find(item=>item.handle===storyProductHandle);
+        if(linkedProduct){
+          studioUrl.searchParams.set('product',linkedProduct.id);
+          studioUrl.searchParams.set('color',linkedProduct.colors?.[0]||'Clear');
+          studioUrl.searchParams.set('size',linkedProduct.sizes?.[0]||'One Size');
+          studioUrl.searchParams.set('print',linkedProduct.designer_config?.placements?.[0]||'front');
+          const priceNote=document.getElementById('storyPriceNote');
+          if(priceNote&&typeof linkedProduct.price==='number'){
+            const currency=(linkedProduct.currency_code||'USD').toUpperCase();
+            const price=new Intl.NumberFormat(marketLocale,{style:'currency',currency}).format(linkedProduct.price);
+            const availability={'en-US':'In stock','en-CA':'In stock','ja-JP':'在庫あり','es-MX':'Disponible'}[marketLocale]||'In stock';
+            priceNote.textContent=`${price} ${currency} · ${availability}`;
+          }
+        }
+      }
+    }catch(error){console.warn('Could not resolve the linked inspiration product',error);}
+  }
+  if(!storyProductHandle&&!window.VIBEYA_CUSTOMIZE_URL&&navStudioParams){
     for(const key of ['product','color','size','print','areas','prompt'])if(navStudioParams.has(key))studioUrl.searchParams.set(key,navStudioParams.get(key));
   }
   if(defaults&&!studioUrl.searchParams.has('product')){
@@ -289,7 +312,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
     if(image){const source=current.image||current.cardImage||'';image.src=/^(https?:)?\//.test(source)?new URL(source,location.origin).href:`../assets/inspiration/${encodeURIComponent(source)}`;image.alt=`${current.title} design inspiration`;const frame=image.closest('.managed-story-photo');if(frame){const setStoryImageBackground=()=>frame.style.setProperty('--story-image-extension',`url("${(image.currentSrc||image.src).replace(/"/g,'%22')}")`);if(image.complete)setStoryImageBackground();else image.addEventListener('load',setStoryImageBackground,{once:true});}}
     const breadcrumbTitle=document.getElementById('storyBreadcrumbTitle');if(breadcrumbTitle)breadcrumbTitle.textContent=current.title;
     const printImage=document.getElementById('storyPrintImage');
-    if(printImage){const source=current.printImage||current.image||current.cardImage||'';printImage.src=/^(https?:)?\//.test(source)?new URL(source,location.origin).href:`../assets/inspiration/${encodeURIComponent(source)}`;printImage.alt=`${current.title} print artwork`}
+    if(printImage){const source=current.printImage||'';const aside=printImage.closest('.inspiration-detail-aside');if(source){printImage.src=/^(https?:)?\//.test(source)?new URL(source,location.origin).href:`../assets/inspiration/${encodeURIComponent(source)}`;printImage.alt=`${current.title} print artwork`;if(aside)aside.hidden=false;}else if(aside)aside.hidden=true;}
     const glance=document.getElementById('storyGlanceText');
     if(glance){glance.textContent=marketLocale==='ja-JP'?'商品に使われている印刷デザイン。色や配置をカスタマイズできます。':marketLocale==='es-MX'?'Diseño de impresión usado en el producto. Personaliza los colores y la ubicación.':'The print artwork used on this product. Customize the colors and placement to make it yours.';}
     const tags=document.getElementById('storyTags');if(tags)tags.innerHTML=(current.tags||[]).map(tag=>`<span class="chip">${safe(tag)}</span>`).join('');
