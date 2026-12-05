@@ -1478,7 +1478,7 @@
   const pageListingHandles=queryParams.get('handles')?.split(',').filter(Boolean);
   let productTags=['All Products',...marketCategoryGroups.map(group=>group.label)];
   const ideaTags=['All Inspiration','Animals','Cute','Funny','Nature','Retro','Art','Space'];
-  let productTag=pageListing?.label||'All Products',ideaTag='All Inspiration',productVisible=8,ideaVisible=9;
+  let productTag=pageListing?.label||'All Products',ideaTag='All Inspiration',productVisible=20,ideaVisible=9;
   if(pageListing){const crumb=document.querySelector('.catalog-crumb');const title=document.querySelector('.catalog-hero h1');const description=document.querySelector('.catalog-hero p');if(crumb)crumb.innerHTML=`<a href="/${marketCountryCode()}" target="_top">HOME</a> / ${pageListing.label.toUpperCase()}`;if(title)title.textContent=pageListing.label.toUpperCase();if(description)description.textContent=pageListing.description;}
   const itemPrice=p=>{const v=(p.price.match(/[\d.]+/)||[])[0];return v===undefined?null:Number(v);};
    const sizeLabel=(product,size)=>product?.sizeLabels?.[size]||((product?.handle==='vibeya-custom-pu-wallet'||product?.handle==='vibeya-custom-clear-pvc-backpack')&&size==='One Size'?({ 'ja-JP':'ワンサイズ','es-MX':'Talla única'}[activeLocale]||'One Size'):'')||size||'Select a size';
@@ -2733,7 +2733,7 @@ const blanket=chosen.id==='sds-97226';
     setTimeout(()=>requestStudio(products[0],inspirations[0].prompt),60);
   }
 
-  $('#productSearch').addEventListener('input',()=>{productVisible=8;paintProducts();});
+  $('#productSearch').addEventListener('input',()=>{productVisible=20;paintProducts();});
   $('#ideaSearch').addEventListener('input',()=>{ideaVisible=9;paintIdeas();});
   $('#productSort').addEventListener('change',paintProducts);
   $('#ideaSort').addEventListener('change',paintIdeas);
@@ -2750,7 +2750,7 @@ const blanket=chosen.id==='sds-97226';
   },{passive:true});
   document.addEventListener('click',e=>{
     let b=e.target.closest('[data-zoom-generated]');if(b){lastZoomTrigger=b;openImageZoom();return;}
-    let tag=e.target.closest('[data-product-tag]');if(tag){productTag=tag.dataset.productTag;productVisible=8;paintProducts();return;}
+    let tag=e.target.closest('[data-product-tag]');if(tag){productTag=tag.dataset.productTag;productVisible=20;paintProducts();return;}
     tag=e.target.closest('[data-idea-tag]');if(tag){ideaTag=tag.dataset.ideaTag;ideaVisible=9;paintIdeas();return;}
 
     let catalogColorSwatch=e.target.closest('[data-catalog-color]');if(catalogColorSwatch){
