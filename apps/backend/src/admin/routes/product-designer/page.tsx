@@ -78,14 +78,14 @@ const ProductDesignerPage = () => {
   }
 
   const importCurrentConfigs = async () => {
-    if (!window.confirm("将把当前网站已有商品的详情文案、底图、印花区域和固定生图指令模板导入后台。已有后台配置会保留，商品、价格、库存和订单不会变更。继续吗？")) return
+    if (!window.confirm("将把当前网站已有商品的详情文案、底图、印花区域、固定生图指令和缺失的商品专属示例导入后台。已有后台配置会保留，商品、价格、库存和订单不会变更。继续吗？")) return
     setImporting(true); setError(""); setMessage("")
     try {
       const response = await fetch("/admin/vibeya/product-designer", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ importCurrentConfigs: true }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || "导入失败。")
       await load()
-      setMessage(`已同步 ${data.contentImported ?? 0} 款商品详情文案、${data.imported ?? 0} 款商品底图/设计配置和 ${data.promptTemplatesImported ?? 0} 款固定生图指令模板。已有后台配置及商品、价格、库存、订单均未改动。`)
+      setMessage(`已同步 ${data.contentImported ?? 0} 款商品详情文案、${data.imported ?? 0} 款商品底图/设计配置、${data.promptTemplatesImported ?? 0} 款固定生图指令和 ${data.examplePromptsImported ?? 0} 款前台示例。已有后台配置及商品、价格、库存、订单均未改动。`)
     } catch (caught) { setError(caught instanceof Error ? caught.message : "导入失败。") }
     finally { setImporting(false) }
   }
