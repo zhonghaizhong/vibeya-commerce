@@ -1,0 +1,414 @@
+{
+  "dryRun": true,
+  "publish": true,
+  "products": [
+    {
+      "title": "VIBEYA Custom Full-Wrap Fanny Pack",
+      "handle": "vibeya-custom-full-wrap-fanny-pack",
+      "subtitle": "A customizable square double-layer waist bag with full-wrap heat-transfer printing",
+      "description": "Create a custom square fanny pack with your own artwork or a written design prompt. Preview a full-wrap heat-transfer print across the main fabric panel and printable fabric wings before ordering. Made from 600D polyester Oxford fabric, with a double-layer design and an adjustable belt. One size: 23 × 16 cm (9.1 × 6.3 in); belt length up to 106 cm (41.7 in). Ships from China with free shipping.",
+      "images": [
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/01-hero.webp",
+          "alt": "Custom square waist bag with full-wrap desert-road artwork"
+        },
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/02-size-material.webp",
+          "alt": "Waist bag dimensions, adjustable belt, and 600D polyester Oxford fabric"
+        },
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/03-full-wrap-print.webp",
+          "alt": "Full-wrap artwork printed across the waist bag front panel and side fabric wings"
+        },
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/04-interior-storage.webp",
+          "alt": "Double-layer waist bag interior and storage details"
+        },
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/05-waist-wear-lifestyle.webp",
+          "alt": "Model wearing the adjustable custom waist bag around the waist"
+        },
+        {
+          "url": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/06-customization-steps.webp",
+          "alt": "Upload artwork or describe an idea, then preview and confirm the custom waist bag design"
+        }
+      ],
+      "options": [
+        {
+          "title": "Color",
+          "values": [
+            "White"
+          ]
+        },
+        {
+          "title": "Size",
+          "values": [
+            "One Size"
+          ]
+        }
+      ],
+      "variants": [
+        {
+          "title": "White / One Size",
+          "sku": "VIBEYA-XB0610007-WHITE-OS",
+          "manage_inventory": false,
+          "options": {
+            "Color": "White",
+            "Size": "One Size"
+          },
+          "prices": [
+            {
+              "amount": 18.99,
+              "currency_code": "usd"
+            },
+            {
+              "amount": 23.99,
+              "currency_code": "cad"
+            },
+            {
+              "amount": 334.99,
+              "currency_code": "mxn"
+            },
+            {
+              "amount": 2699.99,
+              "currency_code": "jpy"
+            }
+          ]
+        }
+      ],
+      "category": {
+        "handle": "custom-bags",
+        "name": "Custom Bags"
+      },
+      "countries": [
+        "us",
+        "ca",
+        "mx",
+        "jp"
+      ],
+      "marketMedia": {
+        "us": [
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/01-hero.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/02-size-material.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/03-full-wrap-print.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/04-interior-storage.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/05-waist-wear-lifestyle.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/06-customization-steps.webp"
+        ],
+        "ca": [
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/01-hero.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/02-size-material.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/03-full-wrap-print.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/04-interior-storage.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/05-waist-wear-lifestyle.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/06-customization-steps.webp"
+        ],
+        "mx": [
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/01-hero.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/02-size-material.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/03-full-wrap-print.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/04-interior-storage.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/05-waist-wear-lifestyle.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/es/06-customization-steps.webp"
+        ],
+        "jp": [
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/01-hero.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/02-size-material.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/03-full-wrap-print.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/04-interior-storage.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/05-waist-wear-lifestyle.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/ja/06-customization-steps.webp"
+        ]
+      },
+      "customizable": true,
+      "customizationType": "prompt_and_upload",
+      "printAreas": [
+        "full_surface_main_panel_and_side_fabric_wings"
+      ],
+      "freeShipping": true,
+      "metadata": {
+        "supplier_product_id": "133064",
+        "supplier_sku": "XB0610007",
+        "country_of_origin": "CN",
+        "fulfillment_origin": "China",
+        "material": "600D polyester Oxford fabric",
+        "print_method": "full-wrap heat transfer",
+        "approximate_weight_g": 188,
+        "production_time_hours": 96
+      },
+      "designer": {
+        "enabled": true,
+        "mode": "full-surface",
+        "placements": [
+          "wrap"
+        ],
+        "generationPromptTemplate": "Use the clean blank white square double-layer waist bag base image and full-wrap print-area guide as strict product-construction and print-placement references. The cyan tint is only a temporary guide and must never appear in the generated result. Create one cohesive full-wrap artwork across the main front fabric panel and the two attached printable side fabric wings. Continue the artwork naturally over adjoining white 600D Oxford fabric areas. Keep all artwork inside the printable fabric surfaces. Preserve the exact square pouch proportions, double-layer construction, black zipper and zipper pull, black binding, seams, side fabric wing shape, belt attachment tabs, black adjustable belt and hardware. Do not print on or alter the zipper, zipper teeth, pull, black binding, black belt, connector tabs, buckle, or hardware. Keep the material matte woven polyester with realistic fabric grain and natural folds, not leather or glossy plastic. Do not add a white rectangle or background to the artwork unless the customer explicitly requests one. Use only the customer's described or uploaded artwork; do not default to the sample desert artwork. Show the same product on a clean white background.",
+        "examplePrompt": "Create a playful retro desert-road illustration with a glowing sunset, a tiny roadside diner, a red camper, cacti, and wildflowers in teal, coral, and warm gold. Make one cohesive artwork that continues across the front panel and both printable fabric wings. Leave the black zipper, belt, hardware, and binding unchanged.",
+        "examplePrompts": {
+          "en-US": "Create a playful retro desert-road illustration with a glowing sunset, a tiny roadside diner, a red camper, cacti, and wildflowers in teal, coral, and warm gold. Make one cohesive artwork that continues across the front panel and both printable fabric wings. Leave the black zipper, belt, hardware, and binding unchanged.",
+          "es-MX": "Crea una ilustración retro y alegre de una carretera del desierto con un atardecer brillante, un pequeño restaurante de carretera, una casa rodante roja, cactus y flores silvestres en turquesa, coral y dorado cálido. Une la ilustración en el panel frontal y las dos alas de tela imprimibles. Conserva intactos el cierre, el cinturón, los herrajes y el ribete negros.",
+          "ja-JP": "明るい夕焼け、小さなロードサイドダイナー、赤いキャンピングカー、サボテン、野花を、ティール、コーラル、温かみのあるゴールドで描いたレトロで楽しいイラスト。前面パネルと左右の印刷可能な布部分に一続きのデザインを配置。黒いファスナー、ベルト、金具、縁取りはそのまま保つ。"
+        },
+        "galleryUrls": [
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/01-hero.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/02-size-material.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/03-full-wrap-print.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/04-interior-storage.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/05-waist-wear-lifestyle.webp",
+          "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/en/06-customization-steps.webp"
+        ],
+        "references": [
+          {
+            "color": "White",
+            "size": "One Size",
+            "side": "surface",
+            "baseImageUrl": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/references/blank-front-base.webp",
+            "printAreaImageUrl": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/references/full-wrap-print-area-guide.webp"
+          }
+        ]
+      },
+      "seoKeywords": [
+        "custom fanny pack",
+        "personalized fanny pack",
+        "custom waist bag",
+        "custom hip pack",
+        "all-over print fanny pack",
+        "custom printed belt bag"
+      ],
+      "content": {
+        "en-US": {
+          "name": "VIBEYA Custom Full-Wrap Fanny Pack",
+          "detailTitle": "Custom Fanny Pack with Full-Wrap Print",
+          "short": "Personalize a square double-layer waist bag with full-wrap artwork.",
+          "eyebrow": "CUSTOM BAGS",
+          "intro": "Upload your artwork or describe an original design, preview a full-wrap print across the bag's printable fabric surfaces, and confirm before ordering.",
+          "seoTitle": "Custom Fanny Pack with Full-Wrap Print | VIBEYA",
+          "seoDescription": "Design a custom fanny pack with your art or prompt. Preview full-wrap printing across the front and fabric wings. One size, free shipping from China.",
+          "sizeGuide": "cm / in",
+          "sizeNote": "One Size. Measurements are approximate; allow 1–2 cm variation.",
+          "variantSummary": "White · One Size · Full Wrap",
+          "colorOptionLabel": "Color",
+          "sizeOptionLabel": "Size",
+          "productDetails": "Square double-layer waist bag made from 600D polyester Oxford fabric. Approx. 23 × 16 cm (9.1 × 6.3 in), with an adjustable belt up to 106 cm (41.7 in). Approx. weight: 188 g. Full-wrap artwork is printed across the main front fabric panel and the printable side fabric wings. The black belt, zipper, binding, and hardware remain unprinted.",
+          "productionDetails": "Made to order in China using heat-transfer printing. Typical production time is about 96 hours. Ships from China with free shipping to the United States.",
+          "salesNotice": "Free shipping to the United States.",
+          "galleryNote": "The artwork shown is an example. Upload your own image or describe a design, then preview it on the bag before ordering.",
+          "highlights": [
+            "Full-wrap custom heat-transfer print",
+            "600D polyester Oxford fabric",
+            "Double-layer storage",
+            "Adjustable belt up to 106 cm",
+            "One Size · 23 × 16 cm"
+          ],
+          "services": [
+            [
+              "Personalize it",
+              "Upload your own artwork or describe an original design."
+            ],
+            [
+              "Preview before ordering",
+              "Review the generated design before confirming your order."
+            ],
+            [
+              "Shipping",
+              "Free shipping from China to the United States."
+            ]
+          ],
+          "sizeRows": [],
+          "measurementRows": [
+            [
+              "Length",
+              "23 cm / 9.1 in"
+            ],
+            [
+              "Width",
+              "16 cm / 6.3 in"
+            ],
+            [
+              "Belt length",
+              "Up to 106 cm / 41.7 in"
+            ],
+            [
+              "Weight",
+              "Approx. 188 g"
+            ]
+          ]
+        },
+        "en-CA": {
+          "name": "VIBEYA Custom Full-Wrap Fanny Pack",
+          "detailTitle": "Custom Fanny Pack with Full-Wrap Print",
+          "short": "Personalize a square double-layer waist bag with full-wrap artwork.",
+          "eyebrow": "CUSTOM BAGS",
+          "intro": "Upload your artwork or describe an original design, preview a full-wrap print across the bag's printable fabric surfaces, and confirm before ordering.",
+          "seoTitle": "Custom Fanny Pack with Full-Wrap Print | VIBEYA Canada",
+          "seoDescription": "Design a custom square waist bag with your own art or prompt. Preview full-wrap printing on the front and fabric wings. One size, free shipping from China.",
+          "sizeGuide": "cm / in",
+          "sizeNote": "One Size. Measurements are approximate; allow 1–2 cm variation.",
+          "variantSummary": "White · One Size · Full Wrap",
+          "colorOptionLabel": "Color",
+          "sizeOptionLabel": "Size",
+          "productDetails": "Square double-layer waist bag made from 600D polyester Oxford fabric. Approx. 23 × 16 cm (9.1 × 6.3 in), with an adjustable belt up to 106 cm (41.7 in). Approx. weight: 188 g. Full-wrap artwork is printed across the main front fabric panel and the printable side fabric wings. The black belt, zipper, binding, and hardware remain unprinted.",
+          "productionDetails": "Made to order in China using heat-transfer printing. Typical production time is about 96 hours. Ships from China with free shipping to Canada.",
+          "salesNotice": "Free shipping to Canada.",
+          "galleryNote": "The artwork shown is an example. Upload your own image or describe a design, then preview it on the bag before ordering.",
+          "highlights": [
+            "Full-wrap custom heat-transfer print",
+            "600D polyester Oxford fabric",
+            "Double-layer storage",
+            "Adjustable belt up to 106 cm",
+            "One Size · 23 × 16 cm"
+          ],
+          "services": [
+            [
+              "Personalize it",
+              "Upload your own artwork or describe an original design."
+            ],
+            [
+              "Preview before ordering",
+              "Review the generated design before confirming your order."
+            ],
+            [
+              "Shipping",
+              "Free shipping from China to Canada."
+            ]
+          ],
+          "sizeRows": [],
+          "measurementRows": [
+            [
+              "Length",
+              "23 cm / 9.1 in"
+            ],
+            [
+              "Width",
+              "16 cm / 6.3 in"
+            ],
+            [
+              "Belt length",
+              "Up to 106 cm / 41.7 in"
+            ],
+            [
+              "Weight",
+              "Approx. 188 g"
+            ]
+          ]
+        },
+        "es-MX": {
+          "name": "Riñonera cuadrada personalizada con impresión total",
+          "detailTitle": "Riñonera cuadrada personalizada",
+          "short": "Personaliza una riñonera cuadrada de doble compartimento con impresión envolvente.",
+          "eyebrow": "BOLSOS PERSONALIZADOS",
+          "intro": "Sube tu diseño o descríbelo con palabras, previsualiza la impresión envolvente en las superficies de tela y confirma antes de pedir.",
+          "seoTitle": "Riñonera personalizada con impresión total | VIBEYA México",
+          "seoDescription": "Diseña una riñonera cuadrada personalizada con tu imagen o una idea escrita. Revisa la impresión envolvente. Talla única y envío gratis desde China.",
+          "sizeGuide": "cm / in",
+          "sizeNote": "Talla única. Las medidas son aproximadas; puede haber una variación de 1–2 cm.",
+          "variantSummary": "Blanco · Talla única · Impresión envolvente",
+          "colorOptionLabel": "Color",
+          "sizeOptionLabel": "Talla",
+          "productDetails": "Riñonera cuadrada de doble compartimento, confeccionada en poliéster Oxford 600D. Medidas aproximadas: 23 × 16 cm (9.1 × 6.3 in). Cinturón ajustable de hasta 106 cm (41.7 in). Peso aproximado: 188 g. La impresión envolvente cubre el panel frontal principal y las alas laterales de tela imprimibles. El cinturón, el cierre, el ribete y los herrajes negros quedan sin imprimir.",
+          "productionDetails": "Se fabrica bajo pedido en China mediante impresión por transferencia térmica. La producción suele tardar unas 96 horas. Envío gratis desde China a México.",
+          "salesNotice": "Envío gratis a México.",
+          "galleryNote": "El diseño mostrado es un ejemplo. Sube tu imagen o describe una idea y previsualízala en la riñonera antes de pedir.",
+          "highlights": [
+            "Impresión térmica personalizada envolvente",
+            "Poliéster Oxford 600D",
+            "Diseño de doble compartimento",
+            "Cinturón ajustable de hasta 106 cm",
+            "Talla única · 23 × 16 cm"
+          ],
+          "services": [
+            [
+              "Diseño personalizado",
+              "Sube tu propia imagen o describe un diseño original."
+            ],
+            [
+              "Previsualiza antes de pedir",
+              "Revisa el diseño generado antes de confirmar el pedido."
+            ],
+            [
+              "Envío",
+              "Envío gratis desde China a México."
+            ]
+          ],
+          "sizeRows": [],
+          "measurementRows": [
+            [
+              "Largo",
+              "23 cm / 9.1 in"
+            ],
+            [
+              "Ancho",
+              "16 cm / 6.3 in"
+            ],
+            [
+              "Largo del cinturón",
+              "Hasta 106 cm / 41.7 in"
+            ],
+            [
+              "Peso",
+              "Aprox. 188 g"
+            ]
+          ]
+        },
+        "ja-JP": {
+          "name": "全面プリント対応 カスタムスクエアウエストバッグ",
+          "detailTitle": "オリジナル全面プリントウエストバッグ",
+          "short": "2層式スクエアウエストバッグを、全面プリントでカスタマイズ。",
+          "eyebrow": "カスタムバッグ",
+          "intro": "画像をアップロードするか文章でデザインを伝え、印刷可能な生地全体の仕上がりをプレビューしてから注文できます。",
+          "seoTitle": "オリジナル全面プリント ウエストバッグ | VIBEYA",
+          "seoDescription": "画像や文章でデザインできるスクエア型ウエストバッグ。前面と左右の布部分への全面プリントを注文前にプレビュー。ワンサイズ、送料無料。",
+          "sizeGuide": "cm / in",
+          "sizeNote": "ワンサイズ。寸法には1～2 cm程度の誤差が生じる場合があります。",
+          "variantSummary": "ホワイト · ワンサイズ · 全面プリント",
+          "colorOptionLabel": "カラー",
+          "sizeOptionLabel": "サイズ",
+          "productDetails": "600Dポリエステルオックスフォード生地を使用した、2層式のスクエア型ウエストバッグ。サイズは約23 × 16 cm（9.1 × 6.3 in）。ベルトは最大約106 cm（41.7 in）まで調整可能。重量は約188 g。前面の布パネルと左右の印刷可能な布部分に全面熱転写プリントができます。黒いベルト、ファスナー、縁取り、金具には印刷しません。",
+          "productionDetails": "中国で受注生産し、熱転写方式で印刷します。通常の生産目安は約96時間です。中国から日本へ送料無料で発送します。",
+          "salesNotice": "中国から日本へ送料無料。",
+          "galleryNote": "掲載デザインはサンプルです。画像をアップロードするか文章でデザインを伝え、注文前に仕上がりをプレビューしてください。",
+          "highlights": [
+            "全面カスタム熱転写プリント",
+            "600Dポリエステルオックスフォード生地",
+            "2層式収納",
+            "最大約106 cmまで調整できるベルト",
+            "ワンサイズ · 約23 × 16 cm"
+          ],
+          "services": [
+            [
+              "デザインをカスタム",
+              "画像をアップロードするか、文章でオリジナルデザインを伝えられます。"
+            ],
+            [
+              "注文前にプレビュー",
+              "注文を確定する前に生成デザインを確認できます。"
+            ],
+            [
+              "配送",
+              "中国から日本へ送料無料でお届けします。"
+            ]
+          ],
+          "sizeRows": [],
+          "measurementRows": [
+            [
+              "長さ",
+              "23 cm / 9.1 in"
+            ],
+            [
+              "幅",
+              "16 cm / 6.3 in"
+            ],
+            [
+              "ベルト長さ",
+              "最大106 cm / 41.7 in"
+            ],
+            [
+              "重量",
+              "約188 g"
+            ]
+          ]
+        }
+      }
+    }
+  ]
+}
