@@ -18,6 +18,9 @@ export type VibeyaProductContentCopy = {
   variantSummary: string
   colorOptionLabel: string
   sizeOptionLabel: string
+  printPlacementLabel: string
+  printPlacementValue: string
+  printPlacementHelper: string
   productDetails: string
   productionDetails: string
   salesNotice: string
@@ -30,10 +33,36 @@ export type VibeyaProductContentCopy = {
 
 const MAX_TEXT = 5000
 const MARKET_CONTENT_FALLBACKS: Partial<Record<VibeyaProductContentLocale, Record<string, Partial<VibeyaProductContentCopy>>>> = {
+  "en-US": {
+    "vibeya-custom-full-wrap-fanny-pack": {
+      printPlacementLabel: "Print placement",
+      printPlacementValue: "Full Wrap",
+      printPlacementHelper: "Create one continuous design across the main printable fabric panel and both printable side wings. Keep key details clear of the pocket, zipper, belt, and seams.",
+    },
+  },
   "en-CA": {
+    "vibeya-custom-full-wrap-fanny-pack": {
+      printPlacementLabel: "Print placement",
+      printPlacementValue: "Full Wrap",
+      printPlacementHelper: "Create one continuous design across the main printable fabric panel and both printable side wings. Keep key details clear of the pocket, zipper, belt, and seams.",
+    },
     "vibeya-custom-womens-yoga-set": {
       seoTitle: "Custom Women's Yoga Set | VIBEYA Canada",
       seoDescription: "Personalize a coordinated women's yoga set with your own artwork or design prompt. Preview your matching print across the crop top and shorts before ordering.",
+    },
+  },
+  "ja-JP": {
+    "vibeya-custom-full-wrap-fanny-pack": {
+      printPlacementLabel: "プリント位置",
+      printPlacementValue: "全面プリント",
+      printPlacementHelper: "メインの印刷可能な生地パネルと左右の印刷可能なウィングに、つながる一つのデザインを配置してください。ポケット、ファスナー、ベルト、縫い目の上に重要な要素を置かないでください。",
+    },
+  },
+  "es-MX": {
+    "vibeya-custom-full-wrap-fanny-pack": {
+      printPlacementLabel: "Área de impresión",
+      printPlacementValue: "Impresión envolvente",
+      printPlacementHelper: "Crea un diseño continuo para el panel principal de tela y las alas laterales imprimibles. Mantén los detalles importantes alejados del bolsillo, el cierre, el cinturón y las costuras.",
     },
   },
 }
@@ -75,6 +104,9 @@ export function normalizeVibeyaProductContentCopy(value: unknown): VibeyaProduct
     variantSummary: cleanText(input.variantSummary, 300),
     colorOptionLabel: cleanText(input.colorOptionLabel, 100),
     sizeOptionLabel: cleanText(input.sizeOptionLabel, 100),
+    printPlacementLabel: cleanText(input.printPlacementLabel, 100),
+    printPlacementValue: cleanText(input.printPlacementValue, 150),
+    printPlacementHelper: cleanText(input.printPlacementHelper, 1500),
     productDetails: cleanText(input.productDetails),
     productionDetails: cleanText(input.productionDetails),
     salesNotice: cleanText(input.salesNotice),
@@ -105,10 +137,10 @@ export function getVibeyaProductContent(handle: string, storedValue: unknown) {
     const fallback = locale === "en-CA" ? defaults["en-US"] : undefined
     const base = defaults[locale] ?? fallback
     const override = stored[locale]
-    if (!base && !override) return []
     const marketFallback = MARKET_CONTENT_FALLBACKS[locale]?.[handle]
+    if (!base && !override && !marketFallback) return []
     const merged = { ...normalizeVibeyaProductContentCopy({}), ...(fallback ?? {}), ...(base ?? {}), ...(override ?? {}) }
-    const text = (key: "name" | "detailTitle" | "short" | "eyebrow" | "intro" | "seoTitle" | "seoDescription" | "sizeGuide" | "sizeNote" | "variantSummary" | "colorOptionLabel" | "sizeOptionLabel" | "productDetails" | "productionDetails" | "salesNotice" | "galleryNote") => override?.[key] || marketFallback?.[key] || base?.[key] || fallback?.[key] || ""
+    const text = (key: "name" | "detailTitle" | "short" | "eyebrow" | "intro" | "seoTitle" | "seoDescription" | "sizeGuide" | "sizeNote" | "variantSummary" | "colorOptionLabel" | "sizeOptionLabel" | "printPlacementLabel" | "printPlacementValue" | "printPlacementHelper" | "productDetails" | "productionDetails" | "salesNotice" | "galleryNote") => override?.[key] || marketFallback?.[key] || base?.[key] || fallback?.[key] || ""
     const list = <T,>(key: "highlights" | "services" | "sizeRows" | "measurementRows") => {
       const overrideValue = override?.[key]
       if (overrideValue?.length) return overrideValue
@@ -130,6 +162,9 @@ export function getVibeyaProductContent(handle: string, storedValue: unknown) {
       variantSummary: text("variantSummary"),
       colorOptionLabel: text("colorOptionLabel"),
       sizeOptionLabel: text("sizeOptionLabel"),
+      printPlacementLabel: text("printPlacementLabel"),
+      printPlacementValue: text("printPlacementValue"),
+      printPlacementHelper: text("printPlacementHelper"),
       productDetails: text("productDetails"),
       productionDetails: text("productionDetails"),
       salesNotice: text("salesNotice"),

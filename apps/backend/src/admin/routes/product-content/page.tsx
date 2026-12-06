@@ -16,6 +16,9 @@ type ProductCopy = {
   variantSummary: string
   colorOptionLabel: string
   sizeOptionLabel: string
+  printPlacementLabel: string
+  printPlacementValue: string
+  printPlacementHelper: string
   productDetails: string
   productionDetails: string
   salesNotice: string
@@ -35,7 +38,7 @@ const locales: { value: Locale; label: string }[] = [
 ]
 const emptyCopy: ProductCopy = {
   name: "", detailTitle: "", short: "", eyebrow: "", intro: "", seoTitle: "", seoDescription: "",
-  sizeGuide: "", sizeNote: "", variantSummary: "", colorOptionLabel: "", sizeOptionLabel: "",
+  sizeGuide: "", sizeNote: "", variantSummary: "", colorOptionLabel: "", sizeOptionLabel: "", printPlacementLabel: "", printPlacementValue: "", printPlacementHelper: "",
   productDetails: "", productionDetails: "", salesNotice: "", galleryNote: "",
   highlights: [], services: [], sizeRows: [], measurementRows: [],
 }
@@ -182,7 +185,7 @@ const ProductContentPage = () => {
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Heading level="h1">商品展示内容</Heading>
-          <Text className="mt-1 text-ui-fg-subtle">编辑商品详情文案、卖点和搜索摘要。页面布局、价格、颜色尺码和图片仍沿用当前商品设置。</Text>
+          <Text className="mt-1 text-ui-fg-subtle">编辑商品详情、规格摘要、印刷区域文案和搜索摘要。页面布局、价格、颜色尺码和图片仍沿用当前商品设置。</Text>
         </div>
         <div className="flex flex-wrap gap-2">
           <button type="button" onClick={() => void initializeDefaults()} disabled={loading || saving || initializing || isDirty} title={isDirty ? "请先保存或放弃当前修改" : undefined} className="rounded-md border border-ui-border-base px-3 py-2 text-sm font-medium text-ui-fg-base disabled:opacity-50">{initializing ? "导入中…" : "导入当前网站文案"}</button>
@@ -260,6 +263,9 @@ const ProductContentPage = () => {
           <label className={labelClass}>颜色选项名称<input className={inputClass} value={draft.colorOptionLabel} onChange={(event) => update("colorOptionLabel", event.target.value)} /></label>
           <label className={labelClass}>尺码/规格选项名称<input className={inputClass} value={draft.sizeOptionLabel} onChange={(event) => update("sizeOptionLabel", event.target.value)} /></label>
           <label className={labelClass}>颜色和尺码摘要<input className={inputClass} value={draft.variantSummary} onChange={(event) => update("variantSummary", event.target.value)} /></label>
+          <label className={labelClass}>印刷区域标签<input className={inputClass} value={draft.printPlacementLabel} onChange={(event) => update("printPlacementLabel", event.target.value)} /></label>
+          <label className={labelClass}>印刷区域选项文案<input className={inputClass} value={draft.printPlacementValue} onChange={(event) => update("printPlacementValue", event.target.value)} /></label>
+          <label className={labelClass}>印刷区域说明<textarea className={inputClass} rows={3} value={draft.printPlacementHelper} onChange={(event) => update("printPlacementHelper", event.target.value)} /></label>
         </section>
 
         <label className={labelClass}>商品介绍<textarea className={inputClass} rows={4} value={draft.intro} onChange={(event) => update("intro", event.target.value)} /></label>
