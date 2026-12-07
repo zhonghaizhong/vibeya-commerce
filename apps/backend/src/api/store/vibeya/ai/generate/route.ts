@@ -420,12 +420,19 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   }
   const colorKey = typeof body?.color === "string" ? body.color : ""
   const genericColors = [...new Set(designerConfig.references.map((reference) => reference.color).filter(Boolean))]
+  const hasSingleFullSurfaceReference = designerConfig.mode === "full-surface"
+    && designerConfig.references.filter((reference) => reference.side === "surface").length === 1
+  const configuredColors = hasSingleFullSurfaceReference
+    ? [colorKey]
+    : genericColors.length
+      ? genericColors
+      : [colorKey || "Black"]
   const productConfig = products[productId] ?? (isConfiguredProduct ? {
     name: configuredProduct?.title || "Custom product",
-    colorAliases: Object.fromEntries((genericColors.length ? genericColors : [colorKey || "Black"]).map((color) => [color, color])),
+    colorAliases: Object.fromEntries(configuredColors.map((color) => [color, color])),
   } : undefined)
   if (!productConfig || !productConfig.colorAliases[colorKey]) {
-    return res.status(400).json({ error: "请选择有效的 VIBEYA 商品和颜色。" })
+    return res.status(400).json({ error: "Please choose a color with a matching product reference and try again." })
   }
 
   const references = rawReferences

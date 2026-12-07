@@ -37,7 +37,7 @@
         {
           "title": "Color",
           "values": [
-            "White"
+            "Black"
           ]
         },
         {
@@ -49,11 +49,11 @@
       ],
       "variants": [
         {
-          "title": "White / One Size",
-          "sku": "VIBEYA-XB0610007-WHITE-OS",
+          "title": "Black / One Size",
+          "sku": "VIBEYA-XB0610007-BLACK-OS",
           "manage_inventory": false,
           "options": {
-            "Color": "White",
+            "Color": "Black",
             "Size": "One Size"
           },
           "prices": [
@@ -159,7 +159,7 @@
         ],
         "references": [
           {
-            "color": "White",
+            "color": "Black",
             "size": "One Size",
             "side": "surface",
             "baseImageUrl": "https://vibeyastudio.com/vibeya/assets/products/square-double-layer-waist-bag-133064/references/blank-front-base.webp",
@@ -186,7 +186,7 @@
           "seoDescription": "Design a custom fanny pack with your art or prompt. Preview full-wrap printing across the front and fabric wings. One size, free shipping from China.",
           "sizeGuide": "cm / in",
           "sizeNote": "One Size. Measurements are approximate; allow 1–2 cm variation.",
-          "variantSummary": "White · One Size · Full Wrap",
+          "variantSummary": "Black · One Size · Full Wrap",
           "colorOptionLabel": "Color",
           "sizeOptionLabel": "Size",
           "productDetails": "Square double-layer waist bag made from 600D polyester Oxford fabric. Approx. 23 × 16 cm (9.1 × 6.3 in), with an adjustable belt up to 106 cm (41.7 in). Approx. weight: 188 g. Full-wrap artwork is printed across the main front fabric panel and the printable side fabric wings. The black belt, zipper, binding, and hardware remain unprinted.",
@@ -244,7 +244,7 @@
           "seoDescription": "Design a custom square waist bag with your own art or prompt. Preview full-wrap printing on the front and fabric wings. One size, free shipping from China.",
           "sizeGuide": "cm / in",
           "sizeNote": "One Size. Measurements are approximate; allow 1–2 cm variation.",
-          "variantSummary": "White · One Size · Full Wrap",
+          "variantSummary": "Black · One Size · Full Wrap",
           "colorOptionLabel": "Color",
           "sizeOptionLabel": "Size",
           "productDetails": "Square double-layer waist bag made from 600D polyester Oxford fabric. Approx. 23 × 16 cm (9.1 × 6.3 in), with an adjustable belt up to 106 cm (41.7 in). Approx. weight: 188 g. Full-wrap artwork is printed across the main front fabric panel and the printable side fabric wings. The black belt, zipper, binding, and hardware remain unprinted.",
@@ -302,7 +302,7 @@
           "seoDescription": "Diseña una riñonera cuadrada personalizada con tu imagen o una idea escrita. Revisa la impresión envolvente. Talla única y envío gratis desde China.",
           "sizeGuide": "cm / in",
           "sizeNote": "Talla única. Las medidas son aproximadas; puede haber una variación de 1–2 cm.",
-          "variantSummary": "Blanco · Talla única · Impresión envolvente",
+          "variantSummary": "Negro · Talla única · Impresión envolvente",
           "colorOptionLabel": "Color",
           "sizeOptionLabel": "Talla",
           "productDetails": "Riñonera cuadrada de doble compartimento, confeccionada en poliéster Oxford 600D. Medidas aproximadas: 23 × 16 cm (9.1 × 6.3 in). Cinturón ajustable de hasta 106 cm (41.7 in). Peso aproximado: 188 g. La impresión envolvente cubre el panel frontal principal y las alas laterales de tela imprimibles. El cinturón, el cierre, el ribete y los herrajes negros quedan sin imprimir.",
@@ -360,7 +360,7 @@
           "seoDescription": "画像や文章でデザインできるスクエア型ウエストバッグ。前面と左右の布部分への全面プリントを注文前にプレビュー。ワンサイズ、送料無料。",
           "sizeGuide": "cm / in",
           "sizeNote": "ワンサイズ。寸法には1～2 cm程度の誤差が生じる場合があります。",
-          "variantSummary": "ホワイト · ワンサイズ · 全面プリント",
+          "variantSummary": "ブラック · ワンサイズ · 全面プリント",
           "colorOptionLabel": "カラー",
           "sizeOptionLabel": "サイズ",
           "productDetails": "600Dポリエステルオックスフォード生地を使用した、2層式のスクエア型ウエストバッグ。サイズは約23 × 16 cm（9.1 × 6.3 in）。ベルトは最大約106 cm（41.7 in）まで調整可能。重量は約188 g。前面の布パネルと左右の印刷可能な布部分に全面熱転写プリントができます。黒いベルト、ファスナー、縁取り、金具には印刷しません。",
