@@ -140,10 +140,10 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const designerConfig = normalizeVibeyaProductDesigner(matchingProducts[0]?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile && !DESIGN_GENERATION_PRODUCT_IDS.has(productId)
   const isOpenWallet = isConfiguredProduct && matchingProducts[0]?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontProduct = isConfiguredProduct && [
-    "vibeya-custom-clear-pvc-backpack",
-    "vibeya-custom-clear-pvc-organizer-pouch-set",
-  ].includes(matchingProducts[0]?.handle ?? "")
+  const isSingleFrontProduct = isConfiguredProduct && (
+    (designerConfig.mode !== "full-surface" && designerConfig.placements.length === 1 && designerConfig.placements[0] === "front")
+    || ["vibeya-custom-clear-pvc-backpack", "vibeya-custom-clear-pvc-organizer-pouch-set"].includes(matchingProducts[0]?.handle ?? "")
+  )
   if (isSingleFrontProduct) productPrintAreaReference = ""
   if (!DESIGN_GENERATION_PRODUCT_IDS.has(productId) && !isConfiguredProduct) {
     return res.status(400).json({ error: "AI design generation is not available for this product yet. Please choose another product." })
