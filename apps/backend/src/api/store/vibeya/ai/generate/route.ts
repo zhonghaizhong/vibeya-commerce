@@ -312,10 +312,10 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const designerConfig = normalizeVibeyaProductDesigner(configuredProduct?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile
   const isOpenWallet = isConfiguredProduct && configuredProduct?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontProduct = isConfiguredProduct && [
-    "vibeya-custom-clear-pvc-backpack",
-    "vibeya-custom-clear-pvc-organizer-pouch-set",
-  ].includes(configuredProduct?.handle ?? "")
+  const isSingleFrontProduct = isConfiguredProduct && (
+    (designerConfig.mode !== "full-surface" && designerConfig.placements.length === 1 && designerConfig.placements[0] === "front")
+    || ["vibeya-custom-clear-pvc-backpack", "vibeya-custom-clear-pvc-organizer-pouch-set"].includes(configuredProduct?.handle ?? "")
+  )
   const isBlanket = productId === "sds-97226"
   const isBathMat = productId === "sds-138708"
   const isBeanie = productId === "sds-172647"
