@@ -169,6 +169,33 @@ export function normalizeVibeyaInspirationTaxonomy(value: unknown): VibeyaInspir
   return result
 }
 
+/**
+ * Older admin bundles submit facet options without the filter-group definitions.
+ * Keep those saves compatible by using the currently configured groups and
+ * mapping any legacy group value to a known group before normal validation.
+ */
+export function addMissingVibeyaInspirationTaxonomyGroups(value: unknown, fallback: VibeyaInspirationTaxonomy): unknown {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return value
+  const source = value as Record<string, unknown>
+  if (Object.prototype.hasOwnProperty.call(source, "groups")) return value
+
+  const candidate: Record<string, unknown> = { ...source, groups: fallback.groups }
+  for (const facet of ["product", "pattern", "style"] as const) {
+    if (!Array.isArray(source[facet])) continue
+    const groups = fallback.groups[facet]
+    candidate[facet] = source[facet].map((entry) => {
+      if (!entry || typeof entry !== "object" || Array.isArray(entry)) return entry
+      const option = entry as Record<string, unknown>
+      const requestedGroup = typeof option.group === "string" ? option.group.trim().toLowerCase() : ""
+      if (groups.some((group) => group.value === requestedGroup)) return option
+      const optionValue = typeof option.value === "string" ? option.value.trim().toLowerCase() : ""
+      const defaultOption = DEFAULT_VIBEYA_INSPIRATION_TAXONOMY[facet].find((item) => item.value === optionValue)
+      return { ...option, group: defaultOption?.group ?? groups[0]?.value ?? "" }
+    })
+  }
+  return candidate
+}
+
 export function isValidVibeyaInspirationTaxonomy(value: unknown): boolean {
   if (!value || typeof value !== "object") return false
   const taxonomy = value as Partial<Record<VibeyaInspirationFacet, unknown>> & { groups?: unknown }

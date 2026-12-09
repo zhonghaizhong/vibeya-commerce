@@ -2,7 +2,7 @@ import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { updateStoresWorkflow } from "@medusajs/medusa/core-flows"
 import { DEFAULT_VIBEYA_INSPIRATIONS, includeReleasedDefaultInspirations, normalizeVibeyaInspirations, VIBEYA_INSPIRATIONS_METADATA_KEY } from "../../../../lib/vibeya-inspirations"
-import { DEFAULT_VIBEYA_INSPIRATION_TAXONOMY, isValidVibeyaInspirationTaxonomy, normalizeVibeyaInspirationTaxonomy, VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY } from "../../../../lib/vibeya-inspiration-taxonomy"
+import { addMissingVibeyaInspirationTaxonomyGroups, DEFAULT_VIBEYA_INSPIRATION_TAXONOMY, isValidVibeyaInspirationTaxonomy, normalizeVibeyaInspirationTaxonomy, VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY } from "../../../../lib/vibeya-inspiration-taxonomy"
 
 async function getStore(req: MedusaRequest) {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
@@ -32,11 +32,13 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   }
   const store = await getStore(req)
   if (!store) return res.status(404).json({ error: "没有找到店铺配置。" })
-  const taxonomySource = body.taxonomy ?? store.metadata?.[VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY] ?? DEFAULT_VIBEYA_INSPIRATION_TAXONOMY
-  if (!isValidVibeyaInspirationTaxonomy(taxonomySource)) {
+  const currentTaxonomy = normalizeVibeyaInspirationTaxonomy(store.metadata?.[VIBEYA_INSPIRATION_TAXONOMY_METADATA_KEY] ?? DEFAULT_VIBEYA_INSPIRATION_TAXONOMY)
+  const taxonomySource = body.taxonomy ?? currentTaxonomy
+  const compatibleTaxonomySource = addMissingVibeyaInspirationTaxonomyGroups(taxonomySource, currentTaxonomy)
+  if (!isValidVibeyaInspirationTaxonomy(compatibleTaxonomySource)) {
     return res.status(400).json({ error: "灵感分类格式无效，请检查每个大类和细分类的编号、英文名称以及所属关系是否完整且不重复。" })
   }
-  const taxonomy = normalizeVibeyaInspirationTaxonomy(taxonomySource)
+  const taxonomy = normalizeVibeyaInspirationTaxonomy(compatibleTaxonomySource)
   const missingCategory = inspirations.find((entry) => (["product", "pattern", "style"] as const).some((facet) => entry[facet] && !taxonomy[facet].some((option) => option.value === entry[facet])))
   if (missingCategory) {
     return res.status(400).json({ error: `“${missingCategory.title || "新灵感"}”引用了分类清单中不存在的商品、图案或风格。请先恢复该分类，或调整这条灵感的分类。` })
