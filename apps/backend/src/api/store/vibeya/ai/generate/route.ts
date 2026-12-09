@@ -315,6 +315,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const isSingleFrontProduct = isConfiguredProduct && [
     "vibeya-custom-clear-pvc-backpack",
     "vibeya-custom-clear-pvc-organizer-pouch-set",
+    "vibeya-custom-neoprene-phone-pouch",
   ].includes(configuredProduct?.handle ?? "")
   const isBlanket = productId === "sds-97226"
   const isBathMat = productId === "sds-138708"
@@ -566,6 +567,14 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           artworkHandlingInstruction,
           `CUSTOMER DESIGN BRIEF: ${prompt}`,
           "The print must look integrated into matte PU leather and follow natural grain, folds, and lighting; never look like a sticker or glossy layer. Do not create a second wallet, duplicate product views, add a closed-wallet view, or add labels, text, watermarks, or presentation graphics unless the customer explicitly asks for printed artwork containing text. Output one image.",
+        ].join("\n")
+      : isSingleFrontProduct && configuredProduct?.handle === "vibeya-custom-neoprene-phone-pouch"
+      ? [
+          `Create one realistic white-background studio product preview of exactly one black neoprene phone pouch with its detachable strap and metal clips. Image 1 is the clean unprinted front product reference. Image 2 is a duplicate copy of the same clean reference because no separate print mask is configured; do not interpret it as a mask or as a back view.`,
+          "Preserve the compact vertical rounded rectangle shape, matte neoprene texture, top zipper, black piping, side loop, detachable strap, metal clips, seams, proportions, and lighting. Apply the customer's artwork only to the visible front neoprene panel. Keep the back, zipper, piping, strap, seams, clips, and hardware black and unprinted.",
+          artworkHandlingInstruction,
+          `CUSTOMER DESIGN BRIEF: ${prompt}`,
+          "Keep exactly one complete pouch centered against pure white, with the strap visible. Do not add a separate back view, extra product, label, caption, watermark, white patch, or unrequested text. Output one image only.",
         ].join("\n")
       : isSingleFrontProduct && configuredProduct?.handle === "vibeya-custom-clear-pvc-backpack"
       ? [
@@ -821,7 +830,9 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
     size: typeof body?.size === "string" ? body.size : "",
     placement: String(printPlacement),
   }
-  const generationPromptTemplate = designerConfig.generationPromptTemplate.replace(/\{\{\s*(product_name|color|size|placement)\s*\}\}/g, (_match, key: string) => templateValues[key] ?? "")
+  const generationPromptTemplate = configuredProduct?.handle === "vibeya-custom-neoprene-phone-pouch"
+    ? ""
+    : designerConfig.generationPromptTemplate.replace(/\{\{\s*(product_name|color|size|placement)\s*\}\}/g, (_match, key: string) => templateValues[key] ?? "")
   const promptForGeneration = generationPromptTemplate
     ? `${safePrompt}\n\nPRODUCT-SPECIFIC FIXED GENERATION TEMPLATE (follow consistently while preserving the product and print-area constraints above):\n${generationPromptTemplate}`
     : safePrompt
