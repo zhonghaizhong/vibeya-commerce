@@ -26,6 +26,6 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     inspirations: canonicalInspirations.filter((entry) => entry.published && matchesCountry(entry)),
     excluded_ids: canonicalInspirations.filter((entry) => !entry.published || !matchesCountry(entry)).map((entry) => entry.id),
     taxonomy,
-    filter_groups: VIBEYA_INSPIRATION_FILTER_GROUPS,
+    filter_groups: taxonomy.groups ?? VIBEYA_INSPIRATION_FILTER_GROUPS,
   })
 }

@@ -2,12 +2,12 @@ import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { Badge, Container, Heading, Text } from "@medusajs/ui"
 import { useCallback, useEffect, useState } from "react"
 import { InspirationArticleEditor, InspirationImagePreview, InspirationSeoPreview } from "../../../components/inspiration-article-editor"
-import { VIBEYA_INSPIRATION_FILTER_GROUPS } from "../../../../lib/vibeya-inspiration-taxonomy"
+import type { VibeyaInspirationFacetOption, VibeyaInspirationFilterGroup, VibeyaInspirationTaxonomy } from "../../../../lib/vibeya-inspiration-taxonomy"
 
 type LocalizedInspiration = { title: string; summary: string; articleBody: string; tags: string[]; image: string; cardImage: string }
 type Facet = "product" | "pattern" | "style"
-type TaxonomyOption = { value: string; labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>>; group: string }
-type Taxonomy = Record<Facet, TaxonomyOption[]>
+type TaxonomyOption = VibeyaInspirationFacetOption
+type Taxonomy = VibeyaInspirationTaxonomy
 
 type Inspiration = {
   id: string
@@ -43,8 +43,8 @@ const emptyEntry = (items: Inspiration[]): Inspiration => {
 const StoreContentPage = () => {
   const [items, setItems] = useState<Inspiration[]>([])
   const [savedItems, setSavedItems] = useState<Inspiration[]>([])
-  const [taxonomy, setTaxonomy] = useState<Taxonomy>({ product: [], pattern: [], style: [] })
-  const [savedTaxonomy, setSavedTaxonomy] = useState<Taxonomy>({ product: [], pattern: [], style: [] })
+  const [taxonomy, setTaxonomy] = useState<Taxonomy>({ product: [], pattern: [], style: [], groups: { product: [], pattern: [], style: [] } })
+  const [savedTaxonomy, setSavedTaxonomy] = useState<Taxonomy>({ product: [], pattern: [], style: [], groups: { product: [], pattern: [], style: [] } })
   const [loading, setLoading] = useState(true)
   const [hasLoaded, setHasLoaded] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -65,7 +65,7 @@ const StoreContentPage = () => {
       const data = await response.json() as { inspirations?: Inspiration[]; taxonomy?: Taxonomy; error?: string }
       if (!response.ok) throw new Error(data.error || "读取灵感内容失败。")
       const inspirations = data.inspirations ?? []
-      const managedTaxonomy = data.taxonomy ?? { product: [], pattern: [], style: [] }
+      const managedTaxonomy = data.taxonomy ?? { product: [], pattern: [], style: [], groups: { product: [], pattern: [], style: [] } }
       setItems(inspirations)
       setSavedItems(inspirations)
       setTaxonomy(managedTaxonomy)
@@ -91,12 +91,43 @@ const StoreContentPage = () => {
     if (saving) return
     setTaxonomy((current) => ({ ...current, [facet]: current[facet].map((option, optionIndex) => optionIndex === index ? { ...option, ...patch, labels: { ...option.labels, ...patch.labels } } : option) }))
   }
+  const updateTaxonomyGroup = (facet: Facet, index: number, patch: Partial<VibeyaInspirationFilterGroup>) => {
+    if (saving) return
+    setTaxonomy((current) => {
+      const previous = current.groups[facet][index]
+      const nextGroup = previous ? { ...previous, ...patch, labels: { ...previous.labels, ...patch.labels } } : undefined
+      return {
+        ...current,
+        [facet]: nextGroup && patch.value !== undefined && patch.value !== previous?.value
+          ? current[facet].map((option) => option.group === previous?.value ? { ...option, group: patch.value as string } : option)
+          : current[facet],
+        groups: { ...current.groups, [facet]: current.groups[facet].map((group, groupIndex) => groupIndex === index ? nextGroup ?? group : group) },
+      }
+    })
+  }
+  const addTaxonomyGroup = (facet: Facet) => {
+    if (saving) return
+    const groups = taxonomy.groups[facet]
+    if (groups.length >= 20) { setError("每种分类最多维护 20 个前台大类。"); return }
+    let suffix = groups.length + 1
+    let value = `new-${facet}-${suffix}`
+    while (groups.some((group) => group.value === value)) value = `new-${facet}-${++suffix}`
+    setTaxonomy((current) => ({ ...current, groups: { ...current.groups, [facet]: [...current.groups[facet], { value, labels: { "en-US": "", "en-CA": "" } }] } }))
+  }
+  const deleteTaxonomyGroup = (facet: Facet, index: number) => {
+    if (saving) return
+    const group = taxonomy.groups[facet][index]
+    if (!group) return
+    if (taxonomy.groups[facet].length <= 1) { setError("每种分类至少保留一个前台大类。"); return }
+    if (taxonomy[facet].some((option) => option.group === group.value)) { setError(`请先将使用“${group.labels["en-US"] || group.value}”的细分类移到其他大类，再删除它。`); return }
+    setTaxonomy((current) => ({ ...current, groups: { ...current.groups, [facet]: current.groups[facet].filter((_, groupIndex) => groupIndex !== index) } }))
+  }
   const addTaxonomyOption = (facet: Facet) => {
     if (saving) return
     let suffix = taxonomy[facet].length + 1
     let value = `new-${facet}-${suffix}`
     while (taxonomy[facet].some((option) => option.value === value)) value = `new-${facet}-${++suffix}`
-    setTaxonomy((current) => ({ ...current, [facet]: [...current[facet], { value, labels: { "en-US": "" }, group: "" }] }))
+    setTaxonomy((current) => ({ ...current, [facet]: [...current[facet], { value, labels: { "en-US": "" }, group: current.groups[facet][0]?.value ?? "" }] }))
   }
   const updateTranslation = (index: number, locale: "ja-JP" | "es-MX", patch: Partial<LocalizedInspiration>) => {
     const item = items[index]
@@ -248,20 +279,32 @@ const StoreContentPage = () => {
 
       {!loading && hasLoaded && <Container className="flex flex-col gap-5 p-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div><Heading level="h2">灵感分类选项</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">具体商品、图案、风格选项和所属大类都在后台维护。前台筛选只显示下方固定大类；新增细分类时，将它归入一个已有大类即可，不会增加前台筛选项。</Text></div>
+          <div><Heading level="h2">灵感分类选项</Heading><Text size="small" className="mt-1 text-ui-fg-subtle">在后台维护商品、图案、风格的大类和细分类。前台筛选会读取这里保存的大类；修改分类不需要编辑前台页面。</Text></div>
         </div>
         <div className="grid gap-5 xl:grid-cols-3">
           {([
             ["product", "商品分类"], ["pattern", "图案分类"], ["style", "设计风格"],
           ] as Array<[Facet, string]>).map(([facet, title]) => <section key={facet} className="min-w-0 rounded-lg border border-ui-border-base p-4">
             <details>
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><span className="font-semibold text-ui-fg-base">{title} <span className="font-normal text-ui-fg-subtle">· {taxonomy[facet].length} 个选项</span></span><span aria-hidden="true" className="text-ui-fg-subtle">⌄</span></summary>
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-2"><span className="font-semibold text-ui-fg-base">{title} <span className="font-normal text-ui-fg-subtle">· {taxonomy[facet].length} 个细分类 / {taxonomy.groups[facet].length} 个大类</span></span><span aria-hidden="true" className="text-ui-fg-subtle">⌄</span></summary>
               <div className="mt-4 flex flex-col gap-3">
+                <section className="rounded-md border border-ui-border-base p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2"><Text className="font-medium text-ui-fg-base">前台筛选大类</Text><button type="button" disabled={saving || taxonomy.groups[facet].length >= 20} onClick={() => addTaxonomyGroup(facet)} className="rounded-md border border-ui-border-base px-2.5 py-1.5 text-xs font-medium text-ui-fg-base disabled:opacity-50">+ 添加大类</button></div>
+                  <div className="mt-3 flex flex-col gap-3">
+                    {taxonomy.groups[facet].map((group, groupIndex) => <div key={`${facet}-group-${groupIndex}`} className="rounded-md bg-ui-bg-subtle p-3">
+                      <label className={labelClass}>内部值（英文小写和连字符）<input className={inputClass} value={group.value} onChange={(event) => updateTaxonomyGroup(facet, groupIndex, { value: event.target.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-") })} /></label>
+                      <label className={`${labelClass} mt-2 block`}>英语显示名称<input className={inputClass} value={group.labels["en-US"] ?? ""} onChange={(event) => updateTaxonomyGroup(facet, groupIndex, { labels: { "en-US": event.target.value, "en-CA": event.target.value } })} /></label>
+                      <label className={`${labelClass} mt-2 block`}>日语显示名称<input className={inputClass} value={group.labels["ja-JP"] ?? ""} onChange={(event) => updateTaxonomyGroup(facet, groupIndex, { labels: { "ja-JP": event.target.value } })} /></label>
+                      <label className={`${labelClass} mt-2 block`}>墨西哥西班牙语显示名称<input className={inputClass} value={group.labels["es-MX"] ?? ""} onChange={(event) => updateTaxonomyGroup(facet, groupIndex, { labels: { "es-MX": event.target.value } })} /></label>
+                      <button type="button" disabled={saving} onClick={() => deleteTaxonomyGroup(facet, groupIndex)} className="mt-2 rounded-md border border-ui-border-base px-2 py-1 text-xs text-ui-fg-error disabled:opacity-50">删除大类</button>
+                    </div>)}
+                  </div>
+                </section>
                 <div className="flex justify-end"><button type="button" disabled={saving} onClick={() => addTaxonomyOption(facet)} className="rounded-md border border-ui-border-base px-2.5 py-1.5 text-xs font-medium text-ui-fg-base disabled:opacity-50">+ 添加分类</button></div>
                 {taxonomy[facet].map((option, index) => <div key={`${facet}-${index}`} className="rounded-md bg-ui-bg-subtle p-3">
                   <label className={labelClass}>内部值（英文小写和连字符）<input className={inputClass} value={option.value} onChange={(event) => updateTaxonomyOption(facet, index, { value: event.target.value.trim().toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-+/g, "-") })} /></label>
                   <label className={`${labelClass} mt-2 block`}>英语显示名称<input className={inputClass} value={option.labels["en-US"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "en-US": event.target.value, "en-CA": event.target.value } })} /></label>
-                  <label className={`${labelClass} mt-2 block`}>前台筛选大类<select className={inputClass} value={option.group} onChange={(event) => updateTaxonomyOption(facet, index, { group: event.target.value })}><option value="">选择固定大类</option>{VIBEYA_INSPIRATION_FILTER_GROUPS[facet].map((group) => <option key={group.value} value={group.value}>{group.labels["en-US"]}</option>)}</select></label>
+                  <label className={`${labelClass} mt-2 block`}>所属前台大类<select className={inputClass} value={option.group} onChange={(event) => updateTaxonomyOption(facet, index, { group: event.target.value })}><option value="">选择大类</option>{taxonomy.groups[facet].map((group) => <option key={group.value} value={group.value}>{group.labels["en-US"] || group.value}</option>)}</select></label>
                   <label className={`${labelClass} mt-2 block`}>日语显示名称（可选）<input className={inputClass} value={option.labels["ja-JP"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "ja-JP": event.target.value } })} /></label>
                   <label className={`${labelClass} mt-2 block`}>墨西哥西班牙语显示名称（可选）<input className={inputClass} value={option.labels["es-MX"] ?? ""} onChange={(event) => updateTaxonomyOption(facet, index, { labels: { "es-MX": event.target.value } })} /></label>
                   <button type="button" disabled={saving} onClick={() => setTaxonomy((current) => ({ ...current, [facet]: current[facet].filter((_, optionIndex) => optionIndex !== index) }))} className="mt-2 rounded-md border border-ui-border-base px-2 py-1 text-xs text-ui-fg-error disabled:opacity-50">删除分类</button>
