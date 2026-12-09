@@ -143,6 +143,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const isSingleFrontProduct = isConfiguredProduct && [
     "vibeya-custom-clear-pvc-backpack",
     "vibeya-custom-clear-pvc-organizer-pouch-set",
+    "vibeya-custom-neoprene-phone-pouch",
   ].includes(matchingProducts[0]?.handle ?? "")
   if (isSingleFrontProduct) productPrintAreaReference = ""
   if (!DESIGN_GENERATION_PRODUCT_IDS.has(productId) && !isConfiguredProduct) {
