@@ -241,8 +241,8 @@ const StoreContentPage = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ inspirations: items, taxonomy }),
       })
-      const data = await response.json()
-      if (!response.ok) throw new Error(data.error || "保存灵感内容失败。")
+      const data = await response.json().catch(() => ({})) as { inspirations: Inspiration[]; taxonomy: Taxonomy; error?: string; message?: string }
+      if (!response.ok) throw new Error(data.error || data.message || `保存灵感内容失败（HTTP ${response.status}）。`)
       setItems(data.inspirations)
       setSavedItems(data.inspirations)
       setTaxonomy(data.taxonomy)

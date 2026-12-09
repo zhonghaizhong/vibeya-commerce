@@ -10,6 +10,11 @@ export default defineMiddlewares({
       bodyParser: { sizeLimit: "2mb" },
     },
     {
+      method: ["POST"],
+      matcher: "/admin/vibeya/inspirations",
+      bodyParser: { sizeLimit: "8mb" },
+    },
+    {
       method: ['POST'],
       matcher: '/store/search',
       middlewares: [
