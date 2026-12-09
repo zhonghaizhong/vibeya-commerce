@@ -7,16 +7,19 @@ export type VibeyaInspirationFacetOption = {
   labels: Partial<Record<"en-US" | "en-CA" | "es-MX" | "ja-JP", string>>
   group: string
 }
-export type VibeyaInspirationTaxonomy = Record<VibeyaInspirationFacet, VibeyaInspirationFacetOption[]>
+export type VibeyaInspirationTaxonomy = Record<VibeyaInspirationFacet, VibeyaInspirationFacetOption[]> & {
+  groups: Record<VibeyaInspirationFacet, VibeyaInspirationFilterGroup[]>
+}
 
-export const VIBEYA_INSPIRATION_FILTER_GROUPS: Record<VibeyaInspirationFacet, VibeyaInspirationFilterGroup[]> = {
+export const DEFAULT_VIBEYA_INSPIRATION_FILTER_GROUPS: Record<VibeyaInspirationFacet, VibeyaInspirationFilterGroup[]> = {
   product: [
-    { value: "apparel-activewear", labels: { "en-US": "Apparel & Activewear", "en-CA": "Apparel & Activewear", "es-MX": "Ropa y ropa deportiva", "ja-JP": "アパレル・アクティブウェア" } },
-    { value: "bags-backpacks", labels: { "en-US": "Bags & Backpacks", "en-CA": "Bags & Backpacks", "es-MX": "Bolsas y mochilas", "ja-JP": "バッグ・バックパック" } },
-    { value: "drinkware", labels: { "en-US": "Drinkware", "en-CA": "Drinkware", "es-MX": "Bebidas y termos", "ja-JP": "ドリンクウェア" } },
-    { value: "home-kitchen", labels: { "en-US": "Home & Kitchen", "en-CA": "Home & Kitchen", "es-MX": "Hogar y cocina", "ja-JP": "ホーム・キッチン" } },
-    { value: "accessories", labels: { "en-US": "Accessories", "en-CA": "Accessories", "es-MX": "Accesorios", "ja-JP": "アクセサリー" } },
-    { value: "other", labels: { "en-US": "Other Products", "en-CA": "Other Products", "es-MX": "Otros productos", "ja-JP": "その他の商品" } },
+    { value: "custom-clothing", labels: { "en-US": "Custom Clothing", "en-CA": "Custom Clothing", "es-MX": "Ropa personalizada", "ja-JP": "カスタムウェア" } },
+    { value: "custom-tumblers", labels: { "en-US": "Custom Tumblers", "en-CA": "Custom Tumblers", "es-MX": "Vasos personalizados", "ja-JP": "カスタムタンブラー" } },
+    { value: "custom-home-bath", labels: { "en-US": "Custom Home & Bath", "en-CA": "Custom Home & Bath", "es-MX": "Hogar y baño personalizados", "ja-JP": "カスタムホーム・バス" } },
+    { value: "custom-kitchen-dining", labels: { "en-US": "Custom Kitchen & Dining", "en-CA": "Custom Kitchen & Dining", "es-MX": "Cocina y comedor personalizados", "ja-JP": "カスタムキッチン・ダイニング" } },
+    { value: "custom-hats", labels: { "en-US": "Custom Hats", "en-CA": "Custom Hats", "es-MX": "Gorras y gorros personalizados", "ja-JP": "カスタム帽子" } },
+    { value: "custom-wall-decor", labels: { "en-US": "Custom Wall Decor", "en-CA": "Custom Wall Decor", "es-MX": "Decoración de pared personalizada", "ja-JP": "カスタムウォールデコ" } },
+    { value: "custom-bags", labels: { "en-US": "Custom Bags", "en-CA": "Custom Bags", "es-MX": "Bolsas personalizadas", "ja-JP": "カスタムバッグ" } },
   ],
   pattern: [
     { value: "animals-nature", labels: { "en-US": "Animals & Nature", "en-CA": "Animals & Nature", "es-MX": "Animales y naturaleza", "ja-JP": "動物・自然" } },
@@ -39,16 +42,18 @@ export const VIBEYA_INSPIRATION_FILTER_GROUPS: Record<VibeyaInspirationFacet, Vi
   ],
 }
 
+export const VIBEYA_INSPIRATION_FILTER_GROUPS = DEFAULT_VIBEYA_INSPIRATION_FILTER_GROUPS
+
 const DEFAULT_GROUP_BY_VALUE: Record<VibeyaInspirationFacet, Record<string, string>> = {
-  product: { "long-sleeve": "apparel-activewear", hoodie: "apparel-activewear", tumbler: "drinkware", "bath-mat": "home-kitchen", blanket: "home-kitchen", beanie: "accessories", "shower-curtain": "home-kitchen", tankini: "apparel-activewear", "basketball-uniform": "apparel-activewear", apron: "home-kitchen", "metal-sign": "home-kitchen", "baseball-cap": "accessories", "yoga-set": "apparel-activewear", "clear-pvc-backpack": "bags-backpacks", "custom-clear-pvc-backpack": "bags-backpacks", "drawstring-gym-bag": "bags-backpacks", "custom-gym-bags": "bags-backpacks", wallet: "accessories", "custom-wallet": "accessories" },
+  product: { "long-sleeve": "custom-clothing", hoodie: "custom-clothing", tumbler: "custom-tumblers", "bath-mat": "custom-home-bath", blanket: "custom-home-bath", beanie: "custom-hats", "shower-curtain": "custom-home-bath", tankini: "custom-clothing", "basketball-uniform": "custom-clothing", apron: "custom-kitchen-dining", "metal-sign": "custom-wall-decor", "baseball-cap": "custom-hats", "yoga-set": "custom-clothing", "clear-backpack": "custom-bags", "clear-pvc-backpack": "custom-bags", "custom-clear-pvc-backpack": "custom-bags", "drawstring-gym-bag": "custom-bags", "gym-bag": "custom-bags", "custom-gym-bags": "custom-bags", wallet: "custom-bags", "custom-wallet": "custom-bags", "cosmetic-pouch-set": "custom-bags", "phone-pouch": "custom-bags", tote: "custom-bags" },
   pattern: { skeleton: "typography-humor", "botanical-celestial": "botanical-celestial", "mushroom-night-garden": "botanical-celestial", animal: "animals-nature", penguin: "animals-nature", cat: "animals-nature", "rubber-duck": "animals-nature", "sleepy-sheep": "animals-nature", "sports-typography": "sports-games", "basketball-court": "sports-games", "tomato-chef": "food-drink", raccoon: "animals-nature", flag: "americana-flags", typography: "typography-humor" },
   style: { "street-graffiti": "streetwear-graphic", "nature-streetwear": "nature-inspired", "retro-whimsical": "retro-vintage", "playful-whimsy": "playful-whimsical", "cozy-humor": "cozy-home", streetwear: "streetwear-graphic", "cozy-cute": "cozy-home", funny: "playful-whimsical", "youth-sports": "sporty-active", "retro-bar": "retro-vintage", "retro-americana": "retro-vintage", "playful-activewear": "sporty-active" },
 }
 
 const localizedLabels: Record<VibeyaInspirationFacet, { "ja-JP": Record<string, string>; "es-MX": Record<string, string> }> = {
   product: {
-    "ja-JP": { "long-sleeve": "カスタム長袖Tシャツ", hoodie: "ヴィンテージウォッシュパーカー", tumbler: "20オンスタンブラー", "bath-mat": "カスタムバスマット", blanket: "カスタムフランネルブランケット", beanie: "カスタムニット帽", "shower-curtain": "カスタムシャワーカーテン", tankini: "カスタムタンキニ水着セット", "basketball-uniform": "子ども用バスケットボールユニフォーム", apron: "カスタムエプロン", "metal-sign": "カスタムメタルウォールサイン", "baseball-cap": "カスタムウォッシュドデニムキャップ", "yoga-set": "レディース ヨガウェア セット" },
-    "es-MX": { "long-sleeve": "Playera personalizada de manga larga", hoodie: "Sudadera vintage", tumbler: "Vaso térmico de 20 oz", "bath-mat": "Tapete de baño personalizado", blanket: "Manta de franela personalizada", beanie: "Gorro tejido personalizado", "shower-curtain": "Cortina de baño personalizada", tankini: "Conjunto tankini personalizado", "basketball-uniform": "Uniforme de básquetbol infantil", apron: "Delantal personalizado", "metal-sign": "Letrero metálico personalizado", "baseball-cap": "Gorra de mezclilla lavada personalizada", "yoga-set": "Conjunto de yoga para mujer" },
+    "ja-JP": { "long-sleeve": "カスタム長袖Tシャツ", hoodie: "ヴィンテージウォッシュパーカー", tumbler: "20オンスタンブラー", "bath-mat": "カスタムバスマット", blanket: "カスタムフランネルブランケット", beanie: "カスタムニット帽", "shower-curtain": "カスタムシャワーカーテン", tankini: "カスタムタンキニ水着セット", "basketball-uniform": "子ども用バスケットボールユニフォーム", apron: "カスタムエプロン", "metal-sign": "カスタムメタルウォールサイン", "baseball-cap": "カスタムウォッシュドデニムキャップ", "yoga-set": "レディース ヨガウェア セット", wallet: "カスタムウォレット", "gym-bag": "カスタムジムバッグ", "clear-backpack": "カスタムクリアPVCバックパック", "cosmetic-pouch-set": "カスタムクリアコスメポーチセット", "phone-pouch": "カスタムネオプレンスマホポーチ" },
+    "es-MX": { "long-sleeve": "Playera personalizada de manga larga", hoodie: "Sudadera vintage", tumbler: "Vaso térmico de 20 oz", "bath-mat": "Tapete de baño personalizado", blanket: "Manta de franela personalizada", beanie: "Gorro tejido personalizado", "shower-curtain": "Cortina de baño personalizada", tankini: "Conjunto tankini personalizado", "basketball-uniform": "Uniforme de básquetbol infantil", apron: "Delantal personalizado", "metal-sign": "Letrero metálico personalizado", "baseball-cap": "Gorra de mezclilla lavada personalizada", "yoga-set": "Conjunto de yoga para mujer", wallet: "Cartera personalizada", "gym-bag": "Bolsas de gimnasio personalizadas", "clear-backpack": "Mochila de PVC transparente personalizada", "cosmetic-pouch-set": "Set de neceseres cosméticos transparentes personalizados", "phone-pouch": "Funda personalizada de neopreno para celular" },
   },
   pattern: {
     "ja-JP": { skeleton: "ユーモアのあるスケルトン", "botanical-celestial": "植物と天体", animal: "動物柄", penguin: "無表情なペンギン", cat: "猫・バスタブ・泡", "rubber-duck": "アヒルと泡", "sleepy-sheep": "眠る羊", "sports-typography": "スポーツ文字デザイン", "tomato-chef": "トマトシェフ", raccoon: "アライグマ", flag: "アメリカ国旗", typography: "眠そうな猫と大胆な文字" },
@@ -67,6 +72,7 @@ const options = (facet: VibeyaInspirationFacet, entries: Array<[string, string]>
 }))
 
 export const DEFAULT_VIBEYA_INSPIRATION_TAXONOMY: VibeyaInspirationTaxonomy = {
+  groups: DEFAULT_VIBEYA_INSPIRATION_FILTER_GROUPS,
   product: options("product", [
     ["long-sleeve", "Custom Cotton Long Sleeve Tee"],
     ["hoodie", "Washed Vintage Hooded Sweatshirt"],
@@ -81,6 +87,11 @@ export const DEFAULT_VIBEYA_INSPIRATION_TAXONOMY: VibeyaInspirationTaxonomy = {
     ["metal-sign", "Custom Metal Bottle Cap Wall Sign"],
     ["baseball-cap", "Custom Washed Denim Baseball Cap"],
     ["yoga-set", "Custom Women's Yoga Set"],
+    ["wallet", "Custom Wallet"],
+    ["gym-bag", "Custom Gym Bags"],
+    ["clear-backpack", "Custom Clear PVC Backpack"],
+    ["cosmetic-pouch-set", "Custom Clear Cosmetic Pouch Set"],
+    ["phone-pouch", "Custom Neoprene Phone Pouch"],
   ]),
   pattern: options("pattern", [
     ["skeleton", "Skeleton"],
@@ -113,9 +124,25 @@ export const DEFAULT_VIBEYA_INSPIRATION_TAXONOMY: VibeyaInspirationTaxonomy = {
 }
 
 export function normalizeVibeyaInspirationTaxonomy(value: unknown): VibeyaInspirationTaxonomy {
-  const source = value && typeof value === "object" ? value as Partial<Record<VibeyaInspirationFacet, unknown>> : {}
+  const source = value && typeof value === "object" ? value as Partial<Record<VibeyaInspirationFacet, unknown>> & { groups?: unknown } : {}
   const locales = ["en-US", "en-CA", "es-MX", "ja-JP"] as const
-  const result = {} as VibeyaInspirationTaxonomy
+  const rawGroups = source.groups && typeof source.groups === "object" ? source.groups as Partial<Record<VibeyaInspirationFacet, unknown>> : {}
+  const groups = {} as Record<VibeyaInspirationFacet, VibeyaInspirationFilterGroup[]>
+  for (const facet of ["product", "pattern", "style"] as const) {
+    const rawFacetGroups = Array.isArray(rawGroups[facet]) ? rawGroups[facet] : DEFAULT_VIBEYA_INSPIRATION_FILTER_GROUPS[facet]
+    groups[facet] = rawFacetGroups.filter((group): group is Record<string, unknown> => Boolean(group) && typeof group === "object")
+      .map((group) => {
+        const rawLabels = group.labels && typeof group.labels === "object" ? group.labels as Record<string, unknown> : {}
+        const labels: VibeyaInspirationFilterGroup["labels"] = {}
+        for (const locale of locales) if (typeof rawLabels[locale] === "string") labels[locale] = rawLabels[locale].trim().slice(0, 160)
+        if (!labels["en-US"] && labels["en-CA"]) labels["en-US"] = labels["en-CA"]
+        if (!labels["en-CA"] && labels["en-US"]) labels["en-CA"] = labels["en-US"]
+        return { value: typeof group.value === "string" ? group.value.trim().toLowerCase() : "", labels }
+      })
+      .filter((group) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(group.value) && Boolean(group.labels["en-US"]))
+      .slice(0, 20)
+  }
+  const result = { groups } as VibeyaInspirationTaxonomy
   for (const facet of ["product", "pattern", "style"] as const) {
     const rawOptions = Array.isArray(source[facet]) ? source[facet] : DEFAULT_VIBEYA_INSPIRATION_TAXONOMY[facet]
     result[facet] = rawOptions.filter((option): option is Record<string, unknown> => Boolean(option) && typeof option === "object")
@@ -129,24 +156,37 @@ export function normalizeVibeyaInspirationTaxonomy(value: unknown): VibeyaInspir
         if (!labels["en-CA"] && labels["en-US"]) labels["en-CA"] = labels["en-US"]
         const optionValue = typeof option.value === "string" ? option.value.trim().toLowerCase() : ""
         const requestedGroup = typeof option.group === "string" ? option.group.trim().toLowerCase() : ""
-        const validGroup = VIBEYA_INSPIRATION_FILTER_GROUPS[facet].some((group) => group.value === requestedGroup)
-        return { value: optionValue, labels, group: validGroup ? requestedGroup : DEFAULT_GROUP_BY_VALUE[facet][optionValue] || "other" }
+        const validGroup = groups[facet].some((group) => group.value === requestedGroup)
+        return { value: optionValue, labels, group: validGroup ? requestedGroup : DEFAULT_GROUP_BY_VALUE[facet][optionValue] || groups[facet][0]?.value || "" }
       })
       .filter((option) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) && Boolean(option.labels["en-US"]))
       .slice(0, 100)
+  }
+  if (!result.product.some((option) => option.value === "phone-pouch")) {
+    const phonePouch = DEFAULT_VIBEYA_INSPIRATION_TAXONOMY.product.find((option) => option.value === "phone-pouch")
+    if (phonePouch) result.product.push(phonePouch)
   }
   return result
 }
 
 export function isValidVibeyaInspirationTaxonomy(value: unknown): boolean {
   if (!value || typeof value !== "object") return false
-  const taxonomy = value as Partial<Record<VibeyaInspirationFacet, unknown>>
+  const taxonomy = value as Partial<Record<VibeyaInspirationFacet, unknown>> & { groups?: unknown }
+  if (!taxonomy.groups || typeof taxonomy.groups !== "object") return false
   for (const facet of ["product", "pattern", "style"] as const) {
+    const rawGroups = (taxonomy.groups as Partial<Record<VibeyaInspirationFacet, unknown>>)[facet]
+    if (!Array.isArray(rawGroups) || rawGroups.length > 20 || rawGroups.length === 0) return false
+    const groupValues = rawGroups.map((group) => (group as VibeyaInspirationFilterGroup)?.value)
+    if (new Set(groupValues).size !== groupValues.length) return false
+    if (rawGroups.some((group) => {
+      const option = group as VibeyaInspirationFilterGroup
+      return !option || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) || !option.labels || typeof option.labels["en-US"] !== "string" || !option.labels["en-US"].trim()
+    })) return false
     if (!Array.isArray(taxonomy[facet]) || taxonomy[facet].length > 100) return false
     const options = taxonomy[facet] as VibeyaInspirationFacetOption[]
     const values = options.map((option) => option?.value)
     if (new Set(values).size !== values.length) return false
-    if (options.some((option) => !option || typeof option.value !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) || !option.labels || typeof option.labels["en-US"] !== "string" || !option.labels["en-US"].trim() || !VIBEYA_INSPIRATION_FILTER_GROUPS[facet].some((group) => group.value === option.group))) return false
+    if (options.some((option) => !option || typeof option.value !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(option.value) || !option.labels || typeof option.labels["en-US"] !== "string" || !option.labels["en-US"].trim() || !groupValues.includes(option.group))) return false
   }
   return true
 }
