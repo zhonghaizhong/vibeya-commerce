@@ -311,12 +311,27 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const configuredProduct = configuredProducts[0]
   const designerConfig = normalizeVibeyaProductDesigner(configuredProduct?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile
-  const isOpenWallet = isConfiguredProduct && configuredProduct?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontProduct = isConfiguredProduct && [
+  const configuredHandle = configuredProduct?.handle ?? ""
+  const isOpenWallet = isConfiguredProduct && configuredHandle === "vibeya-custom-pu-wallet"
+  const knownSingleFrontProduct = [
     "vibeya-custom-clear-pvc-backpack",
     "vibeya-custom-clear-pvc-organizer-pouch-set",
     "vibeya-custom-neoprene-phone-pouch",
-  ].includes(configuredProduct?.handle ?? "")
+  ].includes(configuredHandle)
+  const requestedSize = typeof body?.size === "string" ? body.size : ""
+  const requestedColor = typeof body?.color === "string" ? body.color : ""
+  const configuredReferenceForSelection = (side: "front" | "back" | "surface") =>
+    designerConfig.references.find((reference) => reference.side === side && reference.color === requestedColor && reference.size === requestedSize)
+      ?? designerConfig.references.find((reference) => reference.side === side && reference.color === requestedColor && !reference.size)
+      ?? designerConfig.references.find((reference) => reference.side === side && !reference.color && !reference.size)
+      ?? designerConfig.references.find((reference) => reference.side === side)
+  const hasConfiguredBackReference = Boolean(configuredReferenceForSelection("back")?.baseImageUrl)
+  const isSingleFrontProduct = isConfiguredProduct && (knownSingleFrontProduct || (
+    designerConfig.mode === "front-back"
+      && designerConfig.placements.length === 1
+      && designerConfig.placements[0] === "front"
+      && !hasConfiguredBackReference
+  ))
   const isBlanket = productId === "sds-97226"
   const isBathMat = productId === "sds-138708"
   const isBeanie = productId === "sds-172647"
@@ -435,6 +450,9 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   if (!productConfig || !productConfig.colorAliases[colorKey]) {
     return res.status(400).json({ error: "Please choose a color with a matching product reference and try again." })
   }
+  const configuredFrontReference = configuredReferenceForSelection("front")
+  const hasDistinctConfiguredFrontGuide = Boolean(configuredFrontReference?.printAreaImageUrl
+    && configuredFrontReference.printAreaImageUrl !== configuredFrontReference.baseImageUrl)
 
   const references = rawReferences
   let productReference = typeof body?.productReference === "string" ? body.productReference : ""
@@ -592,6 +610,16 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           artworkHandlingInstruction,
           `CUSTOMER DESIGN BRIEF: ${prompt}`,
           "Render the artwork as print integrated into the transparent PVC, following its subtle texture, reflections, folds, and perspective. Keep the product set complete and fully visible against white. Do not add a white print background unless the customer explicitly requests one. Output one image only.",
+        ].join("\n")
+      : isSingleFrontProduct
+      ? [
+          `Create exactly ONE photorealistic product preview of ${productConfig.name} on a clean white background. Show one complete, front-facing product view based on image 1, the selected color's clean unprinted front product reference. Preserve the exact shape, construction, dimensions, material, color, hardware, seams, texture, and lighting. Do not invent a separate back view or extra product.`,
+          hasDistinctConfiguredFrontGuide
+            ? "Image 2 is the configured front print-area guide. Use it only to locate the printable area; do not reproduce guide colors, outlines, or markings. Keep all artwork inside that area."
+            : "Image 2 duplicates the clean unprinted product reference; it is not a print mask or a back view. Apply artwork only to the configured front printing surface, and keep every other product part unchanged and unprinted.",
+          artworkHandlingInstruction,
+          `CUSTOMER DESIGN BRIEF: ${prompt}`,
+          "Keep the full product centered and visible. Do not add labels, captions, watermarks, extra products, or unrequested text. Output exactly one image.",
         ].join("\n")
       : designerConfig.mode === "full-surface"
       ? [

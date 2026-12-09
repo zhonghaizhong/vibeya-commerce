@@ -139,12 +139,25 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const { data: matchingProducts } = await query.graph({ entity: "product", fields: ["id", "handle", "status", "metadata"], filters: { id: productId }, pagination: { take: 1 } })
   const designerConfig = normalizeVibeyaProductDesigner(matchingProducts[0]?.metadata?.[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY])
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile && !DESIGN_GENERATION_PRODUCT_IDS.has(productId)
-  const isOpenWallet = isConfiguredProduct && matchingProducts[0]?.handle === "vibeya-custom-pu-wallet"
-  const isSingleFrontProduct = isConfiguredProduct && [
+  const configuredHandle = matchingProducts[0]?.handle ?? ""
+  const isOpenWallet = isConfiguredProduct && configuredHandle === "vibeya-custom-pu-wallet"
+  const knownSingleFrontProduct = [
     "vibeya-custom-clear-pvc-backpack",
     "vibeya-custom-clear-pvc-organizer-pouch-set",
     "vibeya-custom-neoprene-phone-pouch",
-  ].includes(matchingProducts[0]?.handle ?? "")
+  ].includes(configuredHandle)
+  const configuredReferenceForSelection = (side: "front" | "back" | "surface") =>
+    designerConfig.references.find((reference) => reference.side === side && reference.color === color && reference.size === size)
+      ?? designerConfig.references.find((reference) => reference.side === side && reference.color === color && !reference.size)
+      ?? designerConfig.references.find((reference) => reference.side === side && !reference.color && !reference.size)
+      ?? designerConfig.references.find((reference) => reference.side === side)
+  const hasConfiguredBackReference = Boolean(configuredReferenceForSelection("back")?.baseImageUrl)
+  const isSingleFrontProduct = isConfiguredProduct && (knownSingleFrontProduct || (
+    designerConfig.mode === "front-back"
+      && designerConfig.placements.length === 1
+      && designerConfig.placements[0] === "front"
+      && !hasConfiguredBackReference
+  ))
   if (isSingleFrontProduct) productPrintAreaReference = ""
   if (!DESIGN_GENERATION_PRODUCT_IDS.has(productId) && !isConfiguredProduct) {
     return res.status(400).json({ error: "AI design generation is not available for this product yet. Please choose another product." })
