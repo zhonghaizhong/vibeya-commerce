@@ -97,7 +97,7 @@ export async function POST(request: NextRequest) {
           : { handle: [requestedProduct] }),
       region_id: region.id,
       limit: 1,
-      fields: "id,handle,*variants,*variants.options",
+      fields: "id,handle,*options,*options.values,*variants,*variants.options",
     })
     const product = products[0]
     if (!product) return jsonError("Product is not published", 404)
@@ -107,6 +107,15 @@ export async function POST(request: NextRequest) {
     const normalizedColor = normalizeColorValue(color, handle)
     const normalizedSize = normalizeOptionValue(size)
     const availableOptions = new Map<string, Set<string>>()
+    for (const option of product.options ?? []) {
+      const key = normalizeOptionValue(option.title)
+      if (key !== "color" && key !== "size") continue
+      const values = availableOptions.get(key) ?? new Set<string>()
+      for (const optionValue of option.values ?? []) {
+        values.add(key === "color" ? normalizeColorValue(optionValue.value, handle) : normalizeOptionValue(optionValue.value))
+      }
+      availableOptions.set(key, values)
+    }
     for (const candidate of product.variants ?? []) {
       for (const option of candidate.options ?? []) {
         const key = normalizeOptionValue(option.option?.title)
@@ -128,6 +137,7 @@ export async function POST(request: NextRequest) {
       const titleOptions = String(candidate.title ?? "")
         .split(/\s*\/\s*|\s*[|·]\s*/)
         .map(normalizeOptionValue)
+      const isSingleVariant = (product.variants?.length ?? 0) === 1
       const requestedOptions = new Map([
         ["color", normalizedColor],
         ["size", normalizedSize],
@@ -137,10 +147,13 @@ export async function POST(request: NextRequest) {
         const availableValues = availableOptions.get(key)
         const requestedValue = requestedOptions.get(key) || (availableValues?.size === 1 ? Array.from(availableValues)[0] : "")
         if (candidateValue) return Boolean(requestedValue) && candidateValue === requestedValue
-        if (availableValues?.size) return false
-        return !requestedValue || titleOptions.includes(requestedValue)
+        if (availableValues?.size) {
+          return isSingleVariant && availableValues.size === 1 && (!requestedValue || availableValues.has(requestedValue))
+        }
+        if (requestedValue && titleOptions.includes(requestedValue)) return true
+        return isSingleVariant
       })
-      return matches && (options.size > 0 || (product.variants?.length ?? 0) === 1)
+      return matches && (options.size > 0 || isSingleVariant)
     })
     if (!variant) return jsonError("That color and size combination is unavailable", 400)
 
