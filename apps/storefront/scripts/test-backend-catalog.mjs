@@ -82,3 +82,29 @@ test("unassigned products, duplicate responses and invalid media are excluded", 
   assert.deepEqual(result.diagnostics, { market_product_count: 2, returned_product_count: 1 })
   assert.deepEqual(result.categories[0].product_handles, [handle])
 })
+
+test("parity check catches customer-visible differences without comparing staging origins", async () => {
+  const { compareMarket } = await import("./check-backend-catalog-parity.mjs")
+  const { ctx, market, product } = create(markets[2])
+  const live = { region: { currency_code: "jpy" }, products: [{
+    id: product.id, handle, title: product.title,
+    storefront_content: { name: "Localized ja-JP" },
+    image: "https://www.vibeyastudio.com/vibeya/pouch-jp.png",
+    market_images: ["/vibeya/pouch-jp.png"], price: 3099, currency_code: "jpy", colors: ["Black"],
+    designer_config: market.product_designer.prod_pouch,
+  }] }
+  const candidate = projectBackendCatalog(market, [product], ctx)
+  assert.deepEqual(compareMarket("jp", live, candidate).changes, [])
+  candidate.products[0].price_range.min = 3199
+  candidate.products[0].media[0] = "https://different.example/vibeya/pouch-jp.png"
+  assert.deepEqual(compareMarket("jp", live, candidate).changes.map((change) => change.kind),
+    ["market_price", "primary_image", "market_gallery"])
+})
+
+test("a variant can resolve its option label by backend option ID", () => {
+  const { ctx, market, product } = create(markets[0])
+  product.options = [{ id: "opt_color", title: "Color" }]
+  delete product.variants[0].options[0].option
+  const [variant] = projectBackendCatalog(market, [product], ctx).products[0].variants
+  assert.equal(variant.options[0].label, "Color")
+})

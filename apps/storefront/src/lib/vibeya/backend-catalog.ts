@@ -18,6 +18,7 @@ type Product = {
   thumbnail?: string | null
   images?: readonly { url?: string | null }[] | null
   categories?: readonly { handle?: string | null }[] | null
+  options?: readonly { id: string; title?: string | null }[] | null
   variants?: readonly Variant[] | null
 }
 type DesignerReference = {
@@ -100,11 +101,12 @@ export function projectBackendCatalog(
       ...(product.images ?? []).map((image) => image.url),
     ].filter(usableMediaUrl)))
     const designer = market.product_designer?.[product.id] ?? null
+    const optionLabels = new Map((product.options ?? []).map(({ id, title }) => [id, title]))
     const variants = (product.variants ?? []).map((variant) => ({
       id: variant.id,
       title: variant.title ?? null,
       options: (variant.options ?? []).flatMap((option) => option && typeof option.value === "string" ? [{
-        id: option.option_id ?? null, label: option.option?.title ?? null, value: option.value,
+        id: option.option_id ?? null, label: option.option?.title ?? optionLabels.get(option.option_id ?? "") ?? null, value: option.value,
       }] : []),
       price: marketPrice(variant.calculated_price, currency),
       inventory: variantInventory(variant),

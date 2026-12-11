@@ -12,6 +12,21 @@ Scope: United States (USD), Canada (CAD), Japan (JPY), Mexico (MXN). The current
 
 ## Stage 2: Compare before changing the data source
 
+Run the read-only parity gate against two distinct origins:
+
+```sh
+node apps/storefront/scripts/check-backend-catalog-parity.mjs https://vibeyastudio.com http://127.0.0.1:8000
+```
+
+A nonzero exit means source differences or failure to read a market. It compares visible catalog fields, not final checkout, page screenshots, or all inventory and fulfillment behavior.
+
+### First comparison with the current catalog (2026-12-11)
+
+Local preview read the actual public Medusa Store API. The US catalog returned 21 products; CA, JP and MX each returned 9. Across the 48 market listings, product IDs, names, minimum market prices/currencies, color/size options and designer modes/placements matched after loading the backend option definitions. The comparison still found **7 image differences**: three US cover images were only supplied by the old storefront fallback, and the yoga-set gallery in all four markets still selected older images from the backend (slides 3–5). The desired exact image paths are recorded in [the media parity plan](./vibeya-market-media-parity-baseline.json).
+
+Do not turn on a live consumer with these differences. In a separate backend test environment, configure the approved cover images and ordered localized galleries using the existing product/market administration. CA retains its existing US-English gallery selection. The plan is data for review, not a migration script and has not been applied. Verify the four catalogs again and compare rendered layouts before activating anything.
+
+
 Compare the preview against the current storefront in all four market/language combinations (US/en-US, CA/en-CA, JP/ja-JP, MX/es-MX). Verify the pencil pouch and at least one existing multi-variant product per market, plus an item intentionally ineligible for that market. Confirm homepage, categories, search, detail, AI Studio and cart all resolve the same SKU, displayed price/currency, media, and allowed print areas. Compare desktop/mobile screenshots, product and inspiration URLs, market switching, and page loading. Preserve editorial differences and SEO where intentional. A missing price or configuration should block rollout, not change an existing customer's experience.
 
 In a test environment only: edit a backend price or gallery once, confirm the participating screens update without a front-end deployment, then check a sandbox order retains its configuration snapshot. Exercise out-of-stock, missing price, no eligible shipping option, and payment failure without real charges. Record intentional divergences and fix the source data rather than copying values into front-end code.

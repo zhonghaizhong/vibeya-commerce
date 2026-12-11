@@ -8,7 +8,7 @@ import { NextRequest, NextResponse } from "next/server"
 export const dynamic = "force-dynamic"
 const headers = { "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow" }
 const fields = [
-  "id,handle,title,subtitle,description,thumbnail,*images,*categories,*variants,*variants.options",
+  "id,handle,title,subtitle,description,thumbnail,*images,*categories,*options,*variants,*variants.options",
   "*variants.calculated_price,+variants.manage_inventory,+variants.allow_backorder,+variants.inventory_quantity",
 ].join(",")
 
