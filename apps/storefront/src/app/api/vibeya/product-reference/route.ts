@@ -15,7 +15,13 @@ export async function GET(request: NextRequest) {
       const normalizedHost = cloudStorageHost.replace(/^https?:\/\//, "").replace(/\/$/, "")
       allowedOrigins.add(`https://${normalizedHost}`)
     }
-    if (!allowedOrigins.has(target.origin) || !["http:", "https:"].includes(target.protocol)) throw new Error("Origin is not allowed")
+    const isPencilPouchReference = target.origin === "https://raw.githubusercontent.com"
+      && !target.username
+      && !target.password
+      && !target.search
+      && !target.hash
+      && /^\/zhonghaizhong\/vibeya-commerce\/(?:main|codex\/pencil-pouch-ai-references)\/apps\/storefront\/public\/vibeya\/assets\/products\/pencil-pouch-172254\/blank-(?:front|back)-v1\.png$/.test(target.pathname)
+    if ((!allowedOrigins.has(target.origin) && !isPencilPouchReference) || target.protocol !== "https:") throw new Error("Origin is not allowed")
   } catch {
     return NextResponse.json({ error: "Invalid product image URL" }, { status: 400 })
   }
