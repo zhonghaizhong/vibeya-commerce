@@ -100,7 +100,7 @@ export default async function updateVibeyaMissingMarketPrices({ container }: Exe
       }
     }
 
-    return { id: target.variantId, prices, handle: target.handle, title: product.title, targetPrices }
+    return { id: target.variantId, prices, handle: target.handle, title: product.title, targetPrices, skipped: false }
   })
 
   const pendingUpdates = updates.filter((update) => !update.skipped)
