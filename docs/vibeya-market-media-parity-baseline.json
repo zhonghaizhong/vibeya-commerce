@@ -1,0 +1,78 @@
+{
+  "schema": "vibeya-market-media-parity-plan-v1",
+  "status": "review-only; not imported or applied",
+  "verified_date": "2026-12-11",
+  "intent": "Preserve current visible assets while moving their selection to backend configuration. Confirm each edit in isolated admin before activation.",
+  "changes": [
+    {
+      "market": "us",
+      "handle": "vibeya-custom-cotton-long-sleeve-tee",
+      "field": "market_cover",
+      "expected": "/vibeya/assets/products/sds-167256/01-brand-lifestyle.webp"
+    },
+    {
+      "market": "us",
+      "handle": "vibeya-washed-vintage-hooded-sweatshirt",
+      "field": "market_cover",
+      "expected": "/vibeya/assets/products/mg8003077/brown/01-brand-lifestyle.png"
+    },
+    {
+      "market": "us",
+      "handle": "vibeya-custom-20oz-stainless-steel-tumbler",
+      "field": "market_cover",
+      "expected": "/vibeya/assets/products/sds-128646/01-main-image.jpg"
+    },
+    {
+      "market": "us",
+      "handle": "vibeya-custom-womens-yoga-set",
+      "field": "market_gallery",
+      "expected": [
+        "/vibeya/assets/products/sds-63823/us/01-carousel.webp",
+        "/vibeya/assets/products/sds-63823/us/02-carousel.webp",
+        "/vibeya/assets/products/sds-63823/us/03-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/04-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/05-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/06-carousel.webp"
+      ]
+    },
+    {
+      "market": "ca",
+      "handle": "vibeya-custom-womens-yoga-set",
+      "field": "market_gallery",
+      "expected": [
+        "/vibeya/assets/products/sds-63823/us/01-carousel.webp",
+        "/vibeya/assets/products/sds-63823/us/02-carousel.webp",
+        "/vibeya/assets/products/sds-63823/us/03-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/04-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/05-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/us/06-carousel.webp"
+      ]
+    },
+    {
+      "market": "jp",
+      "handle": "vibeya-custom-womens-yoga-set",
+      "field": "market_gallery",
+      "expected": [
+        "/vibeya/assets/products/sds-63823/jp/01-carousel.webp",
+        "/vibeya/assets/products/sds-63823/jp/02-carousel.webp",
+        "/vibeya/assets/products/sds-63823/jp/03-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/jp/04-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/jp/05-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/jp/06-carousel.webp"
+      ]
+    },
+    {
+      "market": "mx",
+      "handle": "vibeya-custom-womens-yoga-set",
+      "field": "market_gallery",
+      "expected": [
+        "/vibeya/assets/products/sds-63823/mx/01-carousel.webp",
+        "/vibeya/assets/products/sds-63823/mx/02-carousel.webp",
+        "/vibeya/assets/products/sds-63823/mx/03-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/mx/04-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/mx/05-carousel-v2.webp",
+        "/vibeya/assets/products/sds-63823/mx/06-carousel.webp"
+      ]
+    }
+  ]
+}
