@@ -31,7 +31,7 @@ export default function VibeyaHome({ countryCode, locale, isAuthenticated, stand
     ? `#product-${standaloneProductId}?color=${encodeURIComponent(standaloneColor || "Black")}${standaloneSize ? `&size=${encodeURIComponent(standaloneSize)}` : ""}`
     : standaloneRoute || "#top"
   const initialFrameParams = new URLSearchParams({
-    v: "localized-print-placement-20261206-1",
+    v: "pencil-pouch-double-sided-20261211-1",
     country: countryCode.toLowerCase(),
     locale: marketLocale,
   })
@@ -124,7 +124,7 @@ export default function VibeyaHome({ countryCode, locale, isAuthenticated, stand
       return
     }
     const forwardedParams = new URLSearchParams()
-    forwardedParams.set("v", "localized-print-placement-20261206-1")
+    forwardedParams.set("v", "pencil-pouch-double-sided-20261211-1")
     forwardedParams.set("country", countryCode.toLowerCase())
     forwardedParams.set("locale", marketLocale)
     if (standaloneProductId || standaloneRoute) forwardedParams.set("standalone", "1")
