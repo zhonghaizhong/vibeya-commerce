@@ -147,7 +147,7 @@ export function getDefaultVibeyaProductExamples(handle: string, title = "") {
     ? "pet training waist bag"
     : key.includes("phone pouch")
     ? "phone pouch"
-    : key.includes("pencil pouch")
+    : key.includes("pencil pouch") || key.includes("pencil-pouch")
     ? "pencil pouch"
     : key.includes("fanny pack")
     ? "fanny pack"
