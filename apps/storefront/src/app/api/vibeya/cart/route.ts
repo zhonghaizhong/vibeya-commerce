@@ -106,19 +106,41 @@ export async function POST(request: NextRequest) {
 
     const normalizedColor = normalizeColorValue(color, handle)
     const normalizedSize = normalizeOptionValue(size)
+    const availableOptions = new Map<string, Set<string>>()
+    for (const candidate of product.variants ?? []) {
+      for (const option of candidate.options ?? []) {
+        const key = normalizeOptionValue(option.option?.title)
+        if (key !== "color" && key !== "size") continue
+        const values = availableOptions.get(key) ?? new Set<string>()
+        values.add(key === "color" ? normalizeColorValue(option.value, handle) : normalizeOptionValue(option.value))
+        availableOptions.set(key, values)
+      }
+    }
     const variant = product.variants?.find((candidate: HttpTypes.StoreProductVariant) => {
       const options = new Map(
         (candidate.options ?? []).map((option) => [
           normalizeOptionValue(option.option?.title),
-          normalizeColorValue(option.value, handle),
+          normalizeOptionValue(option.option?.title) === "color"
+            ? normalizeColorValue(option.value, handle)
+            : normalizeOptionValue(option.value),
         ])
       )
-      const optionsMatch = options.get("color") === normalizedColor && options.get("size") === normalizedSize
       const titleOptions = String(candidate.title ?? "")
         .split(/\s*\/\s*|\s*[|·]\s*/)
         .map(normalizeOptionValue)
-      const titleMatch = titleOptions.includes(normalizedColor) && titleOptions.includes(normalizedSize)
-      return optionsMatch || titleMatch
+      const requestedOptions = new Map([
+        ["color", normalizedColor],
+        ["size", normalizedSize],
+      ])
+      const matches = ["color", "size"].every((key) => {
+        const candidateValue = options.get(key)
+        const availableValues = availableOptions.get(key)
+        const requestedValue = requestedOptions.get(key) || (availableValues?.size === 1 ? Array.from(availableValues)[0] : "")
+        if (candidateValue) return Boolean(requestedValue) && candidateValue === requestedValue
+        if (availableValues?.size) return false
+        return !requestedValue || titleOptions.includes(requestedValue)
+      })
+      return matches && (options.size > 0 || (product.variants?.length ?? 0) === 1)
     })
     if (!variant) return jsonError("That color and size combination is unavailable", 400)
 
