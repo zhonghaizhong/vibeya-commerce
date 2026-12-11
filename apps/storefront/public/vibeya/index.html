@@ -2918,8 +2918,8 @@ const blanket=chosen.id==='sds-97226';
 
   $('#detailPrev').addEventListener('click',()=>setGallery(galleryIndex-1));
   $('#detailNext').addEventListener('click',()=>setGallery(galleryIndex+1));
-  $('#detailCustomize').addEventListener('click',()=>{if(chosen.customizationUnavailable)return;selectedPrint=productPrintPlacement(chosen.id);syncVariants();syncStudioPromptFields();requestStudio(chosen);});
-  $('#quickPromptForm').addEventListener('submit',e=>{e.preventDefault();let prompt=$('#quickPrompt').value.trim();chosenArt=detectArtwork(prompt);selectedPrint=productPrintPlacement(chosen.id);syncVariants();syncStudioPromptFields();hasPreview=false;requestStudio(chosen,prompt);});
+  $('#detailCustomize').addEventListener('click',()=>{if(chosen.customizationUnavailable)return;syncVariants();syncStudioPromptFields();requestStudio(chosen);});
+  $('#quickPromptForm').addEventListener('submit',e=>{e.preventDefault();let prompt=$('#quickPrompt').value.trim();chosenArt=detectArtwork(prompt);syncVariants();syncStudioPromptFields();hasPreview=false;requestStudio(chosen,prompt);});
   $('#generateBtn').addEventListener('click',async()=>{
     // The blanket only supports a single-sided full-surface print. Never route it
     // through the apparel "no print" branch, which requires blank front/back refs.
