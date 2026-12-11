@@ -42,6 +42,11 @@ export function getDefaultVibeyaProductExamples(handle: string, title = "") {
       "Una ilustración floral retro y limpia con flores color coral, hojas verde salvia y unos pequeños puntos dorados.",
       "コーラル色の花、セージグリーンの葉、小さなゴールドのドットを使った、すっきりしたレトロ調の花柄。",
     ],
+    "pencil pouch": [
+      "A cheerful stationery pattern with colorful pencils, tiny stars, smiling clouds, and pastel geometric shapes.",
+      "Un estampado alegre de papelería con lápices de colores, pequeñas estrellas, nubes sonrientes y formas geométricas en tonos pastel.",
+      "カラフルな鉛筆、小さな星、笑顔の雲、パステルカラーの幾何学模様を組み合わせた楽しい文房具柄。",
+    ],
     "pet training waist bag": [
       "A cheerful pet-walk pattern with coral paw prints, mint bones, lilac stars, and tiny golden accents on a warm cream background.",
       "Un diseño alegre para paseos con huellas color coral, huesos menta, estrellas lila y pequeños toques dorados sobre un fondo crema cálido.",
@@ -142,6 +147,8 @@ export function getDefaultVibeyaProductExamples(handle: string, title = "") {
     ? "pet training waist bag"
     : key.includes("phone pouch")
     ? "phone pouch"
+    : key.includes("pencil pouch")
+    ? "pencil pouch"
     : key.includes("fanny pack")
     ? "fanny pack"
     : key.includes("waist bag")
