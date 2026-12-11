@@ -1046,7 +1046,16 @@
       "Try 'hoodie', 'retro', 'cute cat'...": "「パーカー」「レトロ」「かわいい猫」などをお試しください...",
       "Your VIBEYA bag": "VIBEYAのカート",
       "Your bag is now handled by the secure VIBEYA checkout.": "カートの商品は安全なVIBEYAの決済ページでご購入いただけます。",
-      "Continue to your bag": "カートに進む"
+      "Continue to your bag": "カートに進む",
+      "Describe the artwork: subject, colors, style, and any text.": "モチーフ、色、スタイル、入れたい文字など、デザインの内容を入力してください。",
+      "Describe the artwork: subject, colors, pattern, and any text.": "モチーフ、色、柄、入れたい文字など、デザインの内容を入力してください。",
+      "Describe only the artwork you want to see.": "作りたいデザインの内容だけを入力してください。",
+      "Describe artwork for each side and how the designs relate.": "表裏それぞれのデザインと、そのつながりを入力してください。",
+      "Describe only the artwork for each side.": "表裏それぞれに入れたいデザインの内容だけを入力してください。",
+      "Describe a coordinated artwork: motifs, colors, style, and any text.": "モチーフ、色、スタイル、入れたい文字を組み合わせた統一感のあるデザインを入力してください。",
+      "Describe only the coordinated artwork.": "統一感のあるデザインの内容だけを入力してください。",
+      "Describe artwork for each selected print area.": "選択した各印刷箇所に入れたいデザインを入力してください。",
+      "Describe only the artwork for each selected area.": "選択した各箇所に入れたいデザインの内容だけを入力してください。"
     },
     "es-MX": {
       "YOUR IDEA, YOUR VIBE, YOURS TO KEEP. ✳ MADE JUST FOR YOU": "TU IDEA, TU ESTILO, SOLO TUYO. ✳ HECHO PARA TI",
@@ -1772,7 +1781,16 @@
       "Your VIBEYA bag": "Tu bolsa de VIBEYA",
       "Your bag is now handled by the secure VIBEYA checkout.": "Tu bolsa se procesa de forma segura en el pago de VIBEYA.",
       "Continue to your bag": "Continuar a tu bolsa",
-      "Free U.S. shipping · U.S. addresses only": "Envío gratis dentro de EE. UU.; solo a direcciones estadounidenses"
+      "Free U.S. shipping · U.S. addresses only": "Envío gratis dentro de EE. UU.; solo a direcciones estadounidenses",
+      "Describe the artwork: subject, colors, style, and any text.": "Describe el diseño: tema, colores, estilo y cualquier texto.",
+      "Describe the artwork: subject, colors, pattern, and any text.": "Describe el diseño: tema, colores, patrón y cualquier texto.",
+      "Describe only the artwork you want to see.": "Describe solo el diseño que quieres ver.",
+      "Describe artwork for each side and how the designs relate.": "Describe el diseño de cada lado y cómo se relacionan entre sí.",
+      "Describe only the artwork for each side.": "Describe solo el diseño de cada lado.",
+      "Describe a coordinated artwork: motifs, colors, style, and any text.": "Describe un diseño coordinado: motivos, colores, estilo y cualquier texto.",
+      "Describe only the coordinated artwork.": "Describe solo el diseño coordinado.",
+      "Describe artwork for each selected print area.": "Describe el diseño de cada área seleccionada.",
+      "Describe only the artwork for each selected area.": "Describe solo el diseño de cada área seleccionada."
     },
     "fr-CA": {
       "YOUR IDEA, YOUR VIBE, YOURS TO KEEP. ✳ MADE JUST FOR YOU": "VOTRE IDÉE, VOTRE STYLE, À VOUS. ✳ CRÉÉ POUR VOUS",
@@ -2300,7 +2318,16 @@
       "Each selected area gets its own design. Unselected areas stay in the base color.": "Chaque zone choisie reçoit son propre motif. Les autres gardent la couleur de base.",
       "One complete print covers the mat face edge to edge.": "Un seul motif couvre toute la surface du tapis, d’un bord à l’autre.",
       "One continuous print covers the curtain from side seam to side seam and from below the header to the bottom hem.": "Le motif couvre le rideau en continu, d’une couture latérale à l’autre et du dessous de la bordure supérieure jusqu’à l’ourlet.",
-      "Hoodie": "Chandail à capuchon"
+      "Hoodie": "Chandail à capuchon",
+      "Describe the artwork: subject, colors, style, and any text.": "Décrivez le motif : sujet, couleurs, style et texte souhaité.",
+      "Describe the artwork: subject, colors, pattern, and any text.": "Décrivez le motif : sujet, couleurs, motif décoratif et texte souhaité.",
+      "Describe only the artwork you want to see.": "Décrivez uniquement le motif souhaité.",
+      "Describe artwork for each side and how the designs relate.": "Décrivez le motif de chaque côté et le lien entre les deux.",
+      "Describe only the artwork for each side.": "Décrivez uniquement le motif de chaque côté.",
+      "Describe a coordinated artwork: motifs, colors, style, and any text.": "Décrivez un motif coordonné : formes, couleurs, style et texte souhaité.",
+      "Describe only the coordinated artwork.": "Décrivez uniquement le motif coordonné.",
+      "Describe artwork for each selected print area.": "Décrivez le motif pour chaque zone sélectionnée.",
+      "Describe only the artwork for each selected area.": "Décrivez uniquement le motif de chaque zone sélectionnée."
     }
   },
   "countryNames": {

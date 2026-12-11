@@ -80,14 +80,14 @@ const ProductDesignerPage = () => {
   }
 
   const importCurrentConfigs = async () => {
-    if (!window.confirm("将把当前网站已有商品的详情文案、底图、印花区域、固定生图指令和缺失的商品专属示例导入后台。已有后台配置会保留，商品、价格、库存和订单不会变更。继续吗？")) return
+    if (!window.confirm("将同步当前网站已有商品的详情文案、底图、印花区域和固定生图指令，并把所有启用设计器商品的前台示例更新为仅描述图案的版本。商品、价格、库存和订单不会变更。继续吗？")) return
     setImporting(true); setError(""); setMessage("")
     try {
       const response = await fetch("/admin/vibeya/product-designer", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ importCurrentConfigs: true }) })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || "导入失败。")
       await load()
-      setMessage(`已同步 ${data.contentImported ?? 0} 款商品详情文案、${data.imported ?? 0} 款商品底图/设计配置、${data.promptTemplatesImported ?? 0} 款固定生图指令和 ${data.examplePromptsImported ?? 0} 款前台示例。已有后台配置及商品、价格、库存、订单均未改动。`)
+      setMessage(`已同步 ${data.contentImported ?? 0} 款商品详情文案、${data.imported ?? 0} 款商品底图/设计配置、${data.promptTemplatesImported ?? 0} 款固定生图指令，并更新 ${data.examplePromptsImported ?? 0} 款前台示例。商品、价格、库存和订单未改动。`)
     } catch (caught) { setError(caught instanceof Error ? caught.message : "导入失败。") }
     finally { setImporting(false) }
   }
@@ -108,7 +108,7 @@ const ProductDesignerPage = () => {
   const colors = useMemo(() => product?.colors.length ? product.colors : ["(无颜色选项)"], [product])
 
   return <div className="mx-auto flex w-full max-w-5xl flex-col gap-y-5 pb-10">
-    <div className="flex flex-wrap items-start justify-between gap-3"><div><Heading level="h1">商品设计器配置</Heading><Text className="mt-1 text-ui-fg-subtle">管理前台商品详情文案、设计入口、示例图、空白底图和印花区域图。已有配置会保留；商品本身的价格、库存和订单不受影响。</Text></div><div className="flex gap-2"><button type="button" onClick={() => void importCurrentConfigs()} disabled={loading || saving || importing} className="rounded-md border border-ui-border-base px-3 py-2 text-sm">{importing ? "导入中…" : "同步现有商品配置"}</button><button type="button" onClick={() => void load()} disabled={loading || saving} className="rounded-md border border-ui-border-base px-3 py-2 text-sm">刷新商品</button></div></div>
+    <div className="flex flex-wrap items-start justify-between gap-3"><div><Heading level="h1">商品设计器配置</Heading><Text className="mt-1 text-ui-fg-subtle">管理前台商品详情文案、设计入口、示例图、空白底图和印花区域图。同步时会更新前台“Use example”示例，其他后台配置及商品价格、库存和订单不受影响。</Text></div><div className="flex gap-2"><button type="button" onClick={() => void importCurrentConfigs()} disabled={loading || saving || importing} className="rounded-md border border-ui-border-base px-3 py-2 text-sm">{importing ? "导入中…" : "同步商品配置和示例"}</button><button type="button" onClick={() => void load()} disabled={loading || saving} className="rounded-md border border-ui-border-base px-3 py-2 text-sm">刷新商品</button></div></div>
     {error && <Container className="border border-ui-border-error p-4"><Text className="text-ui-fg-error">{error}</Text></Container>}
     {message && <Container className="border border-ui-border-positive p-4"><Text className="text-ui-fg-positive">{message}</Text></Container>}
     <Container className="p-5"><label className="text-sm font-medium">选择商品<select className={textClass} value={productId} onChange={(event) => { if (window.confirm("切换商品会放弃尚未保存的修改，确定继续吗？")) setProductId(event.target.value) }} disabled={loading || saving}><option value="">请选择</option>{products.map((item) => <option key={item.id} value={item.id}>{item.title} · {item.status}</option>)}</select></label>

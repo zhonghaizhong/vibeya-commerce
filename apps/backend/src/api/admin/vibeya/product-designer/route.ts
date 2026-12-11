@@ -49,22 +49,16 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
         const legacyDesigner = getLegacyVibeyaProductDesigner(product.handle)
         const currentDesignerValue = metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY]
         const currentDesigner = normalizeVibeyaProductDesigner(currentDesignerValue)
-        const isOrganizerPouch = product.handle === "vibeya-custom-clear-pvc-organizer-pouch-set"
-        if (isOrganizerPouch && currentDesigner.enabled) {
+        if (currentDesigner.enabled) {
           const defaults = getDefaultVibeyaProductExamples(product.handle, product.title)
-          const generationPromptTemplate = getLegacyVibeyaProductDesigner(product.handle)?.generationPromptTemplate ?? currentDesigner.generationPromptTemplate
-          const examplePrompts = defaults
-          if (currentDesigner.generationPromptTemplate !== generationPromptTemplate
-            || currentDesigner.examplePrompts["en-US"] !== examplePrompts["en-US"]
-            || currentDesigner.examplePrompts["es-MX"] !== examplePrompts["es-MX"]
-            || currentDesigner.examplePrompts["ja-JP"] !== examplePrompts["ja-JP"]) {
+          if (currentDesigner.examplePrompts["en-US"] !== defaults["en-US"]
+            || currentDesigner.examplePrompts["es-MX"] !== defaults["es-MX"]
+            || currentDesigner.examplePrompts["ja-JP"] !== defaults["ja-JP"]) {
             metadata[VIBEYA_PRODUCT_DESIGNER_METADATA_KEY] = {
               ...currentDesigner,
-              generationPromptTemplate,
-              examplePrompt: examplePrompts["en-US"],
-              examplePrompts,
+              examplePrompt: defaults["en-US"],
+              examplePrompts: defaults,
             }
-            promptTemplatesImported += currentDesigner.generationPromptTemplate !== generationPromptTemplate ? 1 : 0
             examplePromptsImported += 1
             changed = true
           }

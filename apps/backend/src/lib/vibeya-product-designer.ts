@@ -21,120 +21,145 @@ export type VibeyaProductDesignerConfig = {
 }
 
 export function getDefaultVibeyaProductExample(handle: string, title = "") {
-  const key = `${handle} ${title}`.toLowerCase()
-  if (key.includes("organizer-pouch") || key.includes("pouch set")) return "Small pouch (LEFT): Create a small cluster of delicate crescent moons and stars in muted champagne gold. Large pouch (RIGHT): Create a refined moonlit botanical garden with fine leaves and tiny blossoms in coordinated navy and champagne gold. Keep each distinct composition only on its assigned pouch; print directly on the clear PVC with no white background."
-  if (key.includes("backpack")) return "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware."
-  if (key.includes("drawstring gym bag") || key.includes("gym bag")) return "Create a dynamic gym-bag design with a bold basketball, lightning-shaped motion lines, and a short sporty phrase. Apply it across the printable fabric areas while keeping straps, mesh pockets, zippers, and shoe compartment details clear."
-  if (key.includes("tumbler")) return "Create a cohesive full-wrap design of tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold. Continue the pattern smoothly around the whole tumbler; keep the lid and rim clean."
-  if (key.includes("bath mat")) return "Create a cheerful full-surface bath mat illustration of a sleepy duck floating among soft blue bubbles and small daisies. Fill the printable face edge to edge and keep the complete design inside the mat shape."
-  if (key.includes("flannel throw") || key.includes("blanket")) return "Create a cozy full-front blanket illustration of a small fox curled beneath a starry night sky, using warm rust, cream, and muted blue. Let the artwork fill the visible blanket face naturally."
-  if (key.includes("basketball uniform")) return "Jersey front: Add a bold basketball emblem and the number 24. Jersey back: Add a coordinated player name and number 24. Shorts: Add matching side graphics. Keep each instruction on its assigned uniform panel."
-  if (key.includes("beanie")) return "Create a compact mountain-and-pine emblem with a small sunrise in warm orange and cream. Keep the full design inside the front cuff print area; leave the crown and back plain."
-  if (key.includes("metal bottle cap") || key.includes("wall sign")) return "Create a playful set of distinct animal portraits in a retro tattoo-flash style. For multiple signs, assign one portrait to each piece in the selected layout and keep every design inside its round face."
-  if (key.includes("wallet")) return "Create a refined vintage botanical illustration with a small golden moth and fine cream linework. Keep the artwork on the requested wallet panel only and preserve the black leather texture, border, and stitching."
-  if (key.includes("apron")) return "Create a fun kitchen illustration of a confident little tomato chef with herbs and the phrase “SAUCE BOSS”. Print only in the marked bib area, with no added white background; leave straps, pockets, and the rest of the apron unchanged."
-  if (key.includes("shower curtain")) return "Create a calm full-surface coastal scene with blue waves, small seashells, and soft sunrise colors. Extend the pattern across the printable curtain panel while keeping the hem and hanging hardware clear."
-  if (key.includes("baseball cap") || key.includes("denim cap")) return "Create a compact embroidered-look mountain badge with a crescent moon and pine trees in cream and muted gold. Keep the artwork within the marked front crown panel and leave the brim and seams unchanged."
-  if (key.includes("tankini")) return "Create a coordinated tropical leaf print in deep teal, coral, and sand. Adapt the same motif to the top and shorts while preserving their trim, seams, and separate garment shapes."
-  if (key.includes("yoga set")) return "Create a coordinated matte-fabric yoga set print with an abstract blue sunburst and fine navy botanical marks. Adapt the motif across the top and shorts, preserving black binding, seams, and the real garment proportions."
-  if (key.includes("hoodie")) return "Create a bold but clean celestial design with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”. Keep all artwork inside the selected print area and preserve the washed fabric, seams, hood, and pocket."
-  if (key.includes("long sleeve tee") || key.includes("tee")) return "Create a cheerful retro camping illustration with a tiny fox, a crescent moon, and the phrase “TAKE THE SCENIC ROUTE”. Keep the artwork inside the selected print area and preserve the shirt fabric and seams."
-  return `Create an original, product-appropriate custom design for ${title || handle}. Follow the selected print placement and keep all artwork inside its printable area; preserve the product's material, color, construction, and unprinted parts.`
+  return getDefaultVibeyaProductExamples(handle, title)["en-US"]
 }
 
 export function getDefaultVibeyaProductExamples(handle: string, title = "") {
   const key = `${handle} ${title}`.toLowerCase()
   const examples: Record<string, [string, string, string]> = {
     "organizer-pouch": [
-      "Small pouch (LEFT): Create a small cluster of delicate crescent moons and stars in muted champagne gold. Large pouch (RIGHT): Create a refined moonlit botanical garden with fine leaves and tiny blossoms in coordinated navy and champagne gold. Keep each distinct composition only on its assigned pouch; print directly on the clear PVC with no white background.",
-      "Bolsa pequeña (IZQUIERDA): crea un pequeño conjunto de lunas crecientes y estrellas delicadas en dorado champán suave. Bolsa grande (DERECHA): crea un jardín botánico bajo la luz de la luna, con hojas finas y flores pequeñas en azul marino y dorado champán. Mantén cada composición únicamente en la bolsa indicada e imprime directamente sobre el PVC transparente, sin fondo blanco.",
-      "小さいポーチ（左）：シャンパンゴールドの繊細な三日月と星を、小さくまとまった構図で描く。大きいポーチ（右）：ネイビーとシャンパンゴールドで、細い葉と小花のある上品な月夜の植物園を描く。それぞれの構図は指定されたポーチだけに配置し、白い背景を加えず透明PVCに直接印刷する。",
+      "A pair of coordinated celestial botanical illustrations in champagne gold, cream, and deep navy, with delicate crescent moons, fine leaves, tiny blossoms, and scattered stars.",
+      "Dos ilustraciones botánicas celestiales coordinadas en dorado champán, crema y azul marino, con lunas crecientes delicadas, hojas finas, flores pequeñas y estrellas dispersas.",
+      "シャンパンゴールド、クリーム、ネイビーで描く、三日月や細い葉、小花、散りばめた星を組み合わせた統一感のある天体植物画。",
     ],
     backpack: [
-      "Create a playful custom backpack print with a friendly animal adventurer, a few bold travel icons, and a short upbeat phrase. Keep the artwork on the printable bag panel only; preserve clear panels, straps, zippers, mesh, and hardware.",
-      "Crea un diseño divertido para una mochila con un simpático animal aventurero, algunos iconos de viaje llamativos y una frase breve y alegre. Mantén el diseño solo en el panel imprimible; conserva transparentes los paneles y sin cambios las correas, cremalleras, malla y herrajes.",
-      "親しみやすい動物の冒険家、目を引く旅行アイコン、短く前向きな言葉を組み合わせた楽しいバックパックのデザイン。印刷可能なパネルだけに配置し、透明パネル、ストラップ、ファスナー、メッシュ、金具はそのまま保つ。",
+      "A cheerful travel illustration featuring a friendly fox explorer, colorful map icons, and the phrase “WANDER OFTEN” in playful hand lettering.",
+      "Una alegre ilustración viajera con un simpático zorro explorador, iconos de mapas coloridos y la frase “WANDER OFTEN” con letras divertidas.",
+      "親しみやすいキツネの探検家、カラフルな地図アイコン、「WANDER OFTEN」の楽しい手書き文字を組み合わせた旅のイラスト。",
+    ],
+    "phone pouch": [
+      "A clean retro wildflower illustration with coral blossoms, sage-green leaves, and a few tiny golden dots.",
+      "Una ilustración floral retro y limpia con flores color coral, hojas verde salvia y unos pequeños puntos dorados.",
+      "コーラル色の花、セージグリーンの葉、小さなゴールドのドットを使った、すっきりしたレトロ調の花柄。",
+    ],
+    "pet training waist bag": [
+      "A cheerful pet-walk pattern with coral paw prints, mint bones, lilac stars, and tiny golden accents on a warm cream background.",
+      "Un diseño alegre para paseos con huellas color coral, huesos menta, estrellas lila y pequeños toques dorados sobre un fondo crema cálido.",
+      "温かみのあるクリーム色を背景に、コーラル色の足あと、ミント色の骨、ライラック色の星、小さな金色のアクセントを散りばめた、楽しいお散歩柄。",
+    ],
+    "fanny pack": [
+      "A playful retro desert-road illustration with a glowing sunset, a tiny roadside diner, a red camper, cacti, and wildflowers in teal, coral, and warm gold.",
+      "Una ilustración retro y alegre de una carretera del desierto con un atardecer brillante, un pequeño restaurante de carretera, una casa rodante roja, cactus y flores silvestres en turquesa, coral y dorado cálido.",
+      "輝く夕日、小さなロードサイドダイナー、赤いキャンピングカー、サボテン、野花をティール、コーラル、温かなゴールドで描いた、楽しいレトロな砂漠のロードイラスト。",
+    ],
+    "waist bag": [
+      "A playful retro desert-road illustration with a glowing sunset, a tiny roadside diner, a red camper, cacti, and wildflowers in teal, coral, and warm gold.",
+      "Una ilustración retro y alegre de una carretera del desierto con un atardecer brillante, un pequeño restaurante de carretera, una casa rodante roja, cactus y flores silvestres en turquesa, coral y dorado cálido.",
+      "輝く夕日、小さなロードサイドダイナー、赤いキャンピングカー、サボテン、野花をティール、コーラル、温かなゴールドで描いた、楽しいレトロな砂漠のロードイラスト。",
     ],
     "gym bag": [
-      "Create a dynamic gym-bag design with a bold basketball, lightning-shaped motion lines, and a short sporty phrase. Apply it across the printable fabric areas while keeping straps, mesh pockets, zippers, and shoe compartment details clear.",
-      "Crea un diseño deportivo y dinámico con un balón de básquetbol llamativo, líneas de movimiento en forma de rayo y una frase corta. Aplícalo en las áreas de tela imprimibles y conserva despejados las correas, bolsillos de malla, cierres y el compartimento para zapatos.",
-      "存在感のあるバスケットボール、稲妻のようなスピード線、短いスポーツの言葉を組み合わせた躍動感のあるデザイン。印刷可能な生地に配置し、ストラップ、メッシュポケット、ファスナー、シューズ収納部は覆わない。",
+      "A bold basketball, energetic lightning bolts, and the phrase “GAME ON” in a dynamic red, black, and white sports illustration.",
+      "Un balón de básquetbol llamativo, rayos llenos de energía y la frase “GAME ON” en una ilustración deportiva dinámica en rojo, negro y blanco.",
+      "存在感のあるバスケットボール、勢いのある稲妻、「GAME ON」の文字を赤、黒、白で描いた躍動感のあるスポーツイラスト。",
     ],
     tumbler: [
-      "Create a cohesive full-wrap design of tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold. Continue the pattern smoothly around the whole tumbler; keep the lid and rim clean.",
-      "Crea un diseño envolvente y armonioso con pequeñas flores de jardín nocturno, luciérnagas y una luna creciente en azul marino, turquesa y dorado cálido. Continúa el patrón alrededor de todo el vaso y deja limpia la tapa y el borde.",
-      "深いネイビー、ティール、温かみのあるゴールドで、小さな夜の庭の花、蛍、三日月を描いた一続きの全面デザイン。柄をタンブラー全体に自然につなげ、ふたと縁は無地のままにする。",
+      "Tiny midnight garden flowers, fireflies, and a crescent moon in deep navy, teal, and warm gold, arranged in a seamless celestial botanical pattern.",
+      "Pequeñas flores de jardín nocturno, luciérnagas y una luna creciente en azul marino, turquesa y dorado cálido, en un patrón botánico celestial armonioso.",
+      "深いネイビー、ティール、温かなゴールドで描く小さな夜の庭の花、蛍、三日月を組み合わせた、統一感のある天体植物柄。",
     ],
     "bath mat": [
-      "Create a cheerful full-surface bath mat illustration of a sleepy duck floating among soft blue bubbles and small daisies. Fill the printable face edge to edge and keep the complete design inside the mat shape.",
-      "Crea una ilustración alegre para toda la superficie del tapete: un patito soñoliento entre burbujas azules suaves y pequeñas margaritas. Cubre de borde a borde la zona imprimible y mantén todo el diseño dentro de la forma del tapete.",
-      "やわらかな青い泡と小さなデイジーに囲まれて浮かぶ、眠そうなアヒルの全面プリント。印刷面を端まで満たし、柄全体をマットの形の内側に収める。",
+      "A sleepy duck floating among soft blue bubbles and small daisies in a cheerful, whimsical illustration.",
+      "Un patito soñoliento entre burbujas azules suaves y pequeñas margaritas en una ilustración alegre y encantadora.",
+      "やわらかな青い泡と小さなデイジーに囲まれて浮かぶ、眠そうなアヒルを描いた楽しく愛らしいイラスト。",
     ],
     blanket: [
-      "Create a cozy full-front blanket illustration of a small fox curled beneath a starry night sky, using warm rust, cream, and muted blue. Let the artwork fill the visible blanket face naturally.",
-      "Crea una ilustración acogedora para el frente de la manta: un zorrito acurrucado bajo un cielo estrellado, con tonos óxido cálido, crema y azul suave. Distribuye el diseño de forma natural por toda la cara visible de la manta.",
-      "暖かなラストカラー、クリーム、落ち着いたブルーで、星空の下で丸くなる小さなキツネを描いたブランケット前面のデザイン。見えている面を自然に覆う。",
+      "A small fox curled beneath a starry night sky, illustrated in warm rust, cream, and muted blue.",
+      "Un zorrito acurrucado bajo un cielo estrellado, ilustrado en tonos óxido cálido, crema y azul suave.",
+      "星空の下で丸くなる小さなキツネを、温かなラストカラー、クリーム、落ち着いたブルーで描いたイラスト。",
     ],
     "basketball uniform": [
-      "Jersey front: Add a bold basketball emblem and the number 24. Jersey back: Add a coordinated player name and number 24. Shorts: Add matching side graphics. Keep each instruction on its assigned uniform panel.",
-      "Frente de la camiseta: añade un emblema de básquetbol y el número 24. Espalda: agrega un nombre de jugador y el número 24 a juego. Shorts: incorpora gráficos laterales coordinados. Mantén cada diseño en el panel indicado.",
-      "ジャージ前面：目立つバスケットボールのエンブレムと背番号24。背面：統一感のある選手名と背番号24。ショーツ：側面におそろいのグラフィック。それぞれ指定されたパネルにだけ配置する。",
+      "A bold basketball emblem, the number 24, the name “JORDAN,” and dynamic court-line graphics in cobalt blue and orange.",
+      "Un emblema llamativo de básquetbol, el número 24, el nombre “JORDAN” y gráficos dinámicos de líneas de cancha en azul cobalto y naranja.",
+      "存在感のあるバスケットボールのエンブレム、背番号24、「JORDAN」の名前、コバルトブルーとオレンジのコートライン。",
     ],
     beanie: [
-      "Create a compact mountain-and-pine emblem with a small sunrise in warm orange and cream. Keep the full design inside the front cuff print area; leave the crown and back plain.",
-      "Crea un emblema compacto de montañas y pinos con un pequeño amanecer en naranja cálido y crema. Mantén todo el diseño dentro del área imprimible del doblez frontal; deja lisa la corona y la parte trasera.",
-      "温かなオレンジとクリーム色で、小さな朝日と山、松の木をまとめたコンパクトなエンブレム。前面の折り返し部分の印刷範囲内に収め、頭頂部と背面は無地にする。",
+      "A compact mountain-and-pine emblem with a small sunrise in warm orange and cream.",
+      "Un emblema compacto de montañas y pinos con un pequeño amanecer en naranja cálido y crema.",
+      "温かなオレンジとクリーム色で描く、小さな朝日と山、松の木のコンパクトなエンブレム。",
     ],
     "wall sign": [
-      "Create a playful set of distinct animal portraits in a retro tattoo-flash style. For multiple signs, assign one portrait to each piece in the selected layout and keep every design inside its round face.",
-      "Crea una colección divertida de retratos distintos de animales con estilo de tatuaje retro. Si se eligen varias placas, asigna un retrato a cada una según la distribución seleccionada y mantén cada diseño dentro de su cara circular.",
-      "レトロなタトゥーフラッシュ風の、個性の異なる動物ポートレートを作成。複数枚の場合は選択した配置に合わせて各プレートに一つずつ割り当て、丸い印刷面の内側に収める。",
+      "A playful collection of distinct fox, raven, and tiger portraits in a bold retro tattoo-flash style with cream, red, and black accents.",
+      "Una colección divertida de retratos de zorros, cuervos y tigres con estilo retro de tatuaje y detalles en crema, rojo y negro.",
+      "キツネ、カラス、トラの個性的なポートレートを、クリーム、赤、黒のアクセントで描いた大胆なレトロタトゥーフラッシュ風。",
     ],
     wallet: [
-      "Create a refined vintage botanical illustration with a small golden moth and fine cream linework. Keep the artwork on the requested wallet panel only and preserve the black leather texture, border, and stitching.",
-      "Crea una ilustración botánica vintage y elegante con una pequeña polilla dorada y finos trazos color crema. Coloca el diseño solo en el panel solicitado de la cartera y conserva la textura negra, el borde y las costuras.",
-      "小さな金色の蛾と繊細なクリーム色の線画を添えた、上品なヴィンテージ植物画。指定された財布のパネルだけに配置し、黒いPUの質感、縁取り、ステッチを保つ。",
+      "A refined vintage botanical illustration with a small golden moth and delicate cream-colored linework.",
+      "Una elegante ilustración botánica vintage con una pequeña polilla dorada y delicados trazos color crema.",
+      "小さな金色の蛾と繊細なクリーム色の線画を添えた、上品なヴィンテージ植物画。",
     ],
     apron: [
-      "Create a fun kitchen illustration of a confident little tomato chef with herbs and the phrase “SAUCE BOSS”. Print only in the marked bib area, with no added white background; leave straps, pockets, and the rest of the apron unchanged.",
-      "Crea una ilustración divertida de cocina con un pequeño tomate chef lleno de confianza, hierbas y la frase “SAUCE BOSS”. Imprime solo dentro del área marcada del peto, sin añadir fondo blanco; deja intactos las correas, los bolsillos y el resto del delantal.",
-      "自信たっぷりの小さなトマトシェフ、ハーブ、「SAUCE BOSS」の文字を使った楽しいキッチンイラスト。白い背景を追加せず、指定された胸当て部分だけに印刷。ストラップ、ポケット、その他のエプロン部分はそのままにする。",
+      "A confident little tomato chef surrounded by herbs, with the phrase “SAUCE BOSS” in playful kitchen lettering.",
+      "Un pequeño tomate chef lleno de confianza, rodeado de hierbas y acompañado de la frase “SAUCE BOSS” con letras divertidas.",
+      "ハーブに囲まれた自信たっぷりの小さなトマトシェフと、「SAUCE BOSS」の楽しいキッチン文字。",
     ],
     "shower curtain": [
-      "Create a calm full-surface coastal scene with blue waves, small seashells, and soft sunrise colors. Extend the pattern across the printable curtain panel while keeping the hem and hanging hardware clear.",
-      "Crea una escena costera tranquila para toda la superficie, con olas azules, pequeñas conchas y tonos suaves de amanecer. Extiende el diseño por todo el panel imprimible y deja libres el dobladillo y los herrajes.",
-      "青い波、小さな貝殻、柔らかな朝焼け色を使った穏やかな海辺の全面デザイン。印刷可能なカーテンパネル全体に柄を広げ、裾と吊り下げ金具はそのまま保つ。",
+      "A calm coastal scene with blue waves, small seashells, and soft sunrise colors.",
+      "Una tranquila escena costera con olas azules, pequeñas conchas y tonos suaves de amanecer.",
+      "青い波、小さな貝殻、柔らかな朝焼け色を描いた穏やかな海辺の風景。",
     ],
     "baseball cap": [
-      "Create a compact embroidered-look mountain badge with a crescent moon and pine trees in cream and muted gold. Keep the artwork within the marked front crown panel and leave the brim and seams unchanged.",
-      "Crea un pequeño emblema de montaña con apariencia bordada, una luna creciente y pinos en crema y dorado suave. Mantén el diseño dentro del panel frontal marcado y conserva intactos la visera y las costuras.",
-      "クリーム色と落ち着いたゴールドで、三日月と松を添えた刺しゅう風の小さな山のバッジ。前面の指定パネル内に収め、つばと縫い目はそのままにする。",
+      "A compact embroidered-look mountain badge with a crescent moon and pine trees in cream and muted gold.",
+      "Un pequeño emblema de montaña con apariencia bordada, una luna creciente y pinos en crema y dorado suave.",
+      "クリーム色と落ち着いたゴールドで三日月と松を添えた、刺しゅう風の小さな山のバッジ。",
     ],
     tankini: [
-      "Create a coordinated tropical leaf print in deep teal, coral, and sand. Adapt the same motif to the top and shorts while preserving their trim, seams, and separate garment shapes.",
-      "Crea un estampado tropical coordinado de hojas en turquesa profundo, coral y arena. Adapta el mismo motivo al top y al short, conservando sus ribetes, costuras y formas independientes.",
-      "深いティール、コーラル、サンドカラーの葉を使った統一感のあるトロピカル柄。同じモチーフをトップスとショーツに展開し、縁取り、縫い目、それぞれの形を保つ。",
+      "A coordinated tropical leaf pattern in deep teal, coral, and sand, with delicate fronds and small hibiscus blooms.",
+      "Un patrón tropical coordinado de hojas en turquesa profundo, coral y arena, con hojas delicadas y pequeñas flores de hibisco.",
+      "深いティール、コーラル、サンドカラーの葉に、繊細な葉先と小さなハイビスカスを添えた統一感のあるトロピカル柄。",
     ],
     "yoga set": [
-      "Create a coordinated matte-fabric yoga set print with an abstract blue sunburst and fine navy botanical marks. Adapt the motif across the top and shorts, preserving black binding, seams, and the real garment proportions.",
-      "Crea un estampado coordinado para el conjunto de yoga mate, con un sol abstracto azul y finos detalles botánicos azul marino. Adapta el motivo al top y al short, conservando el ribete negro, las costuras y las proporciones reales.",
-      "青い抽象的なサンバーストと細かなネイビーの植物模様を組み合わせた、マットなヨガセット用の統一デザイン。トップスとショーツに柄を展開し、黒いパイピング、縫い目、実際の比率を保つ。",
+      "An abstract blue sunburst surrounded by fine navy botanical linework in a calm, coordinated modern pattern.",
+      "Un sol abstracto azul rodeado de finos trazos botánicos azul marino en un patrón moderno y armonioso.",
+      "青い抽象的なサンバーストを細かなネイビーの植物線画で囲んだ、落ち着きのある統一感のあるモダン柄。",
     ],
     hoodie: [
-      "Create a bold but clean celestial design with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”. Keep all artwork inside the selected print area and preserve the washed fabric, seams, hood, and pocket.",
-      "Crea un diseño celestial llamativo y limpio con una pequeña luna creciente, estrellas dispersas y la frase “OWN YOUR ENERGY”. Mantén todo dentro del área de impresión seleccionada y conserva la tela lavada, las costuras, la capucha y el bolsillo.",
-      "小さな三日月、散りばめた星、「OWN YOUR ENERGY」の言葉を使った、印象的ですっきりした天体デザイン。選択した印刷範囲に収め、ウォッシュ加工の生地、縫い目、フード、ポケットを保つ。",
+      "A bold, clean celestial illustration with a small crescent moon, scattered stars, and the phrase “OWN YOUR ENERGY”.",
+      "Una ilustración celestial llamativa y limpia con una pequeña luna creciente, estrellas dispersas y la frase “OWN YOUR ENERGY”.",
+      "小さな三日月、散りばめた星、「OWN YOUR ENERGY」の言葉を使った、印象的ですっきりした天体イラスト。",
     ],
     tee: [
-      "Create a cheerful retro camping illustration with a tiny fox, a crescent moon, and the phrase “TAKE THE SCENIC ROUTE”. Keep the artwork inside the selected print area and preserve the shirt fabric and seams.",
-      "Crea una alegre ilustración retro de campamento con un zorrito, una luna creciente y la frase “TAKE THE SCENIC ROUTE”. Mantén el diseño dentro del área de impresión seleccionada y conserva la tela y las costuras de la camiseta.",
-      "小さなキツネ、三日月、「TAKE THE SCENIC ROUTE」の言葉を添えた、明るいレトロなキャンプイラスト。選択した印刷範囲内に収め、Tシャツの生地と縫い目を保つ。",
+      "A cheerful retro camping illustration with a tiny fox, a crescent moon, pine trees, and the phrase “TAKE THE SCENIC ROUTE”.",
+      "Una alegre ilustración retro de campamento con un zorrito, una luna creciente, pinos y la frase “TAKE THE SCENIC ROUTE”.",
+      "小さなキツネ、三日月、松の木、「TAKE THE SCENIC ROUTE」の言葉を添えた、明るいレトロなキャンプイラスト。",
+    ],
+    generic: [
+      "An original illustration with a bold central motif, complementary colors, and crisp decorative details.",
+      "Una ilustración original con un motivo central llamativo, colores complementarios y detalles decorativos definidos.",
+      "印象的な中心モチーフ、調和する色彩、繊細な装飾を組み合わせたオリジナルイラスト。",
     ],
   }
-  const category = key.includes("hoodie") || key.includes("sweatshirt")
+  const category = key.includes("pet training waist bag")
+    ? "pet training waist bag"
+    : key.includes("phone pouch")
+    ? "phone pouch"
+    : key.includes("fanny pack")
+    ? "fanny pack"
+    : key.includes("waist bag")
+    ? "waist bag"
+    : key.includes("organizer-pouch") || key.includes("pouch set")
+    ? "organizer-pouch"
+    : key.includes("drawstring gym bag") || key.includes("gym bag")
+    ? "gym bag"
+    : key.includes("metal bottle cap")
+    ? "wall sign"
+    : key.includes("denim cap")
+    ? "baseball cap"
+    : key.includes("long sleeve tee")
+    ? "tee"
+    : key.includes("hoodie") || key.includes("sweatshirt")
     ? "hoodie"
     : Object.keys(examples).find((candidate) => key.includes(candidate))
-  const values = examples[category ?? "tee"]
+  const values = examples[category ?? "generic"]
   return { "en-US": values[0], "es-MX": values[1], "ja-JP": values[2] }
 }
 
