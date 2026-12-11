@@ -313,6 +313,7 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
   const isConfiguredProduct = designerConfig.enabled && !designerConfig.legacyProfile
   const configuredHandle = configuredProduct?.handle ?? ""
   const isOpenWallet = isConfiguredProduct && configuredHandle === "vibeya-custom-pu-wallet"
+  const isDoubleSidedPencilPouch = isConfiguredProduct && configuredHandle === "vibeya-custom-double-sided-pencil-pouch"
   const knownSingleFrontProduct = [
     "vibeya-custom-clear-pvc-backpack",
     "vibeya-custom-clear-pvc-organizer-pouch-set",
@@ -585,6 +586,15 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
           artworkHandlingInstruction,
           `CUSTOMER DESIGN BRIEF: ${prompt}`,
           "The print must look integrated into matte PU leather and follow natural grain, folds, and lighting; never look like a sticker or glossy layer. Do not create a second wallet, duplicate product views, add a closed-wallet view, or add labels, text, watermarks, or presentation graphics unless the customer explicitly asks for printed artwork containing text. Output one image.",
+        ].join("\n")
+      : isDoubleSidedPencilPouch
+      ? [
+          "Create exactly ONE photorealistic e-commerce preview on a seamless pure-white background. Show EXACTLY TWO complete views of the same white PU pencil pouch side-by-side at equal scale: the FRONT view on the left and the BACK view on the right. Keep both products fully visible with matching 23 × 15 cm landscape proportions, rounded rectangular shape, and generous white spacing. Do not show a third view, an open interior, a model, props, labels, arrows, captions, or a collage frame.",
+          "Images 1 and 2 are the exact clean blank product references: image 1 is FRONT, image 2 is BACK. Preserve their view-specific zipper hardware orientation exactly: the front zipper pull is at the upper-right corner; the back zipper pull is at the upper-left corner. Preserve the softly rounded white PU body, subtle fine PU grain, light gray-white piping, top zipper track, seam placement, natural soft shading, and exact proportions. Never mirror or swap the front and back references, move a zipper pull, recolor the piping, or add/remove seams or hardware.",
+          "Images 3 and 4 are the print-area guides for the matching FRONT and BACK views. The marked area covers only the printable outer PU face; keep the zipper, zipper pull, piping, seams, and background clean and unprinted. FRONT ONLY: print artwork on the left/front view and leave the right/back view blank. BACK ONLY: print artwork on the right/back view and leave the left/front view blank. FRONT + BACK: print on both views; follow explicit front-versus-back instructions if the artwork differs, or create coordinated matching artwork when the customer gives one unified concept. Always show both product views, even when one selected side stays blank.",
+          artworkHandlingInstruction,
+          `CUSTOMER DESIGN BRIEF: ${prompt}`,
+          "Make the ink look realistically printed into the lightly textured PU surface, following each pouch's gentle perspective and soft lighting; avoid sticker edges, plastic gloss, or flat pasted-on artwork. Keep exactly two side-by-side product views in one image, FRONT on the left and BACK on the right, against pure white. Output one image only.",
         ].join("\n")
       : isSingleFrontProduct && configuredProduct?.handle === "vibeya-custom-neoprene-phone-pouch"
       ? [
